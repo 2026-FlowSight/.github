@@ -1,0 +1,776 @@
+{
+  "tracks_by_direction": {
+    "c001": {
+      "unknown": 40
+    },
+    "c002": {
+      "unknown": 42
+    },
+    "c003": {
+      "unknown": 58
+    },
+    "c004": {
+      "unknown": 60
+    },
+    "c005": {
+      "unknown": 50
+    }
+  },
+  "links": {
+    "1": {
+      "c001": null,
+      "c004": null
+    },
+    "4": {
+      "c002": null,
+      "c005": null
+    },
+    "5": {
+      "c001": null,
+      "c004": null
+    },
+    "6": {
+      "c003": null,
+      "c005": null
+    },
+    "151": {
+      "c001": null,
+      "c002": null
+    },
+    "7": {
+      "c002": null,
+      "c001": null,
+      "c004": null
+    },
+    "9": {
+      "c004": null,
+      "c001": null
+    },
+    "14": {
+      "c002": null,
+      "c001": null
+    },
+    "156": {
+      "c004": null,
+      "c001": null
+    },
+    "16": {
+      "c004": null,
+      "c003": null
+    },
+    "17": {
+      "c003": null,
+      "c001": null
+    },
+    "161": {
+      "c001": null,
+      "c005": null
+    },
+    "19": {
+      "c001": null,
+      "c002": null
+    },
+    "21": {
+      "c001": null,
+      "c003": null
+    },
+    "23": {
+      "c001": null,
+      "c002": null
+    },
+    "24": {
+      "c001": null,
+      "c004": null
+    },
+    "170": {
+      "c003": null,
+      "c001": null
+    },
+    "175": {
+      "c001": null,
+      "c004": null
+    },
+    "174": {
+      "c005": null,
+      "c002": null
+    },
+    "176": {
+      "c001": null,
+      "c005": null
+    },
+    "27": {
+      "c003": null,
+      "c002": null
+    },
+    "31": {
+      "c001": null,
+      "c003": null
+    },
+    "35": {
+      "c002": null,
+      "c003": null
+    },
+    "180": {
+      "c002": null,
+      "c005": null
+    },
+    "43": {
+      "c002": null,
+      "c004": null
+    },
+    "44": {
+      "c003": null,
+      "c001": null,
+      "c002": null
+    },
+    "187": {
+      "c002": null,
+      "c004": null
+    },
+    "189": {
+      "c002": null,
+      "c004": null
+    },
+    "50": {
+      "c004": null,
+      "c002": null
+    },
+    "51": {
+      "c004": null,
+      "c002": null
+    },
+    "52": {
+      "c001": null,
+      "c002": null,
+      "c004": null
+    },
+    "193": {
+      "c003": null,
+      "c005": null
+    },
+    "195": {
+      "c004": null,
+      "c002": null
+    },
+    "197": {
+      "c003": null,
+      "c005": null
+    },
+    "64": {
+      "c004": null,
+      "c003": null
+    },
+    "200": {
+      "c002": null,
+      "c005": null,
+      "c003": null
+    },
+    "67": {
+      "c004": null,
+      "c003": null
+    },
+    "68": {
+      "c003": null,
+      "c004": null
+    },
+    "70": {
+      "c003": null,
+      "c004": null
+    },
+    "73": {
+      "c003": null,
+      "c004": null
+    },
+    "75": {
+      "c003": null,
+      "c004": null
+    },
+    "76": {
+      "c001": null,
+      "c004": null,
+      "c003": null
+    },
+    "77": {
+      "c003": null,
+      "c001": null
+    },
+    "78": {
+      "c004": null,
+      "c003": null
+    },
+    "80": {
+      "c004": null,
+      "c003": null
+    },
+    "81": {
+      "c004": null,
+      "c003": null
+    },
+    "82": {
+      "c003": null,
+      "c004": null
+    },
+    "83": {
+      "c003": null,
+      "c005": null
+    },
+    "84": {
+      "c003": null,
+      "c004": null,
+      "c005": null
+    },
+    "86": {
+      "c004": null,
+      "c003": null
+    },
+    "87": {
+      "c004": null,
+      "c003": null
+    },
+    "93": {
+      "c003": null,
+      "c004": null
+    },
+    "95": {
+      "c004": null,
+      "c003": null
+    },
+    "96": {
+      "c004": null,
+      "c003": null
+    },
+    "97": {
+      "c003": null,
+      "c004": null
+    },
+    "98": {
+      "c004": null,
+      "c003": null
+    },
+    "211": {
+      "c004": null,
+      "c002": null
+    },
+    "101": {
+      "c004": null,
+      "c005": null
+    },
+    "107": {
+      "c004": null,
+      "c005": null
+    }
+  },
+  "rejected_candidates_after_time_check": {
+    "no_sequential_handoff": 4431
+  },
+  "handoffs": {
+    "1": [
+      {
+        "from": "c001",
+        "to": "c004",
+        "gap_seconds": 5.377,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "4": [
+      {
+        "from": "c002",
+        "to": "c005",
+        "gap_seconds": 0.195,
+        "earlier_destination_frames": 6
+      }
+    ],
+    "5": [
+      {
+        "from": "c001",
+        "to": "c004",
+        "gap_seconds": 0.177,
+        "earlier_destination_frames": 7
+      }
+    ],
+    "6": [
+      {
+        "from": "c003",
+        "to": "c005",
+        "gap_seconds": 0.186,
+        "earlier_destination_frames": 8
+      }
+    ],
+    "151": [
+      {
+        "from": "c001",
+        "to": "c002",
+        "gap_seconds": 0.14,
+        "earlier_destination_frames": 7
+      }
+    ],
+    "7": [
+      {
+        "from": "c002",
+        "to": "c001",
+        "gap_seconds": 3.86,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c001",
+        "to": "c004",
+        "gap_seconds": 0.177,
+        "earlier_destination_frames": 5
+      }
+    ],
+    "9": [
+      {
+        "from": "c004",
+        "to": "c001",
+        "gap_seconds": 0.023,
+        "earlier_destination_frames": 3
+      }
+    ],
+    "14": [
+      {
+        "from": "c002",
+        "to": "c001",
+        "gap_seconds": 0.06,
+        "earlier_destination_frames": 7
+      }
+    ],
+    "156": [
+      {
+        "from": "c004",
+        "to": "c001",
+        "gap_seconds": 1.223,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "16": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.172,
+        "earlier_destination_frames": 5
+      }
+    ],
+    "17": [
+      {
+        "from": "c003",
+        "to": "c001",
+        "gap_seconds": 3.451,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "161": [
+      {
+        "from": "c001",
+        "to": "c005",
+        "gap_seconds": 1.135,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "19": [
+      {
+        "from": "c001",
+        "to": "c002",
+        "gap_seconds": 0.14,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "21": [
+      {
+        "from": "c001",
+        "to": "c003",
+        "gap_seconds": 0.149,
+        "earlier_destination_frames": 2
+      }
+    ],
+    "23": [
+      {
+        "from": "c001",
+        "to": "c002",
+        "gap_seconds": 1.54,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "24": [
+      {
+        "from": "c001",
+        "to": "c004",
+        "gap_seconds": 1.177,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "170": [
+      {
+        "from": "c003",
+        "to": "c001",
+        "gap_seconds": 0.051,
+        "earlier_destination_frames": 4
+      }
+    ],
+    "175": [
+      {
+        "from": "c001",
+        "to": "c004",
+        "gap_seconds": 1.377,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "174": [
+      {
+        "from": "c005",
+        "to": "c002",
+        "gap_seconds": 0.605,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "176": [
+      {
+        "from": "c001",
+        "to": "c005",
+        "gap_seconds": 0.935,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "27": [
+      {
+        "from": "c003",
+        "to": "c002",
+        "gap_seconds": 0.191,
+        "earlier_destination_frames": 6
+      }
+    ],
+    "31": [
+      {
+        "from": "c001",
+        "to": "c003",
+        "gap_seconds": 2.349,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "35": [
+      {
+        "from": "c002",
+        "to": "c003",
+        "gap_seconds": 6.409,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "180": [
+      {
+        "from": "c002",
+        "to": "c005",
+        "gap_seconds": 2.795,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "43": [
+      {
+        "from": "c002",
+        "to": "c004",
+        "gap_seconds": 0.037,
+        "earlier_destination_frames": 7
+      }
+    ],
+    "44": [
+      {
+        "from": "c003",
+        "to": "c001",
+        "gap_seconds": 0.051,
+        "earlier_destination_frames": 2
+      },
+      {
+        "from": "c001",
+        "to": "c002",
+        "gap_seconds": 0.14,
+        "earlier_destination_frames": 6
+      }
+    ],
+    "187": [
+      {
+        "from": "c002",
+        "to": "c004",
+        "gap_seconds": 0.037,
+        "earlier_destination_frames": 6
+      }
+    ],
+    "189": [
+      {
+        "from": "c002",
+        "to": "c004",
+        "gap_seconds": 0.037,
+        "earlier_destination_frames": 5
+      }
+    ],
+    "50": [
+      {
+        "from": "c004",
+        "to": "c002",
+        "gap_seconds": 0.163,
+        "earlier_destination_frames": 7
+      }
+    ],
+    "51": [
+      {
+        "from": "c004",
+        "to": "c002",
+        "gap_seconds": 0.163,
+        "earlier_destination_frames": 8
+      }
+    ],
+    "52": [
+      {
+        "from": "c001",
+        "to": "c002",
+        "gap_seconds": 0.94,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c002",
+        "to": "c004",
+        "gap_seconds": 0.037,
+        "earlier_destination_frames": 2
+      }
+    ],
+    "193": [
+      {
+        "from": "c003",
+        "to": "c005",
+        "gap_seconds": 3.786,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "195": [
+      {
+        "from": "c004",
+        "to": "c002",
+        "gap_seconds": 0.163,
+        "earlier_destination_frames": 8
+      }
+    ],
+    "197": [
+      {
+        "from": "c003",
+        "to": "c005",
+        "gap_seconds": 0.186,
+        "earlier_destination_frames": 1
+      }
+    ],
+    "64": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.172,
+        "earlier_destination_frames": 2
+      }
+    ],
+    "200": [
+      {
+        "from": "c002",
+        "to": "c005",
+        "gap_seconds": 0.395,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c005",
+        "to": "c003",
+        "gap_seconds": 0.014,
+        "earlier_destination_frames": 4
+      }
+    ],
+    "67": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.172,
+        "earlier_destination_frames": 4
+      }
+    ],
+    "68": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 0.228,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "70": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 0.828,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "73": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 0.828,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "75": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 0.428,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "76": [
+      {
+        "from": "c001",
+        "to": "c004",
+        "gap_seconds": 4.577,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.372,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "77": [
+      {
+        "from": "c003",
+        "to": "c001",
+        "gap_seconds": 0.051,
+        "earlier_destination_frames": 3
+      }
+    ],
+    "78": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.572,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "80": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.172,
+        "earlier_destination_frames": 3
+      }
+    ],
+    "81": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.972,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "82": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 1.028,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "83": [
+      {
+        "from": "c003",
+        "to": "c005",
+        "gap_seconds": 4.986,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "84": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 0.828,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c004",
+        "to": "c005",
+        "gap_seconds": 0.358,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "86": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.772,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "87": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 2.172,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "93": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 0.028,
+        "earlier_destination_frames": 6
+      }
+    ],
+    "95": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.172,
+        "earlier_destination_frames": 8
+      }
+    ],
+    "96": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.772,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "97": [
+      {
+        "from": "c003",
+        "to": "c004",
+        "gap_seconds": 0.628,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "98": [
+      {
+        "from": "c004",
+        "to": "c003",
+        "gap_seconds": 0.972,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "211": [
+      {
+        "from": "c004",
+        "to": "c002",
+        "gap_seconds": 0.163,
+        "earlier_destination_frames": 4
+      }
+    ],
+    "101": [
+      {
+        "from": "c004",
+        "to": "c005",
+        "gap_seconds": 0.158,
+        "earlier_destination_frames": 8
+      }
+    ],
+    "107": [
+      {
+        "from": "c004",
+        "to": "c005",
+        "gap_seconds": 0.158,
+        "earlier_destination_frames": 0
+      }
+    ]
+  }
+}

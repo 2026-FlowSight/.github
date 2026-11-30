@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Sledovanie vozidiel · CityFlowV2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="DashboardPlaces.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Dopravný prehľad</div>
+      <div class="dataset-label"><label for="place-select">Miesto</label><select id="place-select"></select></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <div>
+        <h1>Sledovanie vozidiel</h1>
+        <p><span id="place-location"></span> <span class="separator">·</span> Dubuque, Iowa</p>
+      </div>
+      <div class="review-controls">
+        <div class="vehicle-control" id="clip-control" hidden>
+          <label for="clip-select">Úsek</label>
+          <select id="clip-select"></select>
+        </div>
+        <div class="vehicle-control">
+          <label for="display-mode">Zobrazenie</label>
+          <select id="display-mode">
+            <option value="annotations">Anotácie CityFlow</option>
+            <option value="tracker">Výsledky modelu</option>
+          </select>
+        </div>
+        <div class="vehicle-control" id="annotation-control">
+          <label for="annotation-select">ID vozidla</label>
+          <select id="annotation-select"></select>
+        </div>
+        <div class="vehicle-control" id="variant-control" hidden>
+          <label for="match-variant">Párovanie</label>
+          <select id="match-variant"></select>
+        </div>
+        <div class="vehicle-control" id="tracker-control" hidden>
+          <label for="vehicle-select">ID trackera</label>
+          <select id="vehicle-select"></select>
+          <span id="selected-status" class="badge"></span>
+        </div>
+      </div>
+    </div>
+    <p id="load-error" class="load-error" role="alert" hidden></p>
+    <noscript><p class="load-error">Na ovládanie videí a mapy potrebuješ povolený JavaScript.</p></noscript>
+
+    <div class="workspace">
+      <section class="panel camera-panel" aria-labelledby="camera-heading">
+        <div class="panel-heading">
+          <h2 id="camera-heading">Kamerové záznamy</h2>
+          <span id="camera-detail" class="muted-detail"></span>
+        </div>
+        <div class="timeline">
+          <div class="transport">
+            <button class="play" id="play" type="button"><span class="play-icon" aria-hidden="true"></span><span id="play-text">Prehrať</span></button>
+            <button class="time-step" id="back" type="button" aria-label="Posunúť o 5 sekúnd späť">−5 s</button>
+            <button class="time-step" id="forward" type="button" aria-label="Posunúť o 5 sekúnd dopredu">+5 s</button>
+            <input id="scrubber" class="scrubber" type="range" min="0" max="120.66" step="0.01" value="0" aria-label="Spoločný čas kamier">
+            <output class="clock" id="clock" for="scrubber">0:00,0 <span>/ 2:00,7</span></output>
+          </div>
+        </div>
+        <div class="camera-grid" id="camera-grid"></div>
+        <section class="coverage-panel" aria-labelledby="coverage-heading">
+          <div class="coverage-heading">
+            <h3 id="coverage-heading">Časová os vozidla <span id="coverage-vehicle"></span></h3>
+            <div class="coverage-actions">
+              <button id="seek-estimate" class="text-button" type="button" hidden>Preskočiť na odhad</button>
+              <button id="coverage-annotations" class="text-button" type="button" hidden></button>
+            </div>
+          </div>
+          <div id="coverage" class="coverage-list" role="group" aria-label="Výskyt vybraného vozidla v čase"></div>
+          <div id="track-summary" class="coverage-summary muted-detail" aria-live="polite" hidden></div>
+        </section>
+      </section>
+
+      <section class="panel map-panel" aria-labelledby="map-heading">
+        <div class="panel-heading">
+          <h2 id="map-heading">Mapa jazdy <span id="map-vehicle" class="map-vehicle"></span></h2>
+          <button class="text-button" id="open-scheme" type="button">Schéma kamier <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="map-viewport">
+          <canvas id="scene-map" role="img" aria-label="Mapa premávky so smermi kamier a pozorovanou stopou vozidla"></canvas>
+          <p id="map-prompt">Klikni na vozidlo v zábere alebo vyber jeho ID.</p>
+          <div class="map-tools" aria-label="Ovládanie mapy">
+            <button id="zoom-in" type="button" aria-label="Priblížiť mapu" title="Priblížiť">+</button>
+            <button id="zoom-out" type="button" aria-label="Oddialiť mapu" title="Oddialiť">−</button>
+            <button id="fit-route" class="fit" type="button" title="Zobraziť celú pozorovanú stopu">Celá stopa</button>
+          </div>
+          <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        </div>
+        <div class="map-footer">
+          <div class="map-footer-keys">
+            <div class="map-legend" id="map-legend"></div>
+            <span>→ smer jazdy</span>
+            <span>● poloha v čase prehrávania</span>
+            <span>○ posledná známa poloha</span>
+            <span id="map-estimate-key" hidden>┄ odhad polohy</span>
+          </div>
+          <p id="route-note">Polohy kamier a body na vozovke sú približné.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel results-panel" id="results-panel" aria-labelledby="results-heading" hidden>
+      <div class="panel-heading results-heading">
+        <div>
+          <h2 id="results-heading">Vyhodnotenie spojení</h2>
+          <p id="result-summary" class="muted-detail"></p>
+          <p id="result-handoffs" class="muted-detail" hidden></p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filtrovať spojenia podľa výsledku"></div>
+      </div>
+      <div class="table-wrap" tabindex="0" aria-label="Zoznam spojení">
+        <table>
+          <thead>
+            <tr id="vehicle-columns"></tr>
+          </thead>
+          <tbody id="vehicle-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="scheme" aria-labelledby="scheme-heading">
+    <div class="panel-heading">
+      <h2 id="scheme-heading">Schéma kamier</h2>
+      <form method="dialog"><button class="text-button" type="submit">Zavrieť</button></form>
+    </div>
+    <img id="scheme-image" loading="lazy" alt="Pôvodná schéma polohy a smerov kamier z datasetu CityFlowV2.">
+    <p>Schéma z datasetu CityFlowV2. Polohy kamier sú približné.</p>
+  </dialog>
+</body>
+</html>

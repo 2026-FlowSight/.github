@@ -1,0 +1,52 @@
+{
+  "min_iou_for_box_match": 0.5,
+  "min_matching_frames_for_link": 3,
+  "cameras": [
+    "c001",
+    "c002",
+    "c003",
+    "c004",
+    "c005"
+  ],
+  "annotated_ids_by_camera": {
+    "c001": 54,
+    "c002": 53,
+    "c003": 51,
+    "c004": 56,
+    "c005": 60
+  },
+  "predicted_ids_by_camera": {
+    "c001": 40,
+    "c002": 42,
+    "c003": 58,
+    "c004": 60,
+    "c005": 50
+  },
+  "annotated_ids_visible_in_multiple_cameras": 61,
+  "annotated_ids_individually_found_in_multiple_cameras": 60,
+  "annotated_ids_visible_in_all_cameras": 37,
+  "correctly_linked_all_camera_annotated_ids": 12,
+  "correctly_linked_unique_annotated_ids": 50,
+  "unique_shared_id_recall": 0.819672131147541,
+  "predicted_cross_camera_links": 71,
+  "correct_links": 50,
+  "wrong_links": 5,
+  "unverified_links": 16,
+  "precision_among_verifiable_links": 0.9090909090909091,
+  "identity_metrics_all_predictions": {
+    "idf1": 0.6527467447415055,
+    "idp": 0.565931863727455,
+    "idr": 0.7710229341099382,
+    "idtp": 8472.0,
+    "idfp": 6498.0,
+    "idfn": 2516.0
+  },
+  "identity_metrics_excluding_unmatched_predictions": {
+    "idf1": 0.8388949400930785,
+    "idp": 0.9198697068403909,
+    "idr": 0.7710229341099382,
+    "idtp": 8472.0,
+    "idfp": 738.0,
+    "idfn": 2516.0
+  }
+}

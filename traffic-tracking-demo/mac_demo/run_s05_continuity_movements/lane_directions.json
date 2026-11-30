@@ -1,0 +1,1237 @@
+{
+  "tracks_by_direction": {
+    "c025": {
+      "unknown": 47
+    },
+    "c026": {
+      "unknown": 15,
+      "eastbound": 11,
+      "westbound": 16
+    },
+    "c027": {
+      "eastbound": 9,
+      "unknown": 22,
+      "westbound": 9
+    },
+    "c028": {
+      "unknown": 63
+    }
+  },
+  "links": {
+    "8": {
+      "c025": null,
+      "c026": "westbound",
+      "c027": "westbound",
+      "c028": null
+    },
+    "10": {
+      "c027": "eastbound",
+      "c026": "eastbound",
+      "c025": null
+    },
+    "11": {
+      "c025": null,
+      "c026": "westbound"
+    },
+    "13": {
+      "c025": null,
+      "c027": "westbound"
+    },
+    "141": {
+      "c026": "westbound",
+      "c028": null
+    },
+    "142": {
+      "c026": "westbound",
+      "c027": "westbound"
+    },
+    "14": {
+      "c025": null,
+      "c028": null
+    },
+    "143": {
+      "c025": null,
+      "c028": null
+    },
+    "17": {
+      "c028": null,
+      "c025": null
+    },
+    "19": {
+      "c025": null,
+      "c026": "westbound"
+    },
+    "22": {
+      "c025": null,
+      "c026": "westbound"
+    },
+    "23": {
+      "c025": null,
+      "c027": "westbound"
+    },
+    "24": {
+      "c028": null,
+      "c025": null
+    },
+    "26": {
+      "c025": null,
+      "c026": "westbound"
+    },
+    "28": {
+      "c028": null,
+      "c025": null
+    },
+    "31": {
+      "c028": null,
+      "c025": null
+    },
+    "32": {
+      "c025": null,
+      "c026": "westbound"
+    },
+    "33": {
+      "c028": null,
+      "c025": null
+    },
+    "34": {
+      "c025": null,
+      "c026": "westbound"
+    },
+    "38": {
+      "c028": null,
+      "c025": null
+    },
+    "40": {
+      "c028": null,
+      "c025": null
+    },
+    "49": {
+      "c026": "westbound",
+      "c027": "westbound"
+    },
+    "147": {
+      "c025": null,
+      "c028": null
+    },
+    "64": {
+      "c027": "westbound",
+      "c028": null,
+      "c025": null
+    },
+    "66": {
+      "c027": "westbound",
+      "c028": null
+    },
+    "74": {
+      "c028": null,
+      "c027": "eastbound",
+      "c026": "eastbound"
+    },
+    "75": {
+      "c027": "westbound",
+      "c028": null
+    },
+    "77": {
+      "c028": null,
+      "c027": null
+    },
+    "79": {
+      "c028": null,
+      "c027": "eastbound",
+      "c026": "eastbound"
+    },
+    "81": {
+      "c028": null,
+      "c027": "eastbound",
+      "c026": "eastbound"
+    },
+    "83": {
+      "c028": null,
+      "c027": "eastbound",
+      "c026": "eastbound"
+    },
+    "85": {
+      "c028": null,
+      "c027": "eastbound",
+      "c026": "eastbound"
+    },
+    "91": {
+      "c025": null,
+      "c026": "westbound",
+      "c027": "westbound",
+      "c028": null
+    },
+    "96": {
+      "c028": null,
+      "c027": "eastbound"
+    }
+  },
+  "rejected_candidates_after_time_check": {
+    "no_sequential_handoff": 3284,
+    "incompatible_road_movement": 4129
+  },
+  "handoffs": {
+    "8": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 7
+      },
+      {
+        "from": "c026",
+        "to": "c027",
+        "gap_seconds": 2.8,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c027",
+        "to": "c028",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 5
+      }
+    ],
+    "10": [
+      {
+        "from": "c027",
+        "to": "c026",
+        "gap_seconds": 9.0,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      },
+      {
+        "from": "c026",
+        "to": "c025",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 1
+      }
+    ],
+    "11": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 3
+      }
+    ],
+    "13": [
+      {
+        "from": "c025",
+        "to": "c027",
+        "gap_seconds": 33.8,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "141": [
+      {
+        "from": "c026",
+        "to": "c028",
+        "gap_seconds": 40.0,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "142": [
+      {
+        "from": "c026",
+        "to": "c027",
+        "gap_seconds": 15.4,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      }
+    ],
+    "14": [
+      {
+        "from": "c025",
+        "to": "c028",
+        "gap_seconds": 48.0,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "143": [
+      {
+        "from": "c025",
+        "to": "c028",
+        "gap_seconds": 19.6,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "17": [
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 48.2,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "19": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 0.8,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "22": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 7
+      }
+    ],
+    "23": [
+      {
+        "from": "c025",
+        "to": "c027",
+        "gap_seconds": 18.8,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "24": [
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 34.4,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "26": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 7.6,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "28": [
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 7.8,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "31": [
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 36.0,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "32": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 4.2,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "33": [
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 12.2,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "34": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 3.2,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "38": [
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 10.4,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "40": [
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 7.0,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "49": [
+      {
+        "from": "c026",
+        "to": "c027",
+        "gap_seconds": 10.6,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      }
+    ],
+    "147": [
+      {
+        "from": "c025",
+        "to": "c028",
+        "gap_seconds": 1.8,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "64": [
+      {
+        "from": "c027",
+        "to": "c028",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 5
+      },
+      {
+        "from": "c028",
+        "to": "c025",
+        "gap_seconds": 38.0,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "66": [
+      {
+        "from": "c027",
+        "to": "c028",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 6
+      }
+    ],
+    "74": [
+      {
+        "from": "c028",
+        "to": "c027",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c027",
+        "to": "c026",
+        "gap_seconds": 3.4,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      }
+    ],
+    "75": [
+      {
+        "from": "c027",
+        "to": "c028",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 7
+      }
+    ],
+    "77": [
+      {
+        "from": "c028",
+        "to": "c027",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 3
+      }
+    ],
+    "79": [
+      {
+        "from": "c028",
+        "to": "c027",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c027",
+        "to": "c026",
+        "gap_seconds": 1.8,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      }
+    ],
+    "81": [
+      {
+        "from": "c028",
+        "to": "c027",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 1
+      },
+      {
+        "from": "c027",
+        "to": "c026",
+        "gap_seconds": 9.4,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      }
+    ],
+    "83": [
+      {
+        "from": "c028",
+        "to": "c027",
+        "gap_seconds": 8.0,
+        "earlier_destination_frames": 0
+      },
+      {
+        "from": "c027",
+        "to": "c026",
+        "gap_seconds": 18.4,
+        "earlier_destination_frames": 0
+      }
+    ],
+    "85": [
+      {
+        "from": "c028",
+        "to": "c027",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 2
+      },
+      {
+        "from": "c027",
+        "to": "c026",
+        "gap_seconds": 14.6,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      }
+    ],
+    "91": [
+      {
+        "from": "c025",
+        "to": "c026",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 3
+      },
+      {
+        "from": "c026",
+        "to": "c027",
+        "gap_seconds": 12.4,
+        "earlier_destination_frames": 0,
+        "route": "University Avenue"
+      },
+      {
+        "from": "c027",
+        "to": "c028",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 4
+      }
+    ],
+    "96": [
+      {
+        "from": "c028",
+        "to": "c027",
+        "gap_seconds": 0.0,
+        "earlier_destination_frames": 4
+      }
+    ]
+  },
+  "university_avenue": {
+    "pace_by_direction": {
+      "eastbound": {
+        "log_speed": 2.7798236585328886,
+        "spread": 0.35,
+        "samples": 13
+      },
+      "westbound": {
+        "log_speed": 2.7830888482072105,
+        "spread": 0.35,
+        "samples": 25
+      }
+    },
+    "preferred_pairs": 8,
+    "used_pairs": 8
+  },
+  "road_movements": {
+    "parked_by_camera": {
+      "c025": 1,
+      "c026": 11,
+      "c027": 8,
+      "c028": 5
+    },
+    "tracks": {
+      "0": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "1": {
+        "c025": {
+          "entry": null,
+          "exit": "west"
+        }
+      },
+      "2": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "4": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "6": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "8": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c028": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "9": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "10": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "11": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "12": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "13": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "14": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "143": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "18": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "22": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "23": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "25": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "27": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "29": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "30": {
+        "c025": {
+          "entry": null,
+          "exit": "west"
+        }
+      },
+      "31": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "32": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "33": {
+        "c025": {
+          "entry": null,
+          "exit": "west"
+        },
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "34": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "36": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "39": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "147": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c028": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "64": {
+        "c025": {
+          "entry": null,
+          "exit": "west"
+        },
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "150": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "154": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "156": {
+        "c025": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "91": {
+        "c025": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c028": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "136": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "141": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "142": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "19": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "144": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "145": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "26": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "146": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "41": {
+        "c026": {
+          "entry": null,
+          "exit": "west"
+        }
+      },
+      "42": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "43": {
+        "c026": {
+          "entry": null,
+          "exit": "west"
+        }
+      },
+      "44": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "45": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "46": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "47": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "49": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "51": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "56": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "58": {
+        "c026": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "74": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c028": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "79": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c028": {
+          "entry": null,
+          "exit": "east"
+        }
+      },
+      "81": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c028": {
+          "entry": null,
+          "exit": "east"
+        }
+      },
+      "83": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "85": {
+        "c026": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c028": {
+          "entry": null,
+          "exit": "east"
+        }
+      },
+      "66": {
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c028": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "68": {
+        "c027": {
+          "entry": "west",
+          "exit": null
+        }
+      },
+      "75": {
+        "c027": {
+          "entry": "east",
+          "exit": "west"
+        },
+        "c028": {
+          "entry": "east",
+          "exit": "west"
+        }
+      },
+      "77": {
+        "c027": {
+          "entry": "west",
+          "exit": null
+        },
+        "c028": {
+          "entry": null,
+          "exit": "east"
+        }
+      },
+      "86": {
+        "c027": {
+          "entry": null,
+          "exit": "east"
+        }
+      },
+      "89": {
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "92": {
+        "c027": {
+          "entry": "east",
+          "exit": "east"
+        }
+      },
+      "94": {
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        }
+      },
+      "95": {
+        "c027": {
+          "entry": null,
+          "exit": "east"
+        }
+      },
+      "96": {
+        "c027": {
+          "entry": "west",
+          "exit": "east"
+        },
+        "c028": {
+          "entry": "south",
+          "exit": "east"
+        }
+      },
+      "138": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "17": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "24": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "38": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "40": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "97": {
+        "c028": {
+          "entry": null,
+          "exit": "south"
+        }
+      },
+      "100": {
+        "c028": {
+          "entry": "north",
+          "exit": "south"
+        }
+      },
+      "102": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "103": {
+        "c028": {
+          "entry": "north",
+          "exit": "south"
+        }
+      },
+      "104": {
+        "c028": {
+          "entry": null,
+          "exit": "south"
+        }
+      },
+      "108": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "109": {
+        "c028": {
+          "entry": "north",
+          "exit": "south"
+        }
+      },
+      "113": {
+        "c028": {
+          "entry": null,
+          "exit": "south"
+        }
+      },
+      "117": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "118": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "119": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "121": {
+        "c028": {
+          "entry": null,
+          "exit": "south"
+        }
+      },
+      "122": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "123": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "125": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "127": {
+        "c028": {
+          "entry": "north",
+          "exit": "south"
+        }
+      },
+      "128": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "130": {
+        "c028": {
+          "entry": "north",
+          "exit": "south"
+        }
+      },
+      "131": {
+        "c028": {
+          "entry": null,
+          "exit": "south"
+        }
+      },
+      "132": {
+        "c028": {
+          "entry": "north",
+          "exit": "south"
+        }
+      },
+      "133": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      },
+      "134": {
+        "c028": {
+          "entry": "south",
+          "exit": null
+        }
+      }
+    }
+  }
+}

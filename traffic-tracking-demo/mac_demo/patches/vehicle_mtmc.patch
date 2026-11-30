@@ -1,0 +1,459 @@
+diff --git a/config/defaults.py b/config/defaults.py
+index 40d39c5..56d131b 100644
+--- a/config/defaults.py
++++ b/config/defaults.py
+@@ -59,6 +59,7 @@ C.MOT.REID_MODEL_CKPT = None
+ 
+ # use half precision (fp16) instead of fp32 in reid model
+ C.MOT.REID_FP16 = False
++C.MOT.REID_MPS = False  # accelerate only appearance inference on Apple Silicon
+ 
+ # batch size for running the reid model
+ C.MOT.REID_BATCHSIZE = 1
+@@ -72,6 +73,7 @@ C.MOT.TRACKED_CLASSES = [1, 2, 3, 5, 7]
+ 
+ # tracker to use ('deepsort' 'bytetrack_iou')
+ C.MOT.TRACKER = "deepsort"
++C.MOT.RECOVER_TRACKS = False
+ 
+ # path to the detection mask image showing the ROI (region of interest)
+ # in the image white pixels are included, while others (black ones) are excluded
+@@ -140,6 +142,7 @@ C.MTMC.LINKAGE = 'average'
+ 
+ # minimum cosine similarity for merging in MTMC phase (the algorithm terminates under this)
+ C.MTMC.MIN_SIM = 0.5
++C.MTMC.USE_APPEARANCE_GALLERY = False
+ 
+ 
+ ################################################################################
+diff --git a/config/verify_config.py b/config/verify_config.py
+index e10b61a..8624604 100644
+--- a/config/verify_config.py
++++ b/config/verify_config.py
+@@ -13,7 +13,7 @@ def _is(_type):
+ system_checks = {
+     "CFG_DIR": os.path.isdir,
+     "ROOT_DIR": os.path.isdir,
+-    "GPU_IDS": lambda x: len(x) > 0,
++    "GPU_IDS": _is(list),  # an empty list means CPU
+ }
+ 
+ global_checks = {
+@@ -28,7 +28,7 @@ common_mot_checks = {
+     "REID_MODEL_CKPT": os.path.isfile,
+     "REID_FP16": _is(bool),
+     "REID_BATCHSIZE": lambda x: _is(int)(x) and x >= 1,
+-    "DETECTOR": lambda x: x.startswith("yolov5"),
++    "DETECTOR": lambda x: x.startswith("yolov5") or (x.endswith(".pt") and os.path.isfile(x)),
+     "TRACKER": lambda x: x in ["deepsort", "bytetrack_iou"],
+     "SHOW": _is(bool),
+     "ONLINE_VIDEO_OUTPUT": _is(bool),
+diff --git a/detection/load_detector.py b/detection/load_detector.py
+index 53892fa..5f00a5e 100644
+--- a/detection/load_detector.py
++++ b/detection/load_detector.py
+@@ -7,8 +7,12 @@ def load_yolo(which):
+     """Load a yolo network from local repository. Download the weights there if needed."""
+ 
+     cwd = Path.cwd()
+-    yolo_dir = str(Path(__file__).parent.joinpath("yolov5"))
+-    os.chdir(yolo_dir)
+-    model = torch.hub.load(yolo_dir, which, source="local")
+-    os.chdir(str(cwd))
+-    return model
++    checkpoint = Path(which).resolve() if str(which).endswith(".pt") else None
++    yolo_dir = Path(__file__).resolve().parent / "yolov5"
++    try:
++        os.chdir(yolo_dir)
++        if checkpoint is not None:
++            return torch.hub.load(str(yolo_dir), "custom", path=str(checkpoint), source="local")
++        return torch.hub.load(str(yolo_dir), which, source="local")
++    finally:
++        os.chdir(cwd)
+diff --git a/mot/byte_track/byte_tracker.py b/mot/byte_track/byte_tracker.py
+index 9bf6019..cab52ee 100644
+--- a/mot/byte_track/byte_tracker.py
++++ b/mot/byte_track/byte_tracker.py
+@@ -1,3 +1,5 @@
++from collections import deque
++
+ import numpy as np
+ 
+ from .kalman_filter import KalmanFilter
+@@ -8,7 +10,7 @@ from .basetrack import BaseTrack, TrackState
+ class STrack(BaseTrack):
+     shared_kalman = KalmanFilter()
+ 
+-    def __init__(self, tlwh, score, idx=None):
++    def __init__(self, tlwh, score, idx=None, feature=None):
+ 
+         # wait activate
+         self._tlwh = np.asarray(tlwh, dtype=np.float32)
+@@ -19,6 +21,13 @@ class STrack(BaseTrack):
+ 
+         self.score = score
+         self.tracklet_len = 0
++        self.feature = feature
++        self.recent_features = deque(maxlen=8)
++        self.remember_feature(self)
++
++    def remember_feature(self, detection):
++        if detection.score >= 0.5 and detection.feature is not None:
++            self.recent_features.append(detection.feature)
+ 
+     def predict(self):
+         mean_state = self.mean.copy()
+@@ -68,6 +77,7 @@ class STrack(BaseTrack):
+         if new_id:
+             self.track_id = self.next_id()
+         self.score = new_track.score
++        self.remember_feature(new_track)
+ 
+     def update(self, new_track, frame_id):
+         """
+@@ -88,6 +98,7 @@ class STrack(BaseTrack):
+         self.last_det_idx = new_track.last_det_idx
+ 
+         self.score = new_track.score
++        self.remember_feature(new_track)
+ 
+     @property
+     # @jit(nopython=True)
+@@ -155,9 +166,31 @@ class BYTETracker(object):
+         self.det_thresh = args.det_thresh
+         self.buffer_size = int(frame_rate / 30.0 * args.track_buffer)
+         self.max_time_lost = self.buffer_size
++        self.recovery_frames = max(1, round(frame_rate))
+         self.kalman_filter = KalmanFilter()
+ 
+-    def update(self, output_results, img_info=None, img_size=None):
++    def weak_match_cost(self, tracks, detections, use_appearance):
++        distances = matching.iou_distance(tracks, detections)
++        if not use_appearance or not distances.size:
++            return distances
++        very_weak = np.asarray([det.score < 0.25 for det in detections])
++        features = np.asarray([det.feature for det in detections])
++        positions = np.asarray([det.to_xyah() for det in detections])
++        for index, track in enumerate(tracks):
++            needs_check = very_weak if track.state == TrackState.Tracked else np.ones(len(detections), dtype=bool)
++            if not np.any(needs_check):
++                continue
++            geometry = distances[index].copy()
++            distances[index, needs_check] = np.inf
++            if len(track.recent_features) < 3:
++                continue
++            similarity = (np.asarray(track.recent_features) @ features.T).max(axis=0)
++            motion = self.kalman_filter.gating_distance(track.mean, track.covariance, positions, only_position=True)
++            allowed = needs_check & (geometry <= 0.8) & (similarity >= 0.65) & (motion <= 5.9915)
++            distances[index, allowed] = 0.35 * geometry[allowed] + 0.65 * (1 - similarity[allowed])
++        return distances
++
++    def update(self, output_results, img_info=None, img_size=None, features=None):
+         self.frame_id += 1
+         activated_stracks = []
+         refind_stracks = []
+@@ -194,7 +227,7 @@ class BYTETracker(object):
+ 
+         if len(dets) > 0:
+             '''Detections'''
+-            detections = [STrack(STrack.tlbr_to_tlwh(tlbr), s, idx) for
++            detections = [STrack(STrack.tlbr_to_tlwh(tlbr), s, idx, features[idx] if features is not None else None) for
+                           (tlbr, s, idx) in zip(dets, scores_keep, det_idxes_keep)]
+         else:
+             detections = []
+@@ -234,13 +267,19 @@ class BYTETracker(object):
+         # association the untrack to the low score detections
+         if len(dets_second) > 0:
+             '''Detections'''
+-            detections_second = [STrack(STrack.tlbr_to_tlwh(tlbr), s, idx) for
++            detections_second = [STrack(STrack.tlbr_to_tlwh(tlbr), s, idx, features[idx] if features is not None else None) for
+                                  (tlbr, s, idx) in zip(dets_second, scores_second, det_idxes_second)]
+         else:
+             detections_second = []
+-        r_tracked_stracks = [strack_pool[i]
+-                             for i in u_track if strack_pool[i].state == TrackState.Tracked]
+-        dists = matching.iou_distance(r_tracked_stracks, detections_second)
++        r_tracked_stracks = [
++            strack_pool[i] for i in u_track
++            if strack_pool[i].state == TrackState.Tracked or (
++                features is not None
++                and self.frame_id - strack_pool[i].end_frame <= self.recovery_frames
++                and len(strack_pool[i].recent_features) >= 3
++            )
++        ]
++        dists = self.weak_match_cost(r_tracked_stracks, detections_second, features is not None)
+         matches, u_track, u_detection_second = matching.linear_assignment(
+             dists, thresh=0.5)
+         for itracked, idet in matches:
+diff --git a/mot/run_tracker.py b/mot/run_tracker.py
+index 849fdb4..27ba89b 100644
+--- a/mot/run_tracker.py
++++ b/mot/run_tracker.py
+@@ -8,6 +8,7 @@ from PIL import Image
+ from yacs.config import CfgNode
+ 
+ from mot.deep_sort import preprocessing
++from mot.appearance import sample_gallery
+ from mot.tracklet_processing import save_tracklets, save_tracklets_csv, refine_tracklets, save_tracklets_txt
+ from mot.tracker import DeepsortTracker, ByteTrackerIOU
+ from mot.video_output import FileVideo, DisplayVideo, annotate_video_with_tracklets
+@@ -51,23 +52,23 @@ def filter_boxes(boxes, scores, classes, good_classes, min_confid=0.5, mask=None
+ 
+     Returns
+     ------
+-    final_boxes: list(list)
+-        The boxes that matched all criteria.
++    final_boxes: list(tuple)
++        The boxes that matched all criteria, together with their scores and classes.
+     """
+     good_boxes = []
+     for bbox, score, cl in zip(boxes, scores, classes):
+         if score < min_confid or cl not in good_classes:
+             continue
+-        good_boxes.append(bbox)
++        good_boxes.append((bbox, score, cl))
+ 
+     if mask is None:
+         return good_boxes
+ 
+     final_boxes = []
+-    for bbox in good_boxes:
++    for bbox, score, cl in good_boxes:
+         cx, cy = int(bbox[0]), int(bbox[1])
+-        if mask[cy, cx] > 0:
+-            final_boxes.append(bbox)
++        if 0 <= cy < mask.shape[0] and 0 <= cx < mask.shape[1] and mask[cy, cx] > 0:
++            final_boxes.append((bbox, score, cl))
+     return final_boxes
+ 
+ def box_change_skewed(box, prev_box, skew_ratio=0.1, eps=1e-5):
+@@ -123,7 +124,7 @@ def run_mot(cfg: CfgNode):
+                                       remove_classifier=True)
+     if cfg.MOT.REID_FP16:
+         reid_model.half()
+-    reid_model.to(device)
++    reid_model.to(torch.device("mps") if cfg.MOT.REID_MPS else device)
+     reid_model.eval()
+     extractor = create_extractor(FeatureExtractor, batch_size=cfg.MOT.REID_BATCHSIZE,
+                                  model=reid_model)
+@@ -157,14 +158,17 @@ def run_mot(cfg: CfgNode):
+                                   zone_matcher=zone_matcher)
+         MIN_CONFID = 0.5
+     elif cfg.MOT.TRACKER == "bytetrack_iou":
+-        tracker = ByteTrackerIOU(video_fps, zone_matcher=zone_matcher)
+-        MIN_CONFID = 0.2
++        tracker = ByteTrackerIOU(video_fps, zone_matcher=zone_matcher,
++                                 recover_tracks=cfg.MOT.RECOVER_TRACKS)
++        MIN_CONFID = 0.15 if cfg.MOT.RECOVER_TRACKS else 0.2
+     else:
+         raise ValueError("Tracker not implemented.")
+ 
+     # load detector
+     detector = load_yolo(cfg.MOT.DETECTOR)
+     detector.to(device)
++    if cfg.MOT.RECOVER_TRACKS:
++        detector.conf = MIN_CONFID
+ 
+     # load attribute extractors
+     if len(cfg.MOT.STATIC_ATTRIBUTES) > 0:
+@@ -232,8 +236,9 @@ def run_mot(cfg: CfgNode):
+         scores = [t[4] for t in res]
+         classes = [t[5] for t in res]
+ 
+-        boxes = filter_boxes(boxes, scores, classes,
+-                             cfg.MOT.TRACKED_CLASSES, MIN_CONFID, det_mask)
++        filtered = filter_boxes(boxes, scores, classes,
++                                cfg.MOT.TRACKED_CLASSES, MIN_CONFID, det_mask)
++        boxes, scores, classes = zip(*filtered) if filtered else ([], [], [])
+ 
+         boxes_tlwh = [[int(x - w / 2), int(y - h / 2), w, h]
+                       for x, y, w, h in boxes]
+@@ -321,14 +326,17 @@ def run_mot(cfg: CfgNode):
+         benchmark.register_call("displays")
+ 
+         fps_counter.step()
+-        print("\rFrame: {}/{}, fps: {:.3f}".format(
+-            frame_num, video_frames, fps_counter.value()), end="")
++        if (frame_num + 1) % 50 == 0 or frame_num + 1 == video_frames:
++            print("Frame: {}/{}, fps: {:.3f}".format(
++                frame_num + 1, video_frames, fps_counter.value()), flush=True)
+ 
+     time_taken = f"{int(timer.elapsed() / 60)} min {int(timer.elapsed() % 60)} sec"
+-    avg_fps = video_frames / timer.elapsed()
++    processed_frames = min(video_frames, 100) if cfg.DEBUG_RUN else video_frames
++    avg_fps = processed_frames / timer.elapsed()
+     log.info(
+-        f"\nTracking finished over {video_frames} frames, total time: {time_taken}, average fps: {avg_fps:.3f}.")
++        f"\nTracking finished over {processed_frames} frames, total time: {time_taken}, average fps: {avg_fps:.3f}.")
+     log.info(f"MOT Benchmark (times in ms)\n{benchmark.get_benchmark()}")
++    video_in.close()
+ 
+     ########################################
+     # Run postprocessing and save results
+@@ -359,6 +367,8 @@ def run_mot(cfg: CfgNode):
+     # compute mean features for tracks and delete frame-by-frame re-id features
+     for track in final_tracks:
+         track.compute_mean_feature()
++        if cfg.MOT.RECOVER_TRACKS:
++            track.appearance_gallery = sample_gallery(track)
+         track.features = []
+ 
+     if cfg.MOT.VIDEO_OUTPUT:
+diff --git a/mot/tracker.py b/mot/tracker.py
+index f170fbc..aac130f 100644
+--- a/mot/tracker.py
++++ b/mot/tracker.py
+@@ -125,8 +125,10 @@ class ByteTrackerIOU(TrackerBase):
+                  track_match_thresh=0.8,
+                  lost_track_keep_seconds=3,
+                  zone_matcher: Union[ZoneMatcher, None] = None,
++                 recover_tracks=False,
+                  ):
+         super().__init__(zone_matcher)
++        self.recover_tracks = recover_tracks
+         byte_track_opts = ByteTrackerOpts(track_conf_thresh, new_track_conf_thresh,
+                                           track_match_thresh, lost_track_keep_seconds)
+         self._tracker = BYTETracker(
+@@ -148,7 +150,8 @@ class ByteTrackerIOU(TrackerBase):
+             byte_input[i, :4] = det.to_tlbr()
+             byte_input[i, 4] = det.confidence
+ 
+-        stracks = self._tracker.update(byte_input)
++        features = [det.feature for det in detections] if self.recover_tracks else None
++        stracks = self._tracker.update(byte_input, features=features)
+         log.debug(
+             f"Detections: {len(detections)}, active tracks: {len(stracks)}.")
+ 
+diff --git a/mtmc/mtmc_clustering.py b/mtmc/mtmc_clustering.py
+index 4c60bc0..fcb0b54 100644
+--- a/mtmc/mtmc_clustering.py
++++ b/mtmc/mtmc_clustering.py
+@@ -1,4 +1,4 @@
+-from typing import List, Union
++from typing import Callable, List, Optional, Union
+ import time
+ import heapq
+ import numpy as np
+@@ -8,6 +8,7 @@ from scipy.cluster import hierarchy
+ from tools.metrics import cosine_sim
+ from tools.data_structures import DSU
+ from tools import log
++from mot.appearance import track_similarity
+ from mot.tracklet import Tracklet
+ from mtmc.cameras import CameraLayout
+ from mtmc.multicam_tracklet import MulticamTracklet, have_mutual_cams
+@@ -74,7 +75,9 @@ def multicam_track_similarity(mtrack1: MulticamTracklet, mtrack2: MulticamTrackl
+ def mtmc_clustering(tracks: List[List[Tracklet]],
+                     cams: Union[CameraLayout, None],
+                     min_sim: float = 0.5,
+-                    linkage: str = "average") -> List[MulticamTracklet]:
++                    linkage: str = "average",
++                    pair_filter: Optional[Callable[[Tracklet, Tracklet], bool]] = None,
++                    use_gallery: bool = False) -> List[MulticamTracklet]:
+     """Perform multi-camera tracklet clustering.
+ 
+     Parameters
+@@ -83,6 +86,8 @@ def mtmc_clustering(tracks: List[List[Tracklet]],
+     cams: camera layout of the system
+     min_sim: minimum similarity score between tracklet mean features to merge (default 0.5)
+     linkage: linkage method to use in merging from: ('average', 'single', 'complete')
++    pair_filter: additional compatibility check for pairs that pass the camera and time checks.
++        use_gallery: compare representative crops in addition to the mean feature.
+ 
+     Returns
+     -------
+@@ -110,6 +115,8 @@ def mtmc_clustering(tracks: List[List[Tracklet]],
+     for i in range(n):
+         for j in range(i, n):
+             is_comp = tracks_compatible(all_tracks[i], all_tracks[j], cams)
++            if is_comp and pair_filter is not None:
++                is_comp = pair_filter(all_tracks[i], all_tracks[j])
+             compat[i, j] = is_comp
+             compat[j, i] = is_comp
+ 
+@@ -126,6 +133,12 @@ def mtmc_clustering(tracks: List[List[Tracklet]],
+     device = "cuda" if torch.cuda.is_available() else "cpu"
+     f.to(device)
+     sim = torch.matmul(f, f.T).cpu().numpy()
++    if use_gallery:
++        for i, first in enumerate(all_tracks):
++            for j in range(i + 1, n):
++                second = all_tracks[j]
++                if first.cam != second.cam:
++                    sim[i, j] = sim[j, i] = track_similarity(first, second, sim[i, j])
+     log.info(f"Precomputation finished, took {time.time() - log_start_time:.3f} s.")
+ 
+     # initialize multicam tracklets
+diff --git a/mtmc/run_mtmc.py b/mtmc/run_mtmc.py
+index ddc7703..316b43c 100644
+--- a/mtmc/run_mtmc.py
++++ b/mtmc/run_mtmc.py
+@@ -60,7 +60,8 @@ def run_mtmc(cfg: CN):
+             track.compute_mean_feature()
+ 
+     multicam_tracks = mtmc_clustering(tracks, cams, min_sim=cfg.MTMC.MIN_SIM,
+-                                      linkage=cfg.MTMC.LINKAGE)
++                                      linkage=cfg.MTMC.LINKAGE,
++                                      use_gallery=cfg.MTMC.USE_APPEARANCE_GALLERY)
+ 
+     mtmc_pickle_path = os.path.join(cfg.OUTPUT_DIR, f"{MTMC_TRACKLETS_NAME}.pkl")
+     with open(mtmc_pickle_path, "wb") as f:
+diff --git a/tools/metrics.py b/tools/metrics.py
+index 70f41f5..7076633 100644
+--- a/tools/metrics.py
++++ b/tools/metrics.py
+@@ -11,7 +11,7 @@ def iou(box1_tlwh, box2_tlwh):
+ 
+     if x > 0 and y > 0:
+         a1 = (box1[2] - box1[0]) * (box1[3] - box1[1])
+-        a2 = (box2[2] - box2[0]) * (box1[3] - box2[1])
++        a2 = (box2[2] - box2[0]) * (box2[3] - box2[1])
+         return (x * y) / (a1 + a2 - x * y)
+     return .0
+ 
+diff --git a/tools/preprocessing.py b/tools/preprocessing.py
+index 7ee6fc0..f517f2a 100644
+--- a/tools/preprocessing.py
++++ b/tools/preprocessing.py
+@@ -48,7 +48,7 @@ def extract_image_patch(image, bbox, patch_shape=None):
+ 
+     # convert to top left, bottom right
+     bbox[2:] += bbox[:2]
+-    bbox = bbox.astype(np.int)
++    bbox = bbox.astype(int)
+ 
+     # clip at image boundaries
+     bbox[:2] = np.maximum(0, bbox[:2])
+diff --git a/mot/appearance.py b/mot/appearance.py
+new file mode 100644
+index 0000000..334f90a
+--- /dev/null
++++ b/mot/appearance.py
+@@ -0,0 +1,27 @@
++"""Keep representative views of an object for appearance matching."""
++
++import numpy as np
++
++
++def sample_gallery(track, limit=12):
++    """Pick a confident crop from each part of the observed track."""
++    confidence = np.asarray(track.conf)
++    strong = np.flatnonzero(confidence >= 0.5)
++    if not len(strong):
++        return None
++    indices = [group[np.argmax(confidence[group])] for group in np.array_split(strong, min(limit, len(strong)))]
++    return np.asarray([track.features[index] for index in indices], dtype=np.float32)
++
++
++def track_similarity(first, second, mean_score=None):
++    """Compare views in both directions, requiring support across multiple crops."""
++    if mean_score is None:
++        mean_score = float(np.dot(first.mean_feature, second.mean_feature))
++    a = getattr(first, "appearance_gallery", None)
++    b = getattr(second, "appearance_gallery", None)
++    if a is None or b is None or min(len(a), len(b)) < 2:
++        return mean_score
++    scores = a @ b.T
++    a_support = np.partition(scores.max(axis=1), -2)[-2:].mean()
++    b_support = np.partition(scores.max(axis=0), -2)[-2:].mean()
++    return float(0.55 * mean_score + 0.45 * min(a_support, b_support))

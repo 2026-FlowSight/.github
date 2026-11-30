@@ -1,0 +1,47 @@
+diff --git a/load_model.py b/load_model.py
+index 3bcbda6..04b39ad 100644
+--- a/load_model.py
++++ b/load_model.py
+@@ -120,7 +120,7 @@ def load_model_from_opts(opts_file, ckpt=None, return_feature=False, remove_clas
+     if model_type in ("resnet", "resnet_ibn"):
+         model = create_model(n_classes, "resnet", droprate=droprate, ibn=(model_type == "resnet_ibn"),
+                              stride=stride, circle=return_feature, linear_num=linear_num,
+-                             model_subtype=model_subtype, mixstyle=mixstyle)
++                             model_subtype=model_subtype, mixstyle=mixstyle, pretrained=ckpt is None)
+     elif model_type == "densenet":
+         model = create_model(n_classes, "densenet", droprate=droprate, circle=return_feature,
+                              linear_num=linear_num)
+diff --git a/model.py b/model.py
+index fc3d8ba..43b3482 100644
+--- a/model.py
++++ b/model.py
+@@ -71,23 +71,23 @@ class ClassBlock(nn.Module):
+ class ft_net(nn.Module):
+ 
+     def __init__(self, class_num=751, droprate=0.5, stride=2, circle=False, ibn=False, linear_num=512,
+-                 model_subtype="50", mixstyle=True):
++                 model_subtype="50", mixstyle=True, pretrained=True):
+         super(ft_net, self).__init__()
+         if model_subtype in ("50", "default"):
+             if ibn:
+                 model_ft = torch.hub.load(
+-                    'XingangPan/IBN-Net', 'resnet50_ibn_a', pretrained=True)
++                    'XingangPan/IBN-Net', 'resnet50_ibn_a', pretrained=pretrained)
+             else:
+-                model_ft = models.resnet50(weights="IMAGENET1K_V2")
++                model_ft = models.resnet50(weights="IMAGENET1K_V2" if pretrained else None)
+         elif model_subtype == "101":
+             if ibn:
+-                model_ft = torch.hub.load("XingangPan/IBN-Net", "resnet101_ibn_a", pretrained=True)
++                model_ft = torch.hub.load("XingangPan/IBN-Net", "resnet101_ibn_a", pretrained=pretrained)
+             else:
+-                model_ft = models.resnet101(weights="IMAGENET1K_V2")
++                model_ft = models.resnet101(weights="IMAGENET1K_V2" if pretrained else None)
+         elif model_subtype == "152":
+             if ibn:
+                 raise ValueError("Resnet152 has no IBN variants available.")
+-            model_ft = models.resnet152(weights="IMAGENET1K_V2")
++            model_ft = models.resnet152(weights="IMAGENET1K_V2" if pretrained else None)
+         else:
+             raise ValueError(f"Resnet model subtype: {model_subtype} is invalid, choose from: ['50','101','152'].")
+         

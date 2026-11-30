@@ -1,0 +1,236 @@
+{
+  "tracks_by_direction": {
+    "c006": {
+      "unknown": 16,
+      "westbound": 42,
+      "eastbound": 38
+    },
+    "c009": {
+      "westbound": 39,
+      "unknown": 7,
+      "eastbound": 43
+    }
+  },
+  "links": {
+    "2": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "3": {
+      "c006": null,
+      "c009": "westbound"
+    },
+    "4": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "6": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "7": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "8": {
+      "c006": null,
+      "c009": "westbound"
+    },
+    "11": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "12": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "13": {
+      "c006": "eastbound",
+      "c009": null
+    },
+    "14": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "15": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "16": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "18": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "20": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "21": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "22": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "23": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "24": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "25": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "26": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "30": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "32": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "38": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "39": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "42": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "43": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "45": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "47": {
+      "c006": null,
+      "c009": "westbound"
+    },
+    "48": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "49": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "50": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "53": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "55": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "56": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "58": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "59": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "60": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "61": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "64": {
+      "c006": null,
+      "c009": null
+    },
+    "66": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "68": {
+      "c006": null,
+      "c009": null
+    },
+    "70": {
+      "c006": null,
+      "c009": null
+    },
+    "71": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "77": {
+      "c006": null,
+      "c009": "eastbound"
+    },
+    "78": {
+      "c006": null,
+      "c009": "eastbound"
+    },
+    "79": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "80": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "81": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "82": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "85": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "86": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "88": {
+      "c006": "westbound",
+      "c009": "westbound"
+    },
+    "90": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    },
+    "94": {
+      "c006": "eastbound",
+      "c009": "eastbound"
+    }
+  },
+  "rejected_candidates_after_time_check": {
+    "opposite_directions": 1039,
+    "reversed_camera_order": 146
+  }
+}

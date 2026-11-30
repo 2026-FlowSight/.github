@@ -1,0 +1,12 @@
+{
+  "eastbound": {
+    "log_speed": 2.7798236585328886,
+    "spread": 0.35,
+    "samples": 13
+  },
+  "westbound": {
+    "log_speed": 2.7830888482072105,
+    "spread": 0.35,
+    "samples": 25
+  }
+}

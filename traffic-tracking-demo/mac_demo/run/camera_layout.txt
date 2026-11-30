@@ -1,0 +1,21 @@
+# CityFlow S02: c006 c009
+fps
+5 5
+
+offset
+-2.5 -2.0
+
+scales
+1.0 1.0
+
+compatibility
+0 1
+1 0
+
+dtmin
+0.0 -6.0
+-6.0 0.0
+
+dtmax
+0.0 6.0
+6.0 0.0

@@ -1,0 +1,119 @@
+{
+  "min_iou_for_box_match": 0.5,
+  "min_matching_frames_for_link": 3,
+  "cameras": [
+    "c025",
+    "c026",
+    "c027",
+    "c028"
+  ],
+  "annotated_ids_by_camera": {
+    "c025": 24,
+    "c026": 28,
+    "c027": 28,
+    "c028": 22
+  },
+  "predicted_ids_by_camera": {
+    "c025": 31,
+    "c026": 31,
+    "c027": 38,
+    "c028": 65
+  },
+  "annotated_ids_visible_in_multiple_cameras": 37,
+  "annotated_ids_individually_found_in_multiple_cameras": 36,
+  "annotated_ids_visible_in_all_cameras": 6,
+  "correctly_linked_all_camera_annotated_ids": 1,
+  "correctly_linked_unique_annotated_ids": 18,
+  "unique_shared_id_recall": 0.4864864864864865,
+  "predicted_cross_camera_links": 27,
+  "correct_links": 18,
+  "wrong_links": 3,
+  "unverified_links": 6,
+  "precision_among_verifiable_links": 0.8571428571428571,
+  "identity_metrics_all_predictions": {
+    "idf1": 0.45902565841528203,
+    "idp": 0.3484042553191489,
+    "idr": 0.6725736999006293,
+    "idtp": 4061.0,
+    "idfp": 7595.0,
+    "idfn": 1977.0
+  },
+  "identity_metrics_excluding_unmatched_predictions": {
+    "idf1": 0.7454111600587372,
+    "idp": 0.8359407163441746,
+    "idr": 0.6725736999006293,
+    "idtp": 4061.0,
+    "idfp": 797.0,
+    "idfn": 1977.0
+  },
+  "handoffs": {
+    "correct": 29,
+    "wrong": 3,
+    "unverified": 6
+  },
+  "junctions": {
+    "shared": 15,
+    "found": 11
+  },
+  "camera_pair": {
+    "cameras": [
+      "c027",
+      "c026"
+    ],
+    "shared": 15,
+    "found": 12
+  },
+  "local_annotations": {
+    "c025": {
+      "0": 397,
+      "1": 434,
+      "46": 436,
+      "2": 435,
+      "3": 369,
+      "117": 347,
+      "7": 453,
+      "54": 398,
+      "52": 351,
+      "29": 352,
+      "112": 381,
+      "33": 438,
+      "10": 354,
+      "12": 439,
+      "13": 358,
+      "15": 359,
+      "123": 391,
+      "19": 364
+    },
+    "c026": {
+      "22": 397,
+      "23": 434,
+      "24": 369,
+      "27": 347,
+      "105": 349,
+      "104": 453,
+      "9": 454,
+      "32": 464,
+      "34": 354,
+      "35": 439,
+      "36": 358,
+      "37": 359,
+      "109": 425
+    },
+    "c027": {
+      "39": 392,
+      "51": 477,
+      "56": 481,
+      "106": 482
+    },
+    "c028": {
+      "60": 396,
+      "70": 489,
+      "76": 472,
+      "73": 472,
+      "110": 432,
+      "95": 477,
+      "98": 478,
+      "92": 491
+    }
+  }
+}

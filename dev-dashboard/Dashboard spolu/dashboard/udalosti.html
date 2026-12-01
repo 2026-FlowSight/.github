@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FlowSight · Udalosti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..100,400..700&display=swap">
+<link rel="stylesheet" href="../static/css/topbar.css">
+<link rel="stylesheet" href="../static/css/vyhladaj.css">
+<link rel="stylesheet" href="../static/css/events.css">
+<script defer src="../static/js/map_api.js"></script>
+<script defer src="../static/js/site_switch.js"></script>
+<script defer src="../data/cameras.js"></script>
+<script defer src="../data/events.js"></script>
+<script defer src="../static/js/events.js"></script>
+</head>
+<body>
+<svg class="icon-library" aria-hidden="true"><defs>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5h11v8H3z"/><path d="m14 11 6-3v9l-6-3"/><path d="M6 16.5 5 20m6-3.5 1 3.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5m0 3v.01"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4a1.5 1.5 0 0 1 3 0v6.5A6.5 6.5 0 0 1 10.5 20h0A5.5 5.5 0 0 1 6 17.6L4 14.5a1.6 1.6 0 0 1 2.6-1.8L8 14"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-1"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+ <a class="brand" href="mapa.html" aria-label="FlowSight – mapa mesta Pezinok">
+  <svg class="crest" viewBox="0 0 40 46" aria-hidden="true">
+   <path class="crest-shield" d="M3 3h34v19c0 11.2-7.4 18.6-17 21C10.4 40.6 3 33.2 3 22z"/>
+   <path class="crest-tower" d="M13 33V18.5h-1.6v-4.2h2.6v2h2.3v-2h2.4v2H21v-2h2.4v2h2.3v-2h2.6v4.2h-1.6V33z"/>
+   <path class="crest-gate" d="M17.6 33v-4.6a2.4 2.4 0 0 1 4.8 0V33z"/>
+  </svg>
+  <span class="brand-text"><b>Mapa mesta Pezinok</b><small>FlowSight · kamery a parkoviská</small></span>
+ </a>
+ <nav class="nav" aria-label="Moduly">
+  <a href="mapa.html">Mapa</a>
+  <a id="nav-search" href="/dashboard/vyhladaj.html">Vyhľadávanie</a>
+  <a href="/dashboard/udalosti.html" aria-current="page">Události</a>
+  <a id="nav-search" href="">Vozidlá</a>
+  <a id="nav-search" href="">Štatistiky</a>
+ </nav>
+ <div class="site-switch" role="group" aria-label="Lokalita">
+   <div data-site="pezinok">Pezinok</div>
+   <div data-site="roundabout">RoundaboutHD</div>
+ </div>
+ <div id="fresh" class="fresh" data-state="loading" role="status" aria-live="polite"><i></i><span>Načítavam…</span></div>
+</header>
+
+<main class="page events-page">
+ <div class="page-head">
+  <h1>Udalosti</h1>
+  <p>Čo FlowSight zachytil na mestských kamerách a čo treba preveriť. Najnovšie hore.</p>
+ </div>
+
+ <div class="events-layout">
+  <section class="panel feed" aria-labelledby="feed-title">
+   <h2 id="feed-title" class="sr-only">Zoznam udalostí</h2>
+   <div class="feed-tools">
+    <div class="segmented status-tabs" id="status-tabs" role="radiogroup" aria-label="Stav udalosti"></div>
+    <div class="type-filter" id="type-filter" role="group" aria-label="Typ udalosti"></div>
+   </div>
+   <ol id="feed" class="feed-list"></ol>
+   <div id="feed-empty" class="feed-empty" hidden>
+    <p id="feed-empty-text"></p>
+    <button type="button" class="link-button" id="feed-reset">Zobraziť všetky udalosti</button>
+   </div>
+  </section>
+
+  <section class="panel detail" id="detail" aria-live="polite" aria-labelledby="detail-title"></section>
+ </div>
+
+ <footer class="footer">
+  <span>FlowSight · udalosti · ukážka rozhrania. Udalosti sú vymyslené a zmeny stavu sa po obnovení stránky stratia.</span>
+ </footer>
+</main>
+</body>
+</html>

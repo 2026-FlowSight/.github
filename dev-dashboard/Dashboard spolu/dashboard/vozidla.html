@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowSight · Prehliadanie vozidiel</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../static/css/vyhladaj.css">
+<link rel="stylesheet" href="../static/css/vozidla.css">
+<script defer src="../static/js/vozidla.js"></script>
+</head>
+<body>
+<header class="appbar">
+ <a class="brand" href="mapa.html" aria-label="FlowSight Pezinok">
+  <svg class="brand-mark" viewBox="0 0 32 36" aria-hidden="true"><path d="M3 3h26v15c0 8-6 13.5-13 15C9 31.5 3 26 3 18Z"/><circle cx="16" cy="16" r="5.2"/><circle cx="16" cy="16" r="1.6"/></svg>
+  <span class="brand-name">FlowSight</span><span class="brand-city">Pezinok</span>
+ </a>
+ <nav class="modules" aria-label="Moduly dashboardu">
+  <a class="module" href="mapa.html">Mapa</a>
+  <a class="module" href="udalosti.html">Udalosti</a>
+  <a class="module is-current" href="vozidla.html" aria-current="page">Vozidlá</a>
+  <a class="module" href="index.html">Vyhľadávanie</a>
+ </nav>
+ <span id="mode-pill" class="mode-pill" data-mode="demo"><i></i><span id="mode-label">Načítavam…</span></span>
+</header>
+
+<main class="page">
+ <div class="page-head">
+  <h1>Prehliadanie vozidiel</h1>
+  <p>Každá karta je jedno vozidlo a jeho najlepší záber. Kliknutím sa otvoria všetky pohľady a prejazdy.</p>
+ </div>
+
+ <div class="layout vlayout">
+  <form id="filters" class="panel vfilters">
+   <section class="vsec">
+    <h2>Časové obdobie</h2>
+    <div class="vrow">
+     <label>Od<input id="f-date" type="date"></label><label class="visually-hidden">čas</label>
+     <input id="f-time" type="time" aria-label="Čas od">
+    </div>
+    <div class="vrow">
+     <label>Do<input id="t-date" type="date"></label>
+     <input id="t-time" type="time" aria-label="Čas do">
+    </div>
+    <div class="chips" id="quick">
+     <label class="chip"><input type="radio" name="quick" value="24h" checked><span>Posledných 24 hodín</span></label>
+     <label class="chip"><input type="radio" name="quick" value="today"><span>Dnes</span></label>
+     <label class="chip"><input type="radio" name="quick" value="yesterday"><span>Včera</span></label>
+     <label class="chip"><input type="radio" name="quick" value="7d"><span>Posledných 7 dní</span></label>
+    </div>
+   </section>
+
+   <section class="vsec">
+    <h2>Kamery <span class="vlinks"><button type="button" id="cams-all">Vybrať všetky</button><button type="button" id="cams-none">Zrušiť výber</button></span></h2>
+    <div id="cams" class="checks"></div>
+   </section>
+
+   <section class="vsec" id="sec-color" hidden>
+    <h2>Farba</h2>
+    <div id="colors" class="swatches"></div>
+   </section>
+
+   <section class="vsec" id="sec-body" hidden>
+    <h2>Typ vozidla</h2>
+    <div id="bodies" class="chips"></div>
+   </section>
+
+   <button class="primary" type="submit">Hľadať</button>
+   <button class="secondary" type="reset" id="clear">Vymazať filtre</button>
+  </form>
+
+  <section class="panel vresults">
+   <div class="results-head">
+    <h2 id="count">Nájdených: —</h2>
+    <label class="vsort">Zoradiť
+     <select id="sort"><option value="time">podľa času</option><option value="quality">podľa kvality záberu</option></select>
+    </label>
+   </div>
+   <div id="grid" class="vgrid" aria-busy="true"></div>
+   <p id="empty" class="vempty" hidden>V tomto rozsahu nie je žiadne vozidlo. Skús väčšie časové okno alebo menej filtrov.</p>
+   <nav id="pager" class="pager" aria-label="Stránkovanie"></nav>
+   <p id="shown" class="note"></p>
+  </section>
+ </div>
+</main>
+
+<dialog id="detail" class="vdetail" aria-labelledby="d-title">
+ <div class="vdetail-head">
+  <div><h2 id="d-title">Vozidlo</h2><p id="d-sub" class="hint"></p></div>
+  <button type="button" class="secondary" id="d-close">Zavrieť</button>
+ </div>
+ <div class="vdetail-body">
+  <div class="vcarousel">
+   <button type="button" class="vnav" data-dir="-1" aria-label="Predchádzajúci pohľad">‹</button>
+   <figure><img id="d-img" alt=""><figcaption id="d-cap"></figcaption></figure>
+   <button type="button" class="vnav" data-dir="1" aria-label="Nasledujúci pohľad">›</button>
+  </div>
+  <div id="d-thumbs" class="vthumbs"></div>
+ </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html><html lang="sk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trasa vozidla · FlowSight</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="../static/css/map.css">
+<link rel="stylesheet" href="../static/css/topbar.css">
+<link rel="stylesheet" href="../static/css/trasa.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<script defer src="../static/js/map_api.js"></script>
+<script defer src="../static/js/site_switch.js"></script>
+<script defer src="../static/js/map_core.js"></script>
+<script defer src="../static/js/track_map.js"></script>
+</head><body>
+
+<svg class="sprite" aria-hidden="true"><defs>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5h10.5v7.5H3.5z"/><path d="m14 10.6 5.5-2.6v8.5L14 13.9"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 16.5v-9h3.2a2.8 2.8 0 0 1 0 5.6H10"/></symbol>
+    <symbol id="i-boundary" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.9 7.5 9 4.3-1.1 7.5-4.6 7.5-9V6z" stroke-dasharray="3 2.6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v3m0 13v3M2.5 12h3m13 0h3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2m0-8.4v.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
+</defs></svg>
+
+<header class="topbar">
+    <a class="brand" href="mapa.html" aria-label="FlowSight – mapa mesta Pezinok">
+    <svg class="crest" viewBox="0 0 40 46" aria-hidden="true">
+    <path class="crest-shield" d="M3 3h34v19c0 11.2-7.4 18.6-17 21C10.4 40.6 3 33.2 3 22z"/>
+    <path class="crest-tower" d="M13 33V18.5h-1.6v-4.2h2.6v2h2.3v-2h2.4v2H21v-2h2.4v2h2.3v-2h2.6v4.2h-1.6V33z"/>
+    <path class="crest-gate" d="M17.6 33v-4.6a2.4 2.4 0 0 1 4.8 0V33z"/>
+    </svg>
+    <span class="brand-text"><b>Mapa mesta Pezinok</b><small>FlowSight · kamery a parkoviská</small></span>
+    </a>
+    <nav class="nav" aria-label="Moduly">
+    <a href="mapa.html">Mapa</a>
+    <a id="nav-search" href="/dashboard/vyhladaj.html">Vyhľadávanie</a>
+    <a id="nav-search" href="" aria-current="page">Trasa</a>
+    <a href="/dashboard/udalosti.html">Události</a>
+    <a id="nav-search" href="">Vozidlá</a>
+
+    <a id="nav-search" href="">Štatistiky</a>
+    </nav>
+    <div class="site-switch" role="group" aria-label="Lokalita">
+        <div data-site="pezinok">Pezinok</div>
+        <div data-site="roundabout">RoundaboutHD</div>
+    </div>
+    <div id="fresh" class="fresh" data-state="loading" role="status" aria-live="polite"><i></i><span>Načítavam…</span></div>
+</header>
+
+<main class="app">
+<aside class="side" id="track-panel" aria-label="Kamery a parkoviská">
+  <label class="search">
+   <svg aria-hidden="true"><use href="#i-search"></use></svg>
+   <input id="q" type="search" placeholder="Hľadať kameru alebo parkovisko…" autocomplete="off" spellcheck="false" aria-label="Hľadať kameru, ulicu alebo parkovisko">
+   <kbd aria-hidden="true">/</kbd>
+  </label>
+
+  <section class="card browser tracks" aria-label="Zoznam kamier a parkovísk">
+      <div id="track-summary" hidden></div>
+      <div id="track-stats" class="track-stats"></div>
+      <p id="track-meta" class="track-meta"></p>
+      <ol id="track-list" class="sight-list"></ol>
+  </section>
+ </aside>
+  <section class="mapbox" aria-label="Trasa vozidla">
+    <div id="map"></div>
+    <div class="controls">
+      <button id="zoom-in" aria-label="Priblížiť"><svg><use href="#i-plus"/></svg></button>
+      <button id="zoom-out" aria-label="Oddialiť"><svg><use href="#i-minus"/></svg></button>
+      <button id="fit" aria-label="Celú trasu"><svg><use href="#i-home"/></svg></button>
+    </div>
+    <div id="banner" class="banner" role="alert" hidden></div>
+  </section>
+</main>
+</body></html>

@@ -1,0 +1,45 @@
+flowchart LR
+    files["`**Video záznamy**
+    RoundaboutHD, CityFlowV2
+    (.mp4 / .avi)`"]
+    cameras["`**IP / PTZ kamery mesta**
+    cez existujúci Milestone NVR`"]
+    axis["`**Kamery Axis LPR**
+    samy rozpoznávajú ŠPZ`"]
+    osm["`**OpenStreetMap / OSRM**
+    mapa, cestná sieť, parkoviská`"]
+    subgraph hardware ["`Výpočtový server s GPU u mesta
+    (Jetson AGX Orin voliteľne)`"]
+        processing["`**SPRACOVANIE**
+        Načítanie snímok
+        Detekcia YOLO26n
+        Tracking ByteTrack
+        ReID embeddingy (TensorRT)
+        Spájanie áut medzi kamerami
+        Logika: smer jazdy, parkovanie, oheň`"]
+    end
+    storage[("`**ÚLOŽISKO**
+    PostgreSQL: vozidlá, prejazdy, pohľady
+    Qdrant: ReID vektory (index z PostgreSQL)
+    Disk: výrezy + zábery
+    Konfigurácia: kamery, parkoviská, cestný graf`")]
+    output["`**API A DASHBOARD**
+    FastAPI server
+    Mapa: Pezinok / RoundaboutHD
+    Vyhľadávanie, vozidlá, trasa auta
+    Udalosti, export PDF / CSV`"]
+    files -- "Offline (teraz)" --> processing
+    cameras -. "Live (neskôr)" .-> processing
+    axis -. "Udalosti ŠPZ (neskôr)" ..-> storage
+    osm -- "Mapové podklady" --> storage
+    processing --> storage
+    storage ---> output
+    class files,cameras,axis,osm input
+    class processing processing
+    class storage store
+    class output out
+    classDef input fill:#f1f4f8,stroke:#6b7a90,color:#172d4a,stroke-width:1.5px
+    classDef processing fill:#e7f0ff,stroke:#3563a5,color:#172d4a,stroke-width:1.5px
+    classDef store fill:#e4f4ee,stroke:#2d8064,color:#173e32,stroke-width:1.5px
+    classDef out fill:#f1ebff,stroke:#6a4fb3,color:#2b1d57,stroke-width:1.5px
+    style hardware fill:#ffffff,stroke:#a4afbf,color:#485365,stroke-dasharray:5 4

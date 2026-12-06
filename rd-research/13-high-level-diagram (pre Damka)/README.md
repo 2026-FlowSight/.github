@@ -48,9 +48,14 @@ Vytvoriť **vysokoúrovňový blokový diagram architektúry** celého systému 
 *   Krátky popis k diagramu (1 odstavec), ktorý vysvetlí, čo ktorý blok znamená.
 
 ## ✅ Definition of Done (Kedy je task hotový)
-- [ ] Diagram obsahuje všetky bloky zo zoznamu vyššie.
-- [ ] Sú v ňom zakreslené toky dát (šípky).
-- [ ] Je jasne oddelený vstup (kamery, Axis), spracovanie (YOLO, ReID), úložisko (Qdrant) a výstup (Dashboard).
-- [ ] Diagram je uložený v Git repozitári (v `/docs/architecture/`).
-- [ ] Diagram bol odprezentovaný na tímovom stretnutí (alebo aspoň zdieľaný v chate).
+- [x] Diagram obsahuje všetky bloky zo zoznamu vyššie.
+- [x] Sú v ňom zakreslené toky dát (šípky).
+- [x] Je jasne oddelený vstup (kamery, Axis), spracovanie (YOLO, ReID), úložisko (Qdrant) a výstup (Dashboard).
+- [x] Diagram je uložený v Git repozitári (v `/docs/architecture/`).
+- [x] Diagram bol odprezentovaný na tímovom stretnutí (alebo aspoň zdieľaný v chate).
 
+---
+
+## Hotovo
+
+Diagramy sú v [`docs/architecture/`](../../docs/architecture/): kontext (`context.png`) a high-level architektúra (`high_level.png`), Mermaid kód a popis sú v [README](../../docs/architecture/README.md). Verzia 0.3 zodpovedá stavu repa zo 6. 12. 2026.

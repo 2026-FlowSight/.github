@@ -1,0 +1,19 @@
+flowchart LR
+    cameras["Mestské IP / PTZ kamery"] --> nvr["Milestone NVR"]
+    datasets["Verejné datasety
+    RoundaboutHD, CityFlowV2"]
+    axis["Kamery Axis LPR"]
+    osm["OpenStreetMap / OSRM"]
+    flowsight["`**FlowSight**
+    Analýza videa vozidiel
+    Vývoj v škole, nasadenie u mesta`"]
+    datasets -- "Videá na vývoj a testy" --> flowsight
+    nvr -. "Záznamy a živé video (neskôr)" .-> flowsight
+    axis -. "Udalosti ŠPZ (neskôr)" ..-> flowsight
+    osm -- "Mapa, cestná sieť" --> flowsight
+    flowsight -- "Mapa, vyhľadávanie,
+    trasy áut, udalosti" --> operators["Operátori mesta / polície"]
+    class cameras,nvr,datasets,axis,osm,operators input
+    class flowsight processing
+    classDef input fill:#f1f4f8,stroke:#6b7a90,color:#172d4a,stroke-width:1.5px
+    classDef processing fill:#e7f0ff,stroke:#3563a5,color:#172d4a,stroke-width:2px

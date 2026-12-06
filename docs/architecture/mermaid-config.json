@@ -1,0 +1,7 @@
+{
+  "theme": "base",
+  "htmlLabels": false,
+  "themeVariables": {"fontFamily": "Arial, sans-serif", "fontSize": "18px", "primaryTextColor": "#172d4a", "lineColor": "#63738c", "titleColor": "#485365", "edgeLabelBackground": "#ffffff"},
+  "themeCSS": ".edgeLabel rect{fill:#fff!important;opacity:1!important} .node *{filter:none!important}",
+  "flowchart": {"curve": "basis", "nodeSpacing": 40, "rankSpacing": 130, "padding": 20, "wrappingWidth": 520, "useMaxWidth": false}
+}

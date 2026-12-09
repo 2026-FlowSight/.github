@@ -1,0 +1,40 @@
+clip_probe ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  cv acc 0.699 macroF1 0.517 [0.4580771402046288, 0.5587142526156955] | agg acc 0.737 | cross acc 0.374 F1 0.340 | mixed acc 0.563 F1 0.453 | local acc 0.551 | {'gpu_ms': (11.617450014455244, 15.410889999475328), 'cpu_ms': (64.93239999690559, 71.06418999028392)}

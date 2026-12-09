@@ -1,0 +1,147 @@
+mean_palette ...
+  cv acc 0.357 macroF1 0.160 [0.13694701212240307, 0.18224689970322835] | agg acc 0.347 | cross acc 0.509 F1 0.306 | mixed acc 0.509 F1 0.306 | local acc 0.509 | {'cpu_ms': (0.3625000099418685, 0.9019849967444314)}
+mean_learned ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.597 macroF1 0.443 [0.3844309666245483, 0.4971194024682788] | agg acc 0.635 | cross acc 0.423 F1 0.337 | mixed acc 0.435 F1 0.351 | local acc 0.426 | {'cpu_ms': (0.3053999971598387, 0.7930550098535603)}
+hsv_rules ...
+  cv acc 0.326 macroF1 0.316 [0.238909287584399, 0.37313649841925983] | agg acc 0.305 | cross acc 0.305 F1 0.232 | mixed acc 0.305 F1 0.232 | local acc 0.305 | {'cpu_ms': (0.5096999957459047, 0.9914400056004522)}
+hsv_sural ...
+  cv acc 0.497 macroF1 0.286 [0.19168849734052695, 0.3321884285203556] | agg acc 0.511 | cross acc 0.426 F1 0.342 | mixed acc 0.426 F1 0.342 | local acc 0.426 | {'cpu_ms': (0.4736499977298081, 1.018889983242843)}
+kmeans_palette ...
+  cv acc 0.451 macroF1 0.291 [0.22184187965690338, 0.35368355262811935] | agg acc 0.455 | cross acc 0.419 F1 0.346 | mixed acc 0.419 F1 0.346 | local acc 0.419 | {'cpu_ms': (0.680650002323091, 1.1910599889233708)}
+kmeans_learned ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.497 macroF1 0.370 [0.33778234709453697, 0.4045354930182921] | agg acc 0.577 | cross acc 0.321 F1 0.222 | mixed acc 0.330 F1 0.237 | local acc 0.360 | {'cpu_ms': (0.7643999997526407, 1.3251800046418787)}
+hist_knn ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.791 macroF1 0.562 [0.49334185456075846, 0.6277649893234203] | agg acc 0.812 | cross acc 0.484 F1 0.475 | mixed acc 0.793 F1 0.638 | local acc 0.823 | {'cpu_ms': (1.4696000143885612, 2.130854985443875)}
+hist_logreg ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.770 macroF1 0.567 [0.5276184640327676, 0.6042388848134875] | agg acc 0.810 | cross acc 0.402 F1 0.357 | mixed acc 0.663 F1 0.571 | local acc 0.770 | {'cpu_ms': (0.40114999865181744, 0.8829999933368523)}
+hist_svm ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.783 macroF1 0.511 [0.47950839152308994, 0.5423278861970646] | agg acc 0.816 | cross acc 0.233 F1 0.095 | mixed acc 0.670 F1 0.412 | local acc 0.798 | {'cpu_ms': (0.6693000032100827, 1.0778100258903578)}
+hist_svm_full ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.773 macroF1 0.513 [0.4818099764101725, 0.5409025991223474] | agg acc 0.810 | cross acc 0.235 F1 0.090 | mixed acc 0.695 F1 0.467 | local acc 0.802 | {'cpu_ms': (0.8970499911811203, 1.842060015769675)}
+hist_xgb ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.818 macroF1 0.622 [0.5462448610051377, 0.6815656240070654] | agg acc 0.848 | cross acc 0.463 F1 0.331 | mixed acc 0.809 F1 0.704 | local acc 0.823 | {'cpu_ms': (1.687099997070618, 5.3534150065388495)}
+hist_svm_ns ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.815 macroF1 0.577 [0.5341580275045013, 0.6201461112356351] | agg acc 0.838 | cross acc 0.456 F1 0.330 | mixed acc 0.756 F1 0.659 | local acc 0.840 | {'cpu_ms': (0.5810000147903338, 1.076320005813613)}
+hist_knn_wb ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.756 macroF1 0.536 [0.46946049825176456, 0.5994828913409141] | agg acc 0.780 | cross acc 0.544 F1 0.470 | mixed acc 0.744 F1 0.580 | local acc 0.793 | {'cpu_ms': (4.069650007295422, 16.558025001722832)}
+hist_svm_ns_wb ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.795 macroF1 0.522 [0.4938533138234157, 0.5476076665429486] | agg acc 0.814 | cross acc 0.484 F1 0.383 | mixed acc 0.747 F1 0.618 | local acc 0.814 | {'cpu_ms': (2.1416000090539455, 11.994780001987237)}
+hist_xgb_wb ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.799 macroF1 0.593 [0.5217481472252332, 0.6429739081461093] | agg acc 0.826 | cross acc 0.474 F1 0.380 | mixed acc 0.751 F1 0.591 | local acc 0.779 | {'cpu_ms': (2.7793000190285966, 15.594349993625652)}
+mnv3s ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.890 macroF1 0.684 [0.6212654006649353, 0.7402898863524549] | agg acc 0.906 | cross acc 0.556 F1 0.468 | mixed acc 0.853 F1 0.744 | local acc 0.753 | {'gpu_ms': (11.496049992274493, 17.405959979805623), 'cpu_ms': (6.75910001154989, 8.214534998114686)}
+mnv3l ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+  cv acc 0.894 macroF1 0.733 [0.6307926033625281, 0.7932294256110655] | agg acc 0.900 | cross acc 0.593 F1 0.517 | mixed acc 0.881 F1 0.796 | local acc 0.802 | {'gpu_ms': (14.14560001285281, 20.659179989888784), 'cpu_ms': (9.736650012200698, 12.131910015887113)}
+clip_zs ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  cv acc 0.654 macroF1 0.478 [0.4167450381463502, 0.5281615662021357] | agg acc 0.673 | cross acc 0.577 F1 0.528 | mixed acc 0.577 F1 0.528 | local acc 0.577 | {'gpu_ms': (11.449349985923618, 15.096684993477536), 'cpu_ms': (64.97164999018423, 72.30814501963323)}
+clip_probe ...
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\sklearn\model_selection\_split.py:1035: UserWarning: The least populated class in y has only 3 members, which is less than n_splits=5.
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+C:\Users\adria\AppData\Roaming\Python\Python313\site-packages\open_clip\factory.py:450: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+Traceback (most recent call last):
+  File "C:\Users\adria\OneDrive\Počítač\VSETKO\ŠKOLA_Ing\TP1\FlowSight\rd-research\05-color-classification\compare.py", line 248, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\adria\OneDrive\Počítač\VSETKO\ŠKOLA_Ing\TP1\FlowSight\rd-research\05-color-classification\compare.py", line 233, in main
+    out, m, rows = run(name, cmap, rb, cd, labels)
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adria\OneDrive\Počítač\VSETKO\ŠKOLA_Ing\TP1\FlowSight\rd-research\05-color-classification\compare.py", line 191, in run
+    for i, p in zip(te, to(make().fit(Xtr, ytr).predict([cd[0][i] for i in te]))):
+                           ~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\adria\OneDrive\Počítač\VSETKO\ŠKOLA_Ing\TP1\FlowSight\rd-research\05-color-classification\methods.py", line 315, in fit
+    self.clf = LogisticRegression(C=2, max_iter=3000, class_weight="balanced").fit(self.embed(imgs), y)
+                                                                                   ~~~~~~~~~~^^^^^^
+  File "C:\Users\adria\OneDrive\Počítač\VSETKO\ŠKOLA_Ing\TP1\FlowSight\rd-research\05-color-classification\methods.py", line 305, in embed
+    x = torch.stack([self.pre(Image.fromarray(cv2.cvtColor(c, cv2.COLOR_BGR2RGB))) for c in imgs[i:i + 64]]).to(self.dev)
+RuntimeError: CUDA error: unknown error
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

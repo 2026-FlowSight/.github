@@ -1,0 +1,5 @@
+# obrazky sa daju znova vyrobit skriptmi v tools/ (download_roundabout, extract_crops, label_prep)
+dataset/roundabout/
+dataset/videos/
+dataset/label_imgs/
+__pycache__/

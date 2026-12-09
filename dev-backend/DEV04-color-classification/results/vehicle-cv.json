@@ -1,0 +1,3089 @@
+{
+  "provenance": {
+    "labels_sha256": "fd7b637d0b8950e8cc1e5ee44b568219764df99ecfc1e9dc32a154c58a3437f7",
+    "author_labels_sha256": "cf5efe21e983a4869f3786f22114d1a8b604e8bc067bf0557b245761dc2e1f9d",
+    "decoded_samples_sha256": "67a9b2adb9e9ab6e283404374ad55278052d08bd6929bd317305d42e64dd360f",
+    "code_sha256": {
+      "evaluate.py": "c1b523db6ece533d03ea225d297341c2d38ad92136f7c576f389894d4b9e31b2",
+      "color_classifier.py": "032ccfeed968492ebc967c527e4c8ad567f2348808d187404bbab6ea0d26d273"
+    },
+    "versions": {
+      "python": "3.13.1",
+      "numpy": "2.2.3",
+      "opencv": "5.0.0",
+      "scikit_learn": "1.7.1"
+    },
+    "limitations": [
+      "Exploratory analysis of previously inspected project data.",
+      "Numeric tracker IDs approximate arrival order and cannot exclude fragmented identities.",
+      "Crop-level intervals do not account for shared camera and vehicle dependence.",
+      "RoundaboutHD colors are the authors' per-track labels (trucks: cab color); clear means our AI annotation agrees. Project video labels are AI annotations and some colors have no support."
+    ]
+  },
+  "roundabout_identity_keys": [
+    "roundabout:R_test_0003",
+    "roundabout:R_test_0004",
+    "roundabout:R_test_0010",
+    "roundabout:R_test_0011",
+    "roundabout:R_test_0013",
+    "roundabout:R_test_0015",
+    "roundabout:R_test_0016",
+    "roundabout:R_test_0025",
+    "roundabout:R_test_0032",
+    "roundabout:R_test_0044",
+    "roundabout:R_test_0045",
+    "roundabout:R_test_0051",
+    "roundabout:R_test_0053",
+    "roundabout:R_test_0057",
+    "roundabout:R_test_0062",
+    "roundabout:R_test_0063",
+    "roundabout:R_test_0064",
+    "roundabout:R_test_0070",
+    "roundabout:R_test_0073",
+    "roundabout:R_test_0075",
+    "roundabout:R_test_0077",
+    "roundabout:R_test_0081",
+    "roundabout:R_test_0082",
+    "roundabout:R_test_0083",
+    "roundabout:R_test_0085",
+    "roundabout:R_test_0088",
+    "roundabout:R_test_0095",
+    "roundabout:R_test_0110",
+    "roundabout:R_test_0131",
+    "roundabout:R_test_0157",
+    "roundabout:R_test_0165",
+    "roundabout:R_test_0167",
+    "roundabout:R_test_0168",
+    "roundabout:R_test_0169",
+    "roundabout:R_test_0170",
+    "roundabout:R_test_0171",
+    "roundabout:R_test_0172",
+    "roundabout:R_test_0173",
+    "roundabout:R_test_0175",
+    "roundabout:R_test_0176",
+    "roundabout:R_test_0177",
+    "roundabout:R_test_0181",
+    "roundabout:R_test_0182",
+    "roundabout:R_test_0184",
+    "roundabout:R_test_0185",
+    "roundabout:R_test_0187",
+    "roundabout:R_test_0192",
+    "roundabout:R_test_0202",
+    "roundabout:R_test_0203",
+    "roundabout:R_test_0204",
+    "roundabout:R_test_0206",
+    "roundabout:R_test_0214",
+    "roundabout:R_test_0219",
+    "roundabout:R_test_0227",
+    "roundabout:R_test_0230",
+    "roundabout:R_test_0242",
+    "roundabout:R_test_0246",
+    "roundabout:R_test_0256",
+    "roundabout:R_test_0259",
+    "roundabout:R_test_0260",
+    "roundabout:R_test_0261",
+    "roundabout:R_test_0262",
+    "roundabout:R_test_0264",
+    "roundabout:R_test_0265",
+    "roundabout:R_test_0269",
+    "roundabout:R_test_0271",
+    "roundabout:R_test_0273",
+    "roundabout:R_test_0274",
+    "roundabout:R_test_0275",
+    "roundabout:R_test_0281",
+    "roundabout:R_test_0283",
+    "roundabout:R_test_0285",
+    "roundabout:R_test_0286",
+    "roundabout:R_test_0287",
+    "roundabout:R_test_0290",
+    "roundabout:R_test_0292",
+    "roundabout:R_test_0294",
+    "roundabout:R_test_0297",
+    "roundabout:R_test_0298",
+    "roundabout:R_test_0299",
+    "roundabout:R_test_0303",
+    "roundabout:R_test_0305",
+    "roundabout:R_test_0306",
+    "roundabout:R_test_0307",
+    "roundabout:R_test_0309",
+    "roundabout:R_test_0312",
+    "roundabout:R_test_0313",
+    "roundabout:R_test_0315",
+    "roundabout:R_test_0317",
+    "roundabout:R_test_0320",
+    "roundabout:R_test_0321",
+    "roundabout:R_test_0322",
+    "roundabout:R_test_0324",
+    "roundabout:R_test_0330",
+    "roundabout:R_test_0333",
+    "roundabout:R_test_0336",
+    "roundabout:R_test_0337",
+    "roundabout:R_test_0338",
+    "roundabout:R_test_0339",
+    "roundabout:R_test_0340",
+    "roundabout:R_test_0341",
+    "roundabout:R_test_0342",
+    "roundabout:R_test_0343",
+    "roundabout:R_test_0344",
+    "roundabout:R_test_0345",
+    "roundabout:R_test_0346",
+    "roundabout:R_test_0347",
+    "roundabout:R_test_0348",
+    "roundabout:R_test_0349",
+    "roundabout:R_test_0350",
+    "roundabout:R_test_0351",
+    "roundabout:R_test_0352",
+    "roundabout:R_test_0353",
+    "roundabout:R_test_0354",
+    "roundabout:R_test_0355",
+    "roundabout:R_test_0356",
+    "roundabout:R_test_0357",
+    "roundabout:R_test_0382",
+    "roundabout:R_test_0387",
+    "roundabout:R_test_0433",
+    "roundabout:R_test_0434",
+    "roundabout:R_test_0435",
+    "roundabout:R_test_0437",
+    "roundabout:R_test_0438",
+    "roundabout:R_test_0439",
+    "roundabout:R_test_0440",
+    "roundabout:R_test_0441",
+    "roundabout:R_test_0442",
+    "roundabout:R_test_0443",
+    "roundabout:R_test_0446",
+    "roundabout:R_test_0447",
+    "roundabout:R_test_0448",
+    "roundabout:R_test_0449",
+    "roundabout:R_test_0450",
+    "roundabout:R_test_0451",
+    "roundabout:R_test_0460",
+    "roundabout:R_test_0466",
+    "roundabout:R_test_0468",
+    "roundabout:R_test_0470",
+    "roundabout:R_test_0471",
+    "roundabout:R_test_0474",
+    "roundabout:R_test_0477",
+    "roundabout:R_test_0479",
+    "roundabout:R_test_0480",
+    "roundabout:R_test_0481",
+    "roundabout:R_test_0482",
+    "roundabout:R_test_0483",
+    "roundabout:R_test_0486",
+    "roundabout:R_test_0494",
+    "roundabout:R_test_0495",
+    "roundabout:R_test_0499",
+    "roundabout:R_test_0503",
+    "roundabout:R_test_0506",
+    "roundabout:R_test_0507",
+    "roundabout:R_test_0508",
+    "roundabout:R_test_0509",
+    "roundabout:R_test_0515",
+    "roundabout:R_test_0520",
+    "roundabout:R_test_0528",
+    "roundabout:R_test_0532",
+    "roundabout:R_test_0551",
+    "roundabout:R_test_0553",
+    "roundabout:R_test_0556",
+    "roundabout:R_test_0560",
+    "roundabout:R_test_0561",
+    "roundabout:R_test_0563",
+    "roundabout:R_test_0569",
+    "roundabout:R_test_0573",
+    "roundabout:R_test_0582",
+    "roundabout:R_test_0586",
+    "roundabout:R_test_0587",
+    "roundabout:R_test_0588",
+    "roundabout:R_test_0589",
+    "roundabout:R_test_0590",
+    "roundabout:R_test_0591",
+    "roundabout:R_test_0592",
+    "roundabout:R_test_0593",
+    "roundabout:R_test_0594",
+    "roundabout:R_test_0595",
+    "roundabout:R_test_0596",
+    "roundabout:R_test_0597",
+    "roundabout:R_test_0598",
+    "roundabout:R_test_0601",
+    "roundabout:R_test_0603",
+    "roundabout:R_test_0605",
+    "roundabout:R_test_0606",
+    "roundabout:R_test_0608",
+    "roundabout:R_test_0610",
+    "roundabout:R_test_0611",
+    "roundabout:R_test_0613",
+    "roundabout:R_test_0615",
+    "roundabout:R_test_0624",
+    "roundabout:R_test_0626",
+    "roundabout:R_test_0627",
+    "roundabout:R_test_0628",
+    "roundabout:R_test_0636",
+    "roundabout:R_test_0637",
+    "roundabout:R_test_0639",
+    "roundabout:R_test_0640",
+    "roundabout:R_test_0643",
+    "roundabout:R_test_0648",
+    "roundabout:R_test_0649",
+    "roundabout:R_test_0651",
+    "roundabout:R_test_0652",
+    "roundabout:R_test_0653",
+    "roundabout:R_test_0654",
+    "roundabout:R_test_0655",
+    "roundabout:R_test_0656",
+    "roundabout:R_test_0657",
+    "roundabout:R_test_0658",
+    "roundabout:R_test_0659",
+    "roundabout:R_test_0660",
+    "roundabout:R_test_0661",
+    "roundabout:R_test_0662",
+    "roundabout:R_test_0663",
+    "roundabout:R_test_0664",
+    "roundabout:R_test_0665",
+    "roundabout:R_test_0666",
+    "roundabout:R_test_0667",
+    "roundabout:R_test_0668",
+    "roundabout:R_test_0669",
+    "roundabout:R_test_0670",
+    "roundabout:R_test_0671",
+    "roundabout:R_test_0672",
+    "roundabout:R_test_0673",
+    "roundabout:R_test_0674",
+    "roundabout:R_test_0675",
+    "roundabout:R_test_0676",
+    "roundabout:R_test_0677",
+    "roundabout:R_test_0678",
+    "roundabout:R_test_0679",
+    "roundabout:R_test_0680",
+    "roundabout:R_test_0681",
+    "roundabout:R_test_0682",
+    "roundabout:R_test_0683",
+    "roundabout:R_test_0684",
+    "roundabout:R_test_0685",
+    "roundabout:R_test_0686",
+    "roundabout:R_test_0687",
+    "roundabout:R_test_0689",
+    "roundabout:R_test_0690",
+    "roundabout:R_test_0692",
+    "roundabout:R_test_0693",
+    "roundabout:R_test_0694",
+    "roundabout:R_test_0695",
+    "roundabout:R_test_0696",
+    "roundabout:R_test_0697",
+    "roundabout:R_test_0698",
+    "roundabout:R_test_0699",
+    "roundabout:R_test_0700",
+    "roundabout:R_test_0701",
+    "roundabout:R_test_0702",
+    "roundabout:R_test_0703",
+    "roundabout:R_test_0704",
+    "roundabout:R_test_0705",
+    "roundabout:R_test_0706",
+    "roundabout:R_test_0707",
+    "roundabout:R_test_0708",
+    "roundabout:R_test_0709",
+    "roundabout:R_test_0710",
+    "roundabout:R_test_0711",
+    "roundabout:R_test_0712",
+    "roundabout:R_test_0713",
+    "roundabout:R_test_0714",
+    "roundabout:R_test_0715",
+    "roundabout:R_test_0716",
+    "roundabout:R_test_0718",
+    "roundabout:R_test_0719",
+    "roundabout:R_test_0720",
+    "roundabout:R_test_0721",
+    "roundabout:R_test_0722",
+    "roundabout:R_test_0723",
+    "roundabout:R_test_0724",
+    "roundabout:R_test_0725",
+    "roundabout:R_test_0726",
+    "roundabout:R_test_0727",
+    "roundabout:R_test_0728",
+    "roundabout:R_test_0729",
+    "roundabout:R_test_0730",
+    "roundabout:R_test_0731",
+    "roundabout:R_test_0732",
+    "roundabout:R_test_0733",
+    "roundabout:R_test_0734",
+    "roundabout:R_test_0735",
+    "roundabout:R_test_0736",
+    "roundabout:R_test_0737",
+    "roundabout:R_test_0738",
+    "roundabout:R_test_0739",
+    "roundabout:R_test_0740",
+    "roundabout:R_test_0741",
+    "roundabout:R_test_0742",
+    "roundabout:R_test_0743",
+    "roundabout:R_test_0744",
+    "roundabout:R_test_0745",
+    "roundabout:R_test_0746",
+    "roundabout:R_test_0747",
+    "roundabout:R_test_0748",
+    "roundabout:R_test_0749",
+    "roundabout:R_test_0750",
+    "roundabout:R_test_0751",
+    "roundabout:R_test_0752",
+    "roundabout:R_test_0753",
+    "roundabout:R_train_0003",
+    "roundabout:R_train_0004",
+    "roundabout:R_train_0010",
+    "roundabout:R_train_0011",
+    "roundabout:R_train_0013",
+    "roundabout:R_train_0015",
+    "roundabout:R_train_0016",
+    "roundabout:R_train_0025",
+    "roundabout:R_train_0032",
+    "roundabout:R_train_0044",
+    "roundabout:R_train_0045",
+    "roundabout:R_train_0051",
+    "roundabout:R_train_0053",
+    "roundabout:R_train_0057",
+    "roundabout:R_train_0062",
+    "roundabout:R_train_0063",
+    "roundabout:R_train_0064",
+    "roundabout:R_train_0070",
+    "roundabout:R_train_0073",
+    "roundabout:R_train_0075",
+    "roundabout:R_train_0077",
+    "roundabout:R_train_0081",
+    "roundabout:R_train_0082",
+    "roundabout:R_train_0083",
+    "roundabout:R_train_0085",
+    "roundabout:R_train_0088",
+    "roundabout:R_train_0095",
+    "roundabout:R_train_0110",
+    "roundabout:R_train_0131",
+    "roundabout:R_train_0157",
+    "roundabout:R_train_0165",
+    "roundabout:R_train_0167",
+    "roundabout:R_train_0168",
+    "roundabout:R_train_0169",
+    "roundabout:R_train_0170",
+    "roundabout:R_train_0171",
+    "roundabout:R_train_0172",
+    "roundabout:R_train_0173",
+    "roundabout:R_train_0175",
+    "roundabout:R_train_0176",
+    "roundabout:R_train_0177",
+    "roundabout:R_train_0181",
+    "roundabout:R_train_0182",
+    "roundabout:R_train_0184",
+    "roundabout:R_train_0185",
+    "roundabout:R_train_0187",
+    "roundabout:R_train_0192",
+    "roundabout:R_train_0202",
+    "roundabout:R_train_0203",
+    "roundabout:R_train_0204",
+    "roundabout:R_train_0206",
+    "roundabout:R_train_0214",
+    "roundabout:R_train_0219",
+    "roundabout:R_train_0227",
+    "roundabout:R_train_0230",
+    "roundabout:R_train_0242",
+    "roundabout:R_train_0246",
+    "roundabout:R_train_0256",
+    "roundabout:R_train_0259",
+    "roundabout:R_train_0260",
+    "roundabout:R_train_0261",
+    "roundabout:R_train_0262",
+    "roundabout:R_train_0264",
+    "roundabout:R_train_0265",
+    "roundabout:R_train_0269",
+    "roundabout:R_train_0271",
+    "roundabout:R_train_0273",
+    "roundabout:R_train_0274",
+    "roundabout:R_train_0275",
+    "roundabout:R_train_0281",
+    "roundabout:R_train_0283",
+    "roundabout:R_train_0285",
+    "roundabout:R_train_0286",
+    "roundabout:R_train_0287",
+    "roundabout:R_train_0290",
+    "roundabout:R_train_0292",
+    "roundabout:R_train_0294",
+    "roundabout:R_train_0297",
+    "roundabout:R_train_0298",
+    "roundabout:R_train_0299",
+    "roundabout:R_train_0303",
+    "roundabout:R_train_0305",
+    "roundabout:R_train_0306",
+    "roundabout:R_train_0307",
+    "roundabout:R_train_0309",
+    "roundabout:R_train_0312",
+    "roundabout:R_train_0313",
+    "roundabout:R_train_0315",
+    "roundabout:R_train_0317",
+    "roundabout:R_train_0320",
+    "roundabout:R_train_0321",
+    "roundabout:R_train_0322",
+    "roundabout:R_train_0324",
+    "roundabout:R_train_0330",
+    "roundabout:R_train_0333",
+    "roundabout:R_train_0336",
+    "roundabout:R_train_0337",
+    "roundabout:R_train_0338",
+    "roundabout:R_train_0339",
+    "roundabout:R_train_0340",
+    "roundabout:R_train_0341",
+    "roundabout:R_train_0342",
+    "roundabout:R_train_0343",
+    "roundabout:R_train_0344",
+    "roundabout:R_train_0345",
+    "roundabout:R_train_0346",
+    "roundabout:R_train_0347",
+    "roundabout:R_train_0348",
+    "roundabout:R_train_0349",
+    "roundabout:R_train_0350",
+    "roundabout:R_train_0351",
+    "roundabout:R_train_0352",
+    "roundabout:R_train_0353",
+    "roundabout:R_train_0354",
+    "roundabout:R_train_0355",
+    "roundabout:R_train_0356",
+    "roundabout:R_train_0357",
+    "roundabout:R_train_0382",
+    "roundabout:R_train_0387",
+    "roundabout:R_train_0433",
+    "roundabout:R_train_0434",
+    "roundabout:R_train_0435",
+    "roundabout:R_train_0437",
+    "roundabout:R_train_0438",
+    "roundabout:R_train_0439",
+    "roundabout:R_train_0440",
+    "roundabout:R_train_0441",
+    "roundabout:R_train_0442",
+    "roundabout:R_train_0443",
+    "roundabout:R_train_0446",
+    "roundabout:R_train_0447",
+    "roundabout:R_train_0448",
+    "roundabout:R_train_0449",
+    "roundabout:R_train_0450",
+    "roundabout:R_train_0451",
+    "roundabout:R_train_0460",
+    "roundabout:R_train_0466",
+    "roundabout:R_train_0468",
+    "roundabout:R_train_0470",
+    "roundabout:R_train_0471",
+    "roundabout:R_train_0474",
+    "roundabout:R_train_0477",
+    "roundabout:R_train_0479",
+    "roundabout:R_train_0480",
+    "roundabout:R_train_0481",
+    "roundabout:R_train_0482",
+    "roundabout:R_train_0483",
+    "roundabout:R_train_0486",
+    "roundabout:R_train_0494",
+    "roundabout:R_train_0495",
+    "roundabout:R_train_0499",
+    "roundabout:R_train_0503",
+    "roundabout:R_train_0506",
+    "roundabout:R_train_0507",
+    "roundabout:R_train_0508",
+    "roundabout:R_train_0509",
+    "roundabout:R_train_0515",
+    "roundabout:R_train_0520",
+    "roundabout:R_train_0528",
+    "roundabout:R_train_0532",
+    "roundabout:R_train_0551",
+    "roundabout:R_train_0553",
+    "roundabout:R_train_0556",
+    "roundabout:R_train_0560",
+    "roundabout:R_train_0561",
+    "roundabout:R_train_0563",
+    "roundabout:R_train_0569",
+    "roundabout:R_train_0573",
+    "roundabout:R_train_0582",
+    "roundabout:R_train_0586",
+    "roundabout:R_train_0587",
+    "roundabout:R_train_0588",
+    "roundabout:R_train_0589",
+    "roundabout:R_train_0590",
+    "roundabout:R_train_0591",
+    "roundabout:R_train_0592",
+    "roundabout:R_train_0593",
+    "roundabout:R_train_0594",
+    "roundabout:R_train_0595",
+    "roundabout:R_train_0596",
+    "roundabout:R_train_0597",
+    "roundabout:R_train_0598",
+    "roundabout:R_train_0601",
+    "roundabout:R_train_0603",
+    "roundabout:R_train_0605",
+    "roundabout:R_train_0606",
+    "roundabout:R_train_0608",
+    "roundabout:R_train_0610",
+    "roundabout:R_train_0611",
+    "roundabout:R_train_0613",
+    "roundabout:R_train_0615",
+    "roundabout:R_train_0624",
+    "roundabout:R_train_0626",
+    "roundabout:R_train_0627",
+    "roundabout:R_train_0628",
+    "roundabout:R_train_0636",
+    "roundabout:R_train_0637",
+    "roundabout:R_train_0639",
+    "roundabout:R_train_0640",
+    "roundabout:R_train_0643",
+    "roundabout:R_train_0648",
+    "roundabout:R_train_0649",
+    "roundabout:R_train_0651",
+    "roundabout:R_train_0652",
+    "roundabout:R_train_0653",
+    "roundabout:R_train_0654",
+    "roundabout:R_train_0655",
+    "roundabout:R_train_0656",
+    "roundabout:R_train_0657",
+    "roundabout:R_train_0658",
+    "roundabout:R_train_0659",
+    "roundabout:R_train_0660",
+    "roundabout:R_train_0661",
+    "roundabout:R_train_0662",
+    "roundabout:R_train_0663",
+    "roundabout:R_train_0664",
+    "roundabout:R_train_0665",
+    "roundabout:R_train_0666",
+    "roundabout:R_train_0667",
+    "roundabout:R_train_0668",
+    "roundabout:R_train_0669",
+    "roundabout:R_train_0670",
+    "roundabout:R_train_0671",
+    "roundabout:R_train_0672",
+    "roundabout:R_train_0673",
+    "roundabout:R_train_0674",
+    "roundabout:R_train_0675",
+    "roundabout:R_train_0676",
+    "roundabout:R_train_0677",
+    "roundabout:R_train_0678",
+    "roundabout:R_train_0679",
+    "roundabout:R_train_0680",
+    "roundabout:R_train_0681",
+    "roundabout:R_train_0682",
+    "roundabout:R_train_0683",
+    "roundabout:R_train_0684",
+    "roundabout:R_train_0685",
+    "roundabout:R_train_0686",
+    "roundabout:R_train_0687",
+    "roundabout:R_train_0689",
+    "roundabout:R_train_0690",
+    "roundabout:R_train_0692",
+    "roundabout:R_train_0693",
+    "roundabout:R_train_0694",
+    "roundabout:R_train_0695",
+    "roundabout:R_train_0696",
+    "roundabout:R_train_0697",
+    "roundabout:R_train_0698",
+    "roundabout:R_train_0699",
+    "roundabout:R_train_0700",
+    "roundabout:R_train_0701",
+    "roundabout:R_train_0702",
+    "roundabout:R_train_0703",
+    "roundabout:R_train_0704",
+    "roundabout:R_train_0705",
+    "roundabout:R_train_0706",
+    "roundabout:R_train_0707",
+    "roundabout:R_train_0708",
+    "roundabout:R_train_0709",
+    "roundabout:R_train_0710",
+    "roundabout:R_train_0711",
+    "roundabout:R_train_0712",
+    "roundabout:R_train_0713",
+    "roundabout:R_train_0714",
+    "roundabout:R_train_0715",
+    "roundabout:R_train_0716",
+    "roundabout:R_train_0718",
+    "roundabout:R_train_0719",
+    "roundabout:R_train_0720",
+    "roundabout:R_train_0721",
+    "roundabout:R_train_0722",
+    "roundabout:R_train_0723",
+    "roundabout:R_train_0724",
+    "roundabout:R_train_0725",
+    "roundabout:R_train_0726",
+    "roundabout:R_train_0727",
+    "roundabout:R_train_0728",
+    "roundabout:R_train_0729",
+    "roundabout:R_train_0730",
+    "roundabout:R_train_0731",
+    "roundabout:R_train_0732",
+    "roundabout:R_train_0733",
+    "roundabout:R_train_0734",
+    "roundabout:R_train_0735",
+    "roundabout:R_train_0736",
+    "roundabout:R_train_0737",
+    "roundabout:R_train_0738",
+    "roundabout:R_train_0739",
+    "roundabout:R_train_0740",
+    "roundabout:R_train_0741",
+    "roundabout:R_train_0742",
+    "roundabout:R_train_0743",
+    "roundabout:R_train_0744",
+    "roundabout:R_train_0745",
+    "roundabout:R_train_0746",
+    "roundabout:R_train_0747",
+    "roundabout:R_train_0748",
+    "roundabout:R_train_0749",
+    "roundabout:R_train_0750",
+    "roundabout:R_train_0751",
+    "roundabout:R_train_0752",
+    "roundabout:R_train_0753",
+    "roundabout:R_train_0754",
+    "roundabout:R_train_0755",
+    "roundabout:R_train_0756",
+    "roundabout:R_train_0757",
+    "roundabout:R_train_0758",
+    "roundabout:R_train_0759",
+    "roundabout:R_train_0760",
+    "roundabout:R_train_0761",
+    "roundabout:R_train_0762",
+    "roundabout:R_train_0763",
+    "roundabout:R_train_0764",
+    "roundabout:R_train_0765",
+    "roundabout:R_train_0766",
+    "roundabout:R_train_0767",
+    "roundabout:R_train_0768",
+    "roundabout:R_train_0769",
+    "roundabout:R_train_0771",
+    "roundabout:R_train_0772",
+    "roundabout:R_train_0773",
+    "roundabout:R_train_0774",
+    "roundabout:R_train_0775",
+    "roundabout:R_train_0776",
+    "roundabout:R_train_0777",
+    "roundabout:R_train_0778",
+    "roundabout:R_train_0779",
+    "roundabout:R_train_0780",
+    "roundabout:R_train_0781",
+    "roundabout:R_train_0782",
+    "roundabout:R_train_0783",
+    "roundabout:R_train_0784",
+    "roundabout:R_train_0786",
+    "roundabout:R_train_0787",
+    "roundabout:R_train_0788",
+    "roundabout:R_train_0789",
+    "roundabout:R_train_0790",
+    "roundabout:R_train_0791",
+    "roundabout:R_train_0792",
+    "roundabout:R_train_0793",
+    "roundabout:R_train_0794",
+    "roundabout:R_train_0795",
+    "roundabout:R_train_0796",
+    "roundabout:R_train_0797",
+    "roundabout:R_train_0798",
+    "roundabout:R_train_0799",
+    "roundabout:R_train_0800",
+    "roundabout:R_train_0801",
+    "roundabout:R_train_0802",
+    "roundabout:R_train_0803",
+    "roundabout:R_train_0804",
+    "roundabout:R_train_0805",
+    "roundabout:R_train_0806",
+    "roundabout:R_train_0807",
+    "roundabout:R_train_0808",
+    "roundabout:R_train_0809",
+    "roundabout:R_train_0810",
+    "roundabout:R_train_0811",
+    "roundabout:R_train_0812",
+    "roundabout:R_train_0813",
+    "roundabout:R_train_0814",
+    "roundabout:R_train_0815",
+    "roundabout:R_train_0816",
+    "roundabout:R_train_0817",
+    "roundabout:R_train_0818",
+    "roundabout:R_train_0819",
+    "roundabout:R_train_0820",
+    "roundabout:R_train_0821",
+    "roundabout:R_train_0822",
+    "roundabout:R_train_0823",
+    "roundabout:R_train_0824",
+    "roundabout:R_train_0825",
+    "roundabout:R_train_0826",
+    "roundabout:R_train_0827",
+    "roundabout:R_train_0828",
+    "roundabout:R_train_0829",
+    "roundabout:R_train_0830",
+    "roundabout:R_train_0831",
+    "roundabout:R_train_0832",
+    "roundabout:R_train_0833",
+    "roundabout:R_train_0834",
+    "roundabout:R_train_0835",
+    "roundabout:R_train_0836",
+    "roundabout:R_train_0837",
+    "roundabout:R_train_0838",
+    "roundabout:R_train_0839",
+    "roundabout:R_train_0840",
+    "roundabout:R_train_0841",
+    "roundabout:R_train_0843",
+    "roundabout:R_train_0844",
+    "roundabout:R_train_0846",
+    "roundabout:R_train_0847",
+    "roundabout:R_train_0848",
+    "roundabout:R_train_0849",
+    "roundabout:R_train_0850",
+    "roundabout:R_train_0851",
+    "roundabout:R_train_0852",
+    "roundabout:R_train_0854",
+    "roundabout:R_train_0855",
+    "roundabout:R_train_0856",
+    "roundabout:R_train_0857",
+    "roundabout:R_train_0858",
+    "roundabout:R_train_0859",
+    "roundabout:R_train_0860",
+    "roundabout:R_train_0861",
+    "roundabout:R_train_0862",
+    "roundabout:R_train_0863",
+    "roundabout:R_train_0864",
+    "roundabout:R_train_0865",
+    "roundabout:R_train_0866",
+    "roundabout:R_train_0867",
+    "roundabout:R_train_0868",
+    "roundabout:R_train_0869",
+    "roundabout:R_train_0870",
+    "roundabout:R_train_0871",
+    "roundabout:R_train_0872",
+    "roundabout:R_train_0873",
+    "roundabout:R_train_0874",
+    "roundabout:R_train_0875",
+    "roundabout:R_train_0876",
+    "roundabout:R_train_0877",
+    "roundabout:R_train_0878",
+    "roundabout:R_train_0879",
+    "roundabout:R_train_0880",
+    "roundabout:R_train_0881",
+    "roundabout:R_train_0882",
+    "roundabout:R_train_0884",
+    "roundabout:R_train_0885",
+    "roundabout:R_train_0886",
+    "roundabout:R_train_0887",
+    "roundabout:R_train_0888",
+    "roundabout:R_train_0889",
+    "roundabout:R_train_0890",
+    "roundabout:R_train_0891",
+    "roundabout:R_train_0892",
+    "roundabout:R_train_0893",
+    "roundabout:R_train_0894",
+    "roundabout:R_train_0895",
+    "roundabout:R_train_0896",
+    "roundabout:R_train_0897",
+    "roundabout:R_train_0898",
+    "roundabout:R_train_0900",
+    "roundabout:R_train_0901",
+    "roundabout:R_train_0902",
+    "roundabout:R_train_0903",
+    "roundabout:R_train_0904",
+    "roundabout:R_train_0905",
+    "roundabout:R_train_0906",
+    "roundabout:R_train_0907",
+    "roundabout:R_train_0908",
+    "roundabout:R_train_0909",
+    "roundabout:R_train_0910",
+    "roundabout:R_train_0911",
+    "roundabout:R_train_0912",
+    "roundabout:R_train_0913",
+    "roundabout:R_train_0914",
+    "roundabout:R_train_0915",
+    "roundabout:R_train_0916",
+    "roundabout:R_train_0917",
+    "roundabout:R_train_0918",
+    "roundabout:R_train_0919",
+    "roundabout:R_train_0920",
+    "roundabout:R_train_0921",
+    "roundabout:R_train_0922",
+    "roundabout:R_train_0923",
+    "roundabout:R_train_0924",
+    "roundabout:R_train_0925",
+    "roundabout:R_train_0926",
+    "roundabout:R_train_0927",
+    "roundabout:R_train_0928",
+    "roundabout:R_train_0929",
+    "roundabout:R_train_0930",
+    "roundabout:R_train_0931",
+    "roundabout:R_train_0932",
+    "roundabout:R_train_0933",
+    "roundabout:R_train_0934",
+    "roundabout:R_train_0935",
+    "roundabout:R_train_0936",
+    "roundabout:R_train_0937",
+    "roundabout:R_train_0938",
+    "roundabout:R_train_0939",
+    "roundabout:R_train_0940",
+    "roundabout:R_train_0942",
+    "roundabout:R_train_0943",
+    "roundabout:R_train_0944",
+    "roundabout:R_train_0945",
+    "roundabout:R_train_0946",
+    "roundabout:R_train_0947",
+    "roundabout:R_train_0948",
+    "roundabout:R_train_0949",
+    "roundabout:R_train_0950",
+    "roundabout:R_train_0951",
+    "roundabout:R_train_0952",
+    "roundabout:R_train_0953",
+    "roundabout:R_train_0954"
+  ],
+  "mode": "vehicle_cv",
+  "method": "regional-hsv-knn",
+  "truth": "RoundaboutHD authors' Vehicle_statistic.xlsx color of the crop's SCT track, mapped to 8 classes; teal and multi-colour excluded; clear = our AI annotation agrees",
+  "split": "StratifiedGroupKFold(5, shuffle, seed 0) by vehicle: ReID number merged by Multi_CAM global ID, so R_train_X, R_test_X and all cameras of one car stay together",
+  "views": "crop width/height below 1.2 front_rear, 1.2 to 1.6 diagonal, 1.6 and more side",
+  "data": {
+    "crops_loaded": 3161,
+    "pixel_duplicates_removed": 18,
+    "conflicting_color_vehicles_excluded": [
+      "269",
+      "560",
+      "606",
+      "651",
+      "658",
+      "683",
+      "714",
+      "716",
+      "952"
+    ],
+    "crops": 3051,
+    "vehicles": 479,
+    "crops_by_camera": {
+      "cam01": 865,
+      "cam02": 613,
+      "cam03": 788,
+      "cam04": 785
+    },
+    "crops_by_view": {
+      "diagonal": 1262,
+      "front_rear": 742,
+      "side": 1047
+    },
+    "vehicles_by_color": {
+      "white": 139,
+      "black": 140,
+      "red": 49,
+      "blue": 27,
+      "silver_gray": 105,
+      "yellow_orange": 7,
+      "brown_beige": 7,
+      "green": 5
+    }
+  },
+  "leak_check_every_crop": {
+    "grouped_by_key_old_leaky": {
+      "top1": {
+        "correct": 2716,
+        "total": 3051,
+        "accuracy": 0.890199934447722,
+        "wilson95": [
+          0.8786117940594487,
+          0.90080672310287
+        ]
+      },
+      "top2": {
+        "correct": 2952,
+        "total": 3051,
+        "accuracy": 0.967551622418879,
+        "wilson95": [
+          0.9606529358993844,
+          0.973274417928459
+        ]
+      },
+      "clear_top1": {
+        "correct": 2482,
+        "total": 2701,
+        "accuracy": 0.918918918918919,
+        "wilson95": [
+          0.9080200851664022,
+          0.928627842060602
+        ]
+      },
+      "clear_top2": {
+        "correct": 2664,
+        "total": 2701,
+        "accuracy": 0.9863013698630136,
+        "wilson95": [
+          0.9811761361545828,
+          0.9900452977054879
+        ]
+      }
+    },
+    "grouped_by_vehicle_fixed": {
+      "top1": {
+        "correct": 2555,
+        "total": 3051,
+        "accuracy": 0.837430350704687,
+        "wilson95": [
+          0.8239149341121461,
+          0.8500971309181833
+        ]
+      },
+      "top2": {
+        "correct": 2881,
+        "total": 3051,
+        "accuracy": 0.9442805637495904,
+        "wilson95": [
+          0.9355686528713851,
+          0.9518751102647116
+        ]
+      },
+      "clear_top1": {
+        "correct": 2369,
+        "total": 2701,
+        "accuracy": 0.8770825620140689,
+        "wilson95": [
+          0.8641616089888186,
+          0.8889324377462268
+        ]
+      },
+      "clear_top2": {
+        "correct": 2632,
+        "total": 2701,
+        "accuracy": 0.9744539059607553,
+        "wilson95": [
+          0.967796085798519,
+          0.9797640721700237
+        ]
+      },
+      "top1_by_color": {
+        "white": {
+          "correct": 835,
+          "total": 880,
+          "accuracy": 0.9488636363636364,
+          "wilson95": [
+            0.9322602301983338,
+            0.9615652315016565
+          ]
+        },
+        "silver_gray": {
+          "correct": 512,
+          "total": 704,
+          "accuracy": 0.7272727272727273,
+          "wilson95": [
+            0.6932071384812599,
+            0.7588714958122711
+          ]
+        },
+        "black": {
+          "correct": 803,
+          "total": 863,
+          "accuracy": 0.9304750869061413,
+          "wilson95": [
+            0.9115285710825071,
+            0.9456062514844986
+          ]
+        },
+        "red": {
+          "correct": 279,
+          "total": 303,
+          "accuracy": 0.9207920792079208,
+          "wilson95": [
+            0.8848509213299122,
+            0.9461971416667242
+          ]
+        },
+        "blue": {
+          "correct": 96,
+          "total": 172,
+          "accuracy": 0.5581395348837209,
+          "wilson95": [
+            0.4834575161163485,
+            0.6302813036940241
+          ]
+        },
+        "green": {
+          "correct": 0,
+          "total": 36,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        },
+        "yellow_orange": {
+          "correct": 23,
+          "total": 43,
+          "accuracy": 0.5348837209302325,
+          "wilson95": [
+            0.38915640472313967,
+            0.6748894229587816
+          ]
+        },
+        "brown_beige": {
+          "correct": 7,
+          "total": 50,
+          "accuracy": 0.14,
+          "wilson95": [
+            0.06950833427016294,
+            0.2618619371058554
+          ]
+        }
+      }
+    }
+  },
+  "results": {
+    "all_crops": {
+      "every_crop": {
+        "top1": {
+          "correct": 2555,
+          "total": 3051,
+          "accuracy": 0.837430350704687,
+          "wilson95": [
+            0.8239149341121461,
+            0.8500971309181833
+          ]
+        },
+        "top2": {
+          "correct": 2881,
+          "total": 3051,
+          "accuracy": 0.9442805637495904,
+          "wilson95": [
+            0.9355686528713851,
+            0.9518751102647116
+          ]
+        },
+        "clear_top1": {
+          "correct": 2369,
+          "total": 2701,
+          "accuracy": 0.8770825620140689,
+          "wilson95": [
+            0.8641616089888186,
+            0.8889324377462268
+          ]
+        },
+        "clear_top2": {
+          "correct": 2632,
+          "total": 2701,
+          "accuracy": 0.9744539059607553,
+          "wilson95": [
+            0.967796085798519,
+            0.9797640721700237
+          ]
+        },
+        "top1_by_color": {
+          "white": {
+            "correct": 835,
+            "total": 880,
+            "accuracy": 0.9488636363636364,
+            "wilson95": [
+              0.9322602301983338,
+              0.9615652315016565
+            ]
+          },
+          "silver_gray": {
+            "correct": 512,
+            "total": 704,
+            "accuracy": 0.7272727272727273,
+            "wilson95": [
+              0.6932071384812599,
+              0.7588714958122711
+            ]
+          },
+          "black": {
+            "correct": 803,
+            "total": 863,
+            "accuracy": 0.9304750869061413,
+            "wilson95": [
+              0.9115285710825071,
+              0.9456062514844986
+            ]
+          },
+          "red": {
+            "correct": 279,
+            "total": 303,
+            "accuracy": 0.9207920792079208,
+            "wilson95": [
+              0.8848509213299122,
+              0.9461971416667242
+            ]
+          },
+          "blue": {
+            "correct": 96,
+            "total": 172,
+            "accuracy": 0.5581395348837209,
+            "wilson95": [
+              0.4834575161163485,
+              0.6302813036940241
+            ]
+          },
+          "green": {
+            "correct": 0,
+            "total": 36,
+            "accuracy": 0.0,
+            "wilson95": [
+              0.0,
+              0.09641862859446367
+            ]
+          },
+          "yellow_orange": {
+            "correct": 23,
+            "total": 43,
+            "accuracy": 0.5348837209302325,
+            "wilson95": [
+              0.38915640472313967,
+              0.6748894229587816
+            ]
+          },
+          "brown_beige": {
+            "correct": 7,
+            "total": 50,
+            "accuracy": 0.14,
+            "wilson95": [
+              0.06950833427016294,
+              0.2618619371058554
+            ]
+          }
+        }
+      },
+      "one_crop_per_vehicle": {
+        "top1": {
+          "correct": 406,
+          "total": 479,
+          "accuracy": 0.8475991649269311,
+          "wilson95": [
+            0.8126567485831298,
+            0.8770106234220183
+          ]
+        },
+        "top2": {
+          "correct": 455,
+          "total": 479,
+          "accuracy": 0.9498956158663883,
+          "wilson95": [
+            0.9265307648698368,
+            0.9661017796773669
+          ]
+        },
+        "clear_top1": {
+          "correct": 374,
+          "total": 420,
+          "accuracy": 0.8904761904761904,
+          "wilson95": [
+            0.8569960840696962,
+            0.9168781870142002
+          ]
+        },
+        "clear_top2": {
+          "correct": 408,
+          "total": 420,
+          "accuracy": 0.9714285714285714,
+          "wilson95": [
+            0.9507298242189398,
+            0.9835817957482035
+          ]
+        }
+      },
+      "vehicle_vote_all_cameras": {
+        "top1": {
+          "correct": 416,
+          "total": 479,
+          "accuracy": 0.8684759916492694,
+          "wilson95": [
+            0.8352563811295036,
+            0.8958324546597375
+          ]
+        },
+        "top2": {
+          "correct": 457,
+          "total": 479,
+          "accuracy": 0.954070981210856,
+          "wilson95": [
+            0.9314406276340038,
+            0.9694762096700186
+          ]
+        },
+        "clear_top1": {
+          "correct": 382,
+          "total": 420,
+          "accuracy": 0.9095238095238095,
+          "wilson95": [
+            0.8782511154538757,
+            0.9333731200731377
+          ]
+        },
+        "clear_top2": {
+          "correct": 412,
+          "total": 420,
+          "accuracy": 0.9809523809523809,
+          "wilson95": [
+            0.962869231625972,
+            0.9903173705627296
+          ]
+        },
+        "top1_by_color": {
+          "white": {
+            "correct": 134,
+            "total": 139,
+            "accuracy": 0.9640287769784173,
+            "wilson95": [
+              0.9185599908074561,
+              0.9845391588724067
+            ]
+          },
+          "silver_gray": {
+            "correct": 80,
+            "total": 105,
+            "accuracy": 0.7619047619047619,
+            "wilson95": [
+              0.6721129566522359,
+              0.8332091935277541
+            ]
+          },
+          "black": {
+            "correct": 136,
+            "total": 140,
+            "accuracy": 0.9714285714285714,
+            "wilson95": [
+              0.9288427879216012,
+              0.9888342231586664
+            ]
+          },
+          "red": {
+            "correct": 46,
+            "total": 49,
+            "accuracy": 0.9387755102040817,
+            "wilson95": [
+              0.834795121642736,
+              0.9789598533270324
+            ]
+          },
+          "blue": {
+            "correct": 15,
+            "total": 27,
+            "accuracy": 0.5555555555555556,
+            "wilson95": [
+              0.3731302451322448,
+              0.72414141822977
+            ]
+          },
+          "green": {
+            "correct": 0,
+            "total": 5,
+            "accuracy": 0.0,
+            "wilson95": [
+              0.0,
+              0.43448246478317476
+            ]
+          },
+          "yellow_orange": {
+            "correct": 4,
+            "total": 7,
+            "accuracy": 0.5714285714285714,
+            "wilson95": [
+              0.2504583645276572,
+              0.8417801447485302
+            ]
+          },
+          "brown_beige": {
+            "correct": 1,
+            "total": 7,
+            "accuracy": 0.14285714285714285,
+            "wilson95": [
+              0.02567962434474355,
+              0.5131278292743189
+            ]
+          }
+        }
+      },
+      "by_camera": {
+        "cam01": {
+          "top1": {
+            "correct": 729,
+            "total": 865,
+            "accuracy": 0.8427745664739884,
+            "wilson95": [
+              0.8170072033773607,
+              0.8655108716750172
+            ]
+          },
+          "top2": {
+            "correct": 824,
+            "total": 865,
+            "accuracy": 0.9526011560693641,
+            "wilson95": [
+              0.9363298502632467,
+              0.9648702387182235
+            ]
+          },
+          "clear_top1": {
+            "correct": 682,
+            "total": 780,
+            "accuracy": 0.8743589743589744,
+            "wilson95": [
+              0.8492488669617827,
+              0.8957997566191135
+            ]
+          },
+          "clear_top2": {
+            "correct": 765,
+            "total": 780,
+            "accuracy": 0.9807692307692307,
+            "wilson95": [
+              0.9685143131138995,
+              0.9883118301834845
+            ]
+          }
+        },
+        "cam02": {
+          "top1": {
+            "correct": 510,
+            "total": 613,
+            "accuracy": 0.831973898858075,
+            "wilson95": [
+              0.8003285417264293,
+              0.8594844364383675
+            ]
+          },
+          "top2": {
+            "correct": 586,
+            "total": 613,
+            "accuracy": 0.9559543230016313,
+            "wilson95": [
+              0.9366745789723147,
+              0.9695550396864602
+            ]
+          },
+          "clear_top1": {
+            "correct": 490,
+            "total": 565,
+            "accuracy": 0.8672566371681416,
+            "wilson95": [
+              0.8367838577229718,
+              0.8927691549220034
+            ]
+          },
+          "clear_top2": {
+            "correct": 550,
+            "total": 565,
+            "accuracy": 0.9734513274336283,
+            "wilson95": [
+              0.956661797830002,
+              0.9838463028087008
+            ]
+          }
+        },
+        "cam03": {
+          "top1": {
+            "correct": 655,
+            "total": 788,
+            "accuracy": 0.8312182741116751,
+            "wilson95": [
+              0.8034734913880457,
+              0.8557493797879918
+            ]
+          },
+          "top2": {
+            "correct": 743,
+            "total": 788,
+            "accuracy": 0.9428934010152284,
+            "wilson95": [
+              0.9244402918398859,
+              0.9570492945219421
+            ]
+          },
+          "clear_top1": {
+            "correct": 600,
+            "total": 690,
+            "accuracy": 0.8695652173913043,
+            "wilson95": [
+              0.8423766057103711,
+              0.8926616274716513
+            ]
+          },
+          "clear_top2": {
+            "correct": 672,
+            "total": 690,
+            "accuracy": 0.9739130434782609,
+            "wilson95": [
+              0.9591423135833095,
+              0.9834361266148135
+            ]
+          }
+        },
+        "cam04": {
+          "top1": {
+            "correct": 661,
+            "total": 785,
+            "accuracy": 0.8420382165605096,
+            "wilson95": [
+              0.8148676988413176,
+              0.8658774546941049
+            ]
+          },
+          "top2": {
+            "correct": 728,
+            "total": 785,
+            "accuracy": 0.9273885350318471,
+            "wilson95": [
+              0.9070793745797979,
+              0.9435351468769403
+            ]
+          },
+          "clear_top1": {
+            "correct": 597,
+            "total": 666,
+            "accuracy": 0.8963963963963963,
+            "wilson95": [
+              0.870933343953124,
+              0.9173128791600039
+            ]
+          },
+          "clear_top2": {
+            "correct": 645,
+            "total": 666,
+            "accuracy": 0.9684684684684685,
+            "wilson95": [
+              0.9522783219680079,
+              0.979285396256598
+            ]
+          }
+        }
+      },
+      "by_view": {
+        "diagonal": {
+          "top1": {
+            "correct": 1064,
+            "total": 1262,
+            "accuracy": 0.8431061806656102,
+            "wilson95": [
+              0.8220023100500661,
+              0.8621275973451289
+            ]
+          },
+          "top2": {
+            "correct": 1198,
+            "total": 1262,
+            "accuracy": 0.9492868462757528,
+            "wilson95": [
+              0.9357597629784694,
+              0.960087021070204
+            ]
+          },
+          "clear_top1": {
+            "correct": 1004,
+            "total": 1138,
+            "accuracy": 0.8822495606326889,
+            "wilson95": [
+              0.8622245344878251,
+              0.8997026080933744
+            ]
+          },
+          "clear_top2": {
+            "correct": 1108,
+            "total": 1138,
+            "accuracy": 0.9736379613356766,
+            "wilson95": [
+              0.9626163696368788,
+              0.981472664503964
+            ]
+          }
+        },
+        "front_rear": {
+          "top1": {
+            "correct": 610,
+            "total": 742,
+            "accuracy": 0.8221024258760108,
+            "wilson95": [
+              0.7929477370041651,
+              0.8479391355971537
+            ]
+          },
+          "top2": {
+            "correct": 692,
+            "total": 742,
+            "accuracy": 0.9326145552560647,
+            "wilson95": [
+              0.9122577667213132,
+              0.9485149784879896
+            ]
+          },
+          "clear_top1": {
+            "correct": 575,
+            "total": 657,
+            "accuracy": 0.8751902587519026,
+            "wilson95": [
+              0.8477165636039993,
+              0.8983020062354053
+            ]
+          },
+          "clear_top2": {
+            "correct": 646,
+            "total": 657,
+            "accuracy": 0.9832572298325722,
+            "wilson95": [
+              0.9702702793453329,
+              0.9906258501638393
+            ]
+          }
+        },
+        "side": {
+          "top1": {
+            "correct": 881,
+            "total": 1047,
+            "accuracy": 0.8414517669531996,
+            "wilson95": [
+              0.8180844567049332,
+              0.8623226532338086
+            ]
+          },
+          "top2": {
+            "correct": 991,
+            "total": 1047,
+            "accuracy": 0.9465138490926457,
+            "wilson95": [
+              0.9311800897909205,
+              0.9585830539751269
+            ]
+          },
+          "clear_top1": {
+            "correct": 790,
+            "total": 906,
+            "accuracy": 0.8719646799116998,
+            "wilson95": [
+              0.8486264868211226,
+              0.892161914790754
+            ]
+          },
+          "clear_top2": {
+            "correct": 878,
+            "total": 906,
+            "accuracy": 0.9690949227373068,
+            "wilson95": [
+              0.9556961635728326,
+              0.9785325328219671
+            ]
+          }
+        }
+      },
+      "by_category": {
+        "Commercial Van": {
+          "top1": {
+            "correct": 134,
+            "total": 138,
+            "accuracy": 0.9710144927536232,
+            "wilson95": [
+              0.927844652215267,
+              0.988671584157744
+            ]
+          },
+          "top2": {
+            "correct": 138,
+            "total": 138,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9729172355344272,
+              1.0000000000000002
+            ]
+          },
+          "clear_top1": {
+            "correct": 134,
+            "total": 138,
+            "accuracy": 0.9710144927536232,
+            "wilson95": [
+              0.927844652215267,
+              0.988671584157744
+            ]
+          },
+          "clear_top2": {
+            "correct": 138,
+            "total": 138,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9729172355344272,
+              1.0000000000000002
+            ]
+          }
+        },
+        "Heavy Duty Trucks": {
+          "top1": {
+            "correct": 81,
+            "total": 152,
+            "accuracy": 0.5328947368421053,
+            "wilson95": [
+              0.45374850912928033,
+              0.6104192680185561
+            ]
+          },
+          "top2": {
+            "correct": 94,
+            "total": 152,
+            "accuracy": 0.618421052631579,
+            "wilson95": [
+              0.5391784095013983,
+              0.6918255882308122
+            ]
+          },
+          "clear_top1": {
+            "correct": 68,
+            "total": 80,
+            "accuracy": 0.85,
+            "wilson95": [
+              0.7558677143867665,
+              0.9120595949383645
+            ]
+          },
+          "clear_top2": {
+            "correct": 72,
+            "total": 80,
+            "accuracy": 0.9,
+            "wilson95": [
+              0.8148931119389591,
+              0.9484523844326191
+            ]
+          }
+        },
+        "People Carriers and MPV": {
+          "top1": {
+            "correct": 131,
+            "total": 145,
+            "accuracy": 0.903448275862069,
+            "wilson95": [
+              0.844458557677603,
+              0.9416127488455829
+            ]
+          },
+          "top2": {
+            "correct": 145,
+            "total": 145,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9741909354347176,
+              1.0
+            ]
+          },
+          "clear_top1": {
+            "correct": 119,
+            "total": 133,
+            "accuracy": 0.8947368421052632,
+            "wilson95": [
+              0.8310559993680768,
+              0.9362553177202877
+            ]
+          },
+          "clear_top2": {
+            "correct": 133,
+            "total": 133,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9719276683119282,
+              1.0
+            ]
+          }
+        },
+        "Pick Up": {
+          "top1": {
+            "correct": 302,
+            "total": 357,
+            "accuracy": 0.84593837535014,
+            "wilson95": [
+              0.8048256508923209,
+              0.8796854937174144
+            ]
+          },
+          "top2": {
+            "correct": 337,
+            "total": 357,
+            "accuracy": 0.9439775910364145,
+            "wilson95": [
+              0.9150574181647476,
+              0.9634447390874229
+            ]
+          },
+          "clear_top1": {
+            "correct": 298,
+            "total": 345,
+            "accuracy": 0.863768115942029,
+            "wilson95": [
+              0.8235426109038603,
+              0.8959819572152489
+            ]
+          },
+          "clear_top2": {
+            "correct": 330,
+            "total": 345,
+            "accuracy": 0.9565217391304348,
+            "wilson95": [
+              0.929511754505726,
+              0.9734772453250288
+            ]
+          }
+        },
+        "SUV and Offroaders": {
+          "top1": {
+            "correct": 1206,
+            "total": 1419,
+            "accuracy": 0.8498942917547568,
+            "wilson95": [
+              0.8303667601367745,
+              0.8675324990140213
+            ]
+          },
+          "top2": {
+            "correct": 1362,
+            "total": 1419,
+            "accuracy": 0.959830866807611,
+            "wilson95": [
+              0.9483114775015146,
+              0.9688673071830659
+            ]
+          },
+          "clear_top1": {
+            "correct": 1093,
+            "total": 1244,
+            "accuracy": 0.8786173633440515,
+            "wilson95": [
+              0.8592948317718453,
+              0.8956087606206228
+            ]
+          },
+          "clear_top2": {
+            "correct": 1225,
+            "total": 1244,
+            "accuracy": 0.9847266881028939,
+            "wilson95": [
+              0.9762683162388472,
+              0.9902006141489621
+            ]
+          }
+        },
+        "Small Passenger Vehicles": {
+          "top1": {
+            "correct": 701,
+            "total": 840,
+            "accuracy": 0.8345238095238096,
+            "wilson95": [
+              0.807881823609213,
+              0.8581200587650187
+            ]
+          },
+          "top2": {
+            "correct": 805,
+            "total": 840,
+            "accuracy": 0.9583333333333334,
+            "wilson95": [
+              0.942603850997431,
+              0.9698898312590787
+            ]
+          },
+          "clear_top1": {
+            "correct": 657,
+            "total": 761,
+            "accuracy": 0.8633377135348226,
+            "wilson95": [
+              0.8371013573348313,
+              0.8859243019340431
+            ]
+          },
+          "clear_top2": {
+            "correct": 734,
+            "total": 761,
+            "accuracy": 0.9645203679369251,
+            "wilson95": [
+              0.9488711602239621,
+              0.9755034168159913
+            ]
+          }
+        }
+      },
+      "confidence": {
+        "below_0.5": {
+          "top1": {
+            "correct": 19,
+            "total": 69,
+            "accuracy": 0.2753623188405797,
+            "wilson95": [
+              0.1839452163184169,
+              0.390472972143331
+            ]
+          },
+          "top2": {
+            "correct": 42,
+            "total": 69,
+            "accuracy": 0.6086956521739131,
+            "wilson95": [
+              0.49073991842972764,
+              0.7151867645726524
+            ]
+          },
+          "clear_top1": {
+            "correct": 13,
+            "total": 42,
+            "accuracy": 0.30952380952380953,
+            "wilson95": [
+              0.19071102858794878,
+              0.4602599393608908
+            ]
+          },
+          "clear_top2": {
+            "correct": 28,
+            "total": 42,
+            "accuracy": 0.6666666666666666,
+            "wilson95": [
+              0.5155250737683379,
+              0.7898753292764273
+            ]
+          }
+        },
+        "0.5_to_0.8": {
+          "top1": {
+            "correct": 439,
+            "total": 703,
+            "accuracy": 0.6244665718349929,
+            "wilson95": [
+              0.588083911229185,
+              0.6594963598714559
+            ]
+          },
+          "top2": {
+            "correct": 643,
+            "total": 703,
+            "accuracy": 0.914651493598862,
+            "wilson95": [
+              0.8916776648430934,
+              0.9331183240236133
+            ]
+          },
+          "clear_top1": {
+            "correct": 378,
+            "total": 568,
+            "accuracy": 0.6654929577464789,
+            "wilson95": [
+              0.6256943170838075,
+              0.7030681346413813
+            ]
+          },
+          "clear_top2": {
+            "correct": 543,
+            "total": 568,
+            "accuracy": 0.9559859154929577,
+            "wilson95": [
+              0.9358334845732863,
+              0.9700119941163297
+            ]
+          }
+        },
+        "0.8_and_more": {
+          "top1": {
+            "correct": 2097,
+            "total": 2279,
+            "accuracy": 0.9201404124616059,
+            "wilson95": [
+              0.9082910696383854,
+              0.9305757700191003
+            ]
+          },
+          "top2": {
+            "correct": 2196,
+            "total": 2279,
+            "accuracy": 0.9635805177709522,
+            "wilson95": [
+              0.9550763355357365,
+              0.9705245167860742
+            ]
+          },
+          "clear_top1": {
+            "correct": 1978,
+            "total": 2091,
+            "accuracy": 0.9459588713534194,
+            "wilson95": [
+              0.9354244813693101,
+              0.9548576887429402
+            ]
+          },
+          "clear_top2": {
+            "correct": 2061,
+            "total": 2091,
+            "accuracy": 0.9856527977044476,
+            "wilson95": [
+              0.9795925858202237,
+              0.9899318578784253
+            ]
+          }
+        }
+      }
+    },
+    "one_crop_per_vehicle": {
+      "every_crop": {
+        "top1": {
+          "correct": 2400,
+          "total": 3051,
+          "accuracy": 0.7866273352999017,
+          "wilson95": [
+            0.7717343702418971,
+            0.800799433419126
+          ]
+        },
+        "top2": {
+          "correct": 2824,
+          "total": 3051,
+          "accuracy": 0.9255981645362177,
+          "wilson95": [
+            0.9157417319894567,
+            0.9343842189011531
+          ]
+        },
+        "clear_top1": {
+          "correct": 2224,
+          "total": 2701,
+          "accuracy": 0.8233987412069604,
+          "wilson95": [
+            0.8085613657801735,
+            0.837317524571385
+          ]
+        },
+        "clear_top2": {
+          "correct": 2589,
+          "total": 2701,
+          "accuracy": 0.9585338763420955,
+          "wilson95": [
+            0.9503412431797547,
+            0.9654240753095469
+          ]
+        },
+        "top1_by_color": {
+          "white": {
+            "correct": 838,
+            "total": 880,
+            "accuracy": 0.9522727272727273,
+            "wilson95": [
+              0.9361153992426169,
+              0.9644986102677532
+            ]
+          },
+          "silver_gray": {
+            "correct": 426,
+            "total": 704,
+            "accuracy": 0.6051136363636364,
+            "wilson95": [
+              0.5685277117983926,
+              0.6405586565623654
+            ]
+          },
+          "black": {
+            "correct": 786,
+            "total": 863,
+            "accuracy": 0.9107763615295481,
+            "wilson95": [
+              0.889892022087961,
+              0.9280199418420619
+            ]
+          },
+          "red": {
+            "correct": 277,
+            "total": 303,
+            "accuracy": 0.9141914191419142,
+            "wilson95": [
+              0.8772416314105945,
+              0.9407703835390356
+            ]
+          },
+          "blue": {
+            "correct": 69,
+            "total": 172,
+            "accuracy": 0.4011627906976744,
+            "wilson95": [
+              0.3308458755605914,
+              0.475798130761775
+            ]
+          },
+          "green": {
+            "correct": 0,
+            "total": 36,
+            "accuracy": 0.0,
+            "wilson95": [
+              0.0,
+              0.09641862859446367
+            ]
+          },
+          "yellow_orange": {
+            "correct": 2,
+            "total": 43,
+            "accuracy": 0.046511627906976744,
+            "wilson95": [
+              0.012849260094380227,
+              0.15455498004063967
+            ]
+          },
+          "brown_beige": {
+            "correct": 2,
+            "total": 50,
+            "accuracy": 0.04,
+            "wilson95": [
+              0.011038884327619805,
+              0.1346009068750702
+            ]
+          }
+        }
+      },
+      "one_crop_per_vehicle": {
+        "top1": {
+          "correct": 394,
+          "total": 479,
+          "accuracy": 0.8225469728601252,
+          "wilson95": [
+            0.7858068117364838,
+            0.8541548037277527
+          ]
+        },
+        "top2": {
+          "correct": 451,
+          "total": 479,
+          "accuracy": 0.941544885177453,
+          "wilson95": [
+            0.9168135777780942,
+            0.9592503812554724
+          ]
+        },
+        "clear_top1": {
+          "correct": 362,
+          "total": 420,
+          "accuracy": 0.861904761904762,
+          "wilson95": [
+            0.8256165768840751,
+            0.8916327475351462
+          ]
+        },
+        "clear_top2": {
+          "correct": 409,
+          "total": 420,
+          "accuracy": 0.9738095238095238,
+          "wilson95": [
+            0.9537164480039013,
+            0.9853139175186316
+          ]
+        }
+      },
+      "vehicle_vote_all_cameras": {
+        "top1": {
+          "correct": 394,
+          "total": 479,
+          "accuracy": 0.8225469728601252,
+          "wilson95": [
+            0.7858068117364838,
+            0.8541548037277527
+          ]
+        },
+        "top2": {
+          "correct": 447,
+          "total": 479,
+          "accuracy": 0.9331941544885177,
+          "wilson95": [
+            0.9072116254602446,
+            0.9522837480596847
+          ]
+        },
+        "clear_top1": {
+          "correct": 360,
+          "total": 420,
+          "accuracy": 0.8571428571428571,
+          "wilson95": [
+            0.8204352436514356,
+            0.8873765896570062
+          ]
+        },
+        "clear_top2": {
+          "correct": 407,
+          "total": 420,
+          "accuracy": 0.969047619047619,
+          "wilson95": [
+            0.9477692774870852,
+            0.9818235969246685
+          ]
+        },
+        "top1_by_color": {
+          "white": {
+            "correct": 134,
+            "total": 139,
+            "accuracy": 0.9640287769784173,
+            "wilson95": [
+              0.9185599908074561,
+              0.9845391588724067
+            ]
+          },
+          "silver_gray": {
+            "correct": 66,
+            "total": 105,
+            "accuracy": 0.6285714285714286,
+            "wilson95": [
+              0.5331453452310677,
+              0.7149218921300182
+            ]
+          },
+          "black": {
+            "correct": 137,
+            "total": 140,
+            "accuracy": 0.9785714285714285,
+            "wilson95": [
+              0.9388952114746261,
+              0.9926859967432213
+            ]
+          },
+          "red": {
+            "correct": 46,
+            "total": 49,
+            "accuracy": 0.9387755102040817,
+            "wilson95": [
+              0.834795121642736,
+              0.9789598533270324
+            ]
+          },
+          "blue": {
+            "correct": 11,
+            "total": 27,
+            "accuracy": 0.4074074074074074,
+            "wilson95": [
+              0.24514757074395552,
+              0.592732990319353
+            ]
+          },
+          "green": {
+            "correct": 0,
+            "total": 5,
+            "accuracy": 0.0,
+            "wilson95": [
+              0.0,
+              0.43448246478317476
+            ]
+          },
+          "yellow_orange": {
+            "correct": 0,
+            "total": 7,
+            "accuracy": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ]
+          },
+          "brown_beige": {
+            "correct": 0,
+            "total": 7,
+            "accuracy": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ]
+          }
+        }
+      },
+      "by_camera": {
+        "cam01": {
+          "top1": {
+            "correct": 689,
+            "total": 865,
+            "accuracy": 0.7965317919075144,
+            "wilson95": [
+              0.7684199078891545,
+              0.8220215297193949
+            ]
+          },
+          "top2": {
+            "correct": 799,
+            "total": 865,
+            "accuracy": 0.923699421965318,
+            "wilson95": [
+              0.9040744381047642,
+              0.9395777524743133
+            ]
+          },
+          "clear_top1": {
+            "correct": 650,
+            "total": 780,
+            "accuracy": 0.8333333333333334,
+            "wilson95": [
+              0.8055590171519805,
+              0.8578404422008724
+            ]
+          },
+          "clear_top2": {
+            "correct": 752,
+            "total": 780,
+            "accuracy": 0.9641025641025641,
+            "wilson95": [
+              0.9486074766260258,
+              0.9750486937037154
+            ]
+          }
+        },
+        "cam02": {
+          "top1": {
+            "correct": 484,
+            "total": 613,
+            "accuracy": 0.7895595432300163,
+            "wilson95": [
+              0.7555381906684074,
+              0.8199743578537125
+            ]
+          },
+          "top2": {
+            "correct": 574,
+            "total": 613,
+            "accuracy": 0.9363784665579119,
+            "wilson95": [
+              0.9142086402766407,
+              0.9531130877778218
+            ]
+          },
+          "clear_top1": {
+            "correct": 470,
+            "total": 565,
+            "accuracy": 0.831858407079646,
+            "wilson95": [
+              0.7988020307792155,
+              0.8604326192011836
+            ]
+          },
+          "clear_top2": {
+            "correct": 542,
+            "total": 565,
+            "accuracy": 0.95929203539823,
+            "wilson95": [
+              0.9396575170833429,
+              0.9727232384895296
+            ]
+          }
+        },
+        "cam03": {
+          "top1": {
+            "correct": 597,
+            "total": 788,
+            "accuracy": 0.7576142131979695,
+            "wilson95": [
+              0.7264908896919763,
+              0.7862380101116083
+            ]
+          },
+          "top2": {
+            "correct": 728,
+            "total": 788,
+            "accuracy": 0.9238578680203046,
+            "wilson95": [
+              0.9032142359155586,
+              0.9403889785396005
+            ]
+          },
+          "clear_top1": {
+            "correct": 540,
+            "total": 690,
+            "accuracy": 0.782608695652174,
+            "wilson95": [
+              0.7503131474165574,
+              0.811774913252048
+            ]
+          },
+          "clear_top2": {
+            "correct": 655,
+            "total": 690,
+            "accuracy": 0.9492753623188406,
+            "wilson95": [
+              0.9302719160881081,
+              0.9633039752312134
+            ]
+          }
+        },
+        "cam04": {
+          "top1": {
+            "correct": 630,
+            "total": 785,
+            "accuracy": 0.802547770700637,
+            "wilson95": [
+              0.7732561987293545,
+              0.8288926800962055
+            ]
+          },
+          "top2": {
+            "correct": 723,
+            "total": 785,
+            "accuracy": 0.9210191082802548,
+            "wilson95": [
+              0.9000362560815776,
+              0.93790144687357
+            ]
+          },
+          "clear_top1": {
+            "correct": 564,
+            "total": 666,
+            "accuracy": 0.8468468468468469,
+            "wilson95": [
+              0.8175126213613708,
+              0.8722028238626163
+            ]
+          },
+          "clear_top2": {
+            "correct": 640,
+            "total": 666,
+            "accuracy": 0.960960960960961,
+            "wilson95": [
+              0.94341330365443,
+              0.9732215088293968
+            ]
+          }
+        }
+      },
+      "by_view": {
+        "diagonal": {
+          "top1": {
+            "correct": 977,
+            "total": 1262,
+            "accuracy": 0.7741679873217115,
+            "wilson95": [
+              0.7502869760057056,
+              0.7963849592338728
+            ]
+          },
+          "top2": {
+            "correct": 1164,
+            "total": 1262,
+            "accuracy": 0.9223454833597464,
+            "wilson95": [
+              0.9062650878286608,
+              0.9358624887109211
+            ]
+          },
+          "clear_top1": {
+            "correct": 925,
+            "total": 1138,
+            "accuracy": 0.812829525483304,
+            "wilson95": [
+              0.7891289194387767,
+              0.8344252478230785
+            ]
+          },
+          "clear_top2": {
+            "correct": 1080,
+            "total": 1138,
+            "accuracy": 0.9490333919156415,
+            "wilson95": [
+              0.9346771659395913,
+              0.9603682820121168
+            ]
+          }
+        },
+        "front_rear": {
+          "top1": {
+            "correct": 591,
+            "total": 742,
+            "accuracy": 0.7964959568733153,
+            "wilson95": [
+              0.7660348273618499,
+              0.8239028796351798
+            ]
+          },
+          "top2": {
+            "correct": 683,
+            "total": 742,
+            "accuracy": 0.9204851752021563,
+            "wilson95": [
+              0.8987831641091322,
+              0.9378557658139284
+            ]
+          },
+          "clear_top1": {
+            "correct": 563,
+            "total": 657,
+            "accuracy": 0.8569254185692542,
+            "wilson95": [
+              0.8280737446092328,
+              0.8816274912014788
+            ]
+          },
+          "clear_top2": {
+            "correct": 644,
+            "total": 657,
+            "accuracy": 0.9802130898021308,
+            "wilson95": [
+              0.9664426710439883,
+              0.9884005694604018
+            ]
+          }
+        },
+        "side": {
+          "top1": {
+            "correct": 832,
+            "total": 1047,
+            "accuracy": 0.7946513849092646,
+            "wilson95": [
+              0.7691266902260627,
+              0.8180218228259706
+            ]
+          },
+          "top2": {
+            "correct": 977,
+            "total": 1047,
+            "accuracy": 0.933142311365807,
+            "wilson95": [
+              0.9163743202230814,
+              0.9467435101467634
+            ]
+          },
+          "clear_top1": {
+            "correct": 736,
+            "total": 906,
+            "accuracy": 0.8123620309050773,
+            "wilson95": [
+              0.7856401161457267,
+              0.8364462863948108
+            ]
+          },
+          "clear_top2": {
+            "correct": 865,
+            "total": 906,
+            "accuracy": 0.9547461368653422,
+            "wilson95": [
+              0.9391840394644209,
+              0.966468249746538
+            ]
+          }
+        }
+      },
+      "by_category": {
+        "Commercial Van": {
+          "top1": {
+            "correct": 137,
+            "total": 138,
+            "accuracy": 0.9927536231884058,
+            "wilson95": [
+              0.960097296527902,
+              0.9987196892161712
+            ]
+          },
+          "top2": {
+            "correct": 138,
+            "total": 138,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9729172355344272,
+              1.0000000000000002
+            ]
+          },
+          "clear_top1": {
+            "correct": 137,
+            "total": 138,
+            "accuracy": 0.9927536231884058,
+            "wilson95": [
+              0.960097296527902,
+              0.9987196892161712
+            ]
+          },
+          "clear_top2": {
+            "correct": 138,
+            "total": 138,
+            "accuracy": 1.0,
+            "wilson95": [
+              0.9729172355344272,
+              1.0000000000000002
+            ]
+          }
+        },
+        "Heavy Duty Trucks": {
+          "top1": {
+            "correct": 82,
+            "total": 152,
+            "accuracy": 0.5394736842105263,
+            "wilson95": [
+              0.46023838290825614,
+              0.6167629496691474
+            ]
+          },
+          "top2": {
+            "correct": 94,
+            "total": 152,
+            "accuracy": 0.618421052631579,
+            "wilson95": [
+              0.5391784095013983,
+              0.6918255882308122
+            ]
+          },
+          "clear_top1": {
+            "correct": 69,
+            "total": 80,
+            "accuracy": 0.8625,
+            "wilson95": [
+              0.7703289993301339,
+              0.9214528567566089
+            ]
+          },
+          "clear_top2": {
+            "correct": 72,
+            "total": 80,
+            "accuracy": 0.9,
+            "wilson95": [
+              0.8148931119389591,
+              0.9484523844326191
+            ]
+          }
+        },
+        "People Carriers and MPV": {
+          "top1": {
+            "correct": 128,
+            "total": 145,
+            "accuracy": 0.8827586206896552,
+            "wilson95": [
+              0.82026136663405,
+              0.9254985908366647
+            ]
+          },
+          "top2": {
+            "correct": 144,
+            "total": 145,
+            "accuracy": 0.993103448275862,
+            "wilson95": [
+              0.9619722689544055,
+              0.9987815501294883
+            ]
+          },
+          "clear_top1": {
+            "correct": 117,
+            "total": 133,
+            "accuracy": 0.8796992481203008,
+            "wilson95": [
+              0.8135022230827005,
+              0.9245781866880121
+            ]
+          },
+          "clear_top2": {
+            "correct": 132,
+            "total": 133,
+            "accuracy": 0.9924812030075187,
+            "wilson95": [
+              0.9586407022607314,
+              0.9986715123923707
+            ]
+          }
+        },
+        "Pick Up": {
+          "top1": {
+            "correct": 286,
+            "total": 357,
+            "accuracy": 0.8011204481792717,
+            "wilson95": [
+              0.7566056925546495,
+              0.839223846275687
+            ]
+          },
+          "top2": {
+            "correct": 338,
+            "total": 357,
+            "accuracy": 0.9467787114845938,
+            "wilson95": [
+              0.9183780687889976,
+              0.9656666888243851
+            ]
+          },
+          "clear_top1": {
+            "correct": 279,
+            "total": 345,
+            "accuracy": 0.808695652173913,
+            "wilson95": [
+              0.7638813495017878,
+              0.8467112122885321
+            ]
+          },
+          "clear_top2": {
+            "correct": 330,
+            "total": 345,
+            "accuracy": 0.9565217391304348,
+            "wilson95": [
+              0.929511754505726,
+              0.9734772453250288
+            ]
+          }
+        },
+        "SUV and Offroaders": {
+          "top1": {
+            "correct": 1131,
+            "total": 1419,
+            "accuracy": 0.7970401691331924,
+            "wilson95": [
+              0.775324329665442,
+              0.8171520806710344
+            ]
+          },
+          "top2": {
+            "correct": 1335,
+            "total": 1419,
+            "accuracy": 0.9408033826638478,
+            "wilson95": [
+              0.927293481515264,
+              0.9519330775961614
+            ]
+          },
+          "clear_top1": {
+            "correct": 1032,
+            "total": 1244,
+            "accuracy": 0.8295819935691319,
+            "wilson95": [
+              0.8076807304865119,
+              0.8494540314687151
+            ]
+          },
+          "clear_top2": {
+            "correct": 1209,
+            "total": 1244,
+            "accuracy": 0.9718649517684887,
+            "wilson95": [
+              0.9611232691657471,
+              0.9797013778286875
+            ]
+          }
+        },
+        "Small Passenger Vehicles": {
+          "top1": {
+            "correct": 636,
+            "total": 840,
+            "accuracy": 0.7571428571428571,
+            "wilson95": [
+              0.7270163447941326,
+              0.7849281626536754
+            ]
+          },
+          "top2": {
+            "correct": 775,
+            "total": 840,
+            "accuracy": 0.9226190476190477,
+            "wilson95": [
+              0.9025648400951434,
+              0.938825438349171
+            ]
+          },
+          "clear_top1": {
+            "correct": 590,
+            "total": 761,
+            "accuracy": 0.7752956636005256,
+            "wilson95": [
+              0.744300431293447,
+              0.8035255203044885
+            ]
+          },
+          "clear_top2": {
+            "correct": 708,
+            "total": 761,
+            "accuracy": 0.9303547963206308,
+            "wilson95": [
+              0.9100244619176985,
+              0.9463621688618906
+            ]
+          }
+        }
+      },
+      "confidence": {
+        "below_0.5": {
+          "top1": {
+            "correct": 63,
+            "total": 161,
+            "accuracy": 0.391304347826087,
+            "wilson95": [
+              0.3192915887834325,
+              0.4683831852060942
+            ]
+          },
+          "top2": {
+            "correct": 98,
+            "total": 161,
+            "accuracy": 0.6086956521739131,
+            "wilson95": [
+              0.5316168147939058,
+              0.6807084112165676
+            ]
+          },
+          "clear_top1": {
+            "correct": 45,
+            "total": 107,
+            "accuracy": 0.4205607476635514,
+            "wilson95": [
+              0.3313727075937229,
+              0.5152550778858915
+            ]
+          },
+          "clear_top2": {
+            "correct": 69,
+            "total": 107,
+            "accuracy": 0.6448598130841121,
+            "wilson95": [
+              0.5506079079663686,
+              0.7290708361590406
+            ]
+          }
+        },
+        "0.5_to_0.8": {
+          "top1": {
+            "correct": 699,
+            "total": 1083,
+            "accuracy": 0.6454293628808865,
+            "wilson95": [
+              0.6164699659460755,
+              0.6733607149167977
+            ]
+          },
+          "top2": {
+            "correct": 978,
+            "total": 1083,
+            "accuracy": 0.9030470914127424,
+            "wilson95": [
+              0.8839735186171811,
+              0.9192715112027814
+            ]
+          },
+          "clear_top1": {
+            "correct": 623,
+            "total": 915,
+            "accuracy": 0.6808743169398908,
+            "wilson95": [
+              0.6499687153546507,
+              0.7102675330454038
+            ]
+          },
+          "clear_top2": {
+            "correct": 865,
+            "total": 915,
+            "accuracy": 0.9453551912568307,
+            "wilson95": [
+              0.9286797661195524,
+              0.9583067669500681
+            ]
+          }
+        },
+        "0.8_and_more": {
+          "top1": {
+            "correct": 1638,
+            "total": 1807,
+            "accuracy": 0.9064748201438849,
+            "wilson95": [
+              0.8921741888690535,
+              0.9190508871001495
+            ]
+          },
+          "top2": {
+            "correct": 1748,
+            "total": 1807,
+            "accuracy": 0.9673491975650249,
+            "wilson95": [
+              0.9581124342757156,
+              0.9746031227780515
+            ]
+          },
+          "clear_top1": {
+            "correct": 1556,
+            "total": 1679,
+            "accuracy": 0.9267421083978559,
+            "wilson95": [
+              0.9132809578835979,
+              0.9382549919165819
+            ]
+          },
+          "clear_top2": {
+            "correct": 1655,
+            "total": 1679,
+            "accuracy": 0.9857057772483622,
+            "wilson95": [
+              0.9788184129201846,
+              0.9903756792808575
+            ]
+          }
+        }
+      }
+    }
+  },
+  "unseen_camera": {
+    "every_crop": {
+      "top1": {
+        "correct": 2374,
+        "total": 3051,
+        "accuracy": 0.778105539167486,
+        "wilson95": [
+          0.7630168047618573,
+          0.7924948389275399
+        ]
+      },
+      "top2": {
+        "correct": 2827,
+        "total": 3051,
+        "accuracy": 0.9265814487053425,
+        "wilson95": [
+          0.9167804021042887,
+          0.9353096441676625
+        ]
+      },
+      "clear_top1": {
+        "correct": 2210,
+        "total": 2701,
+        "accuracy": 0.8182154757497223,
+        "wilson95": [
+          0.8032223715941395,
+          0.8323047105548752
+        ]
+      },
+      "clear_top2": {
+        "correct": 2579,
+        "total": 2701,
+        "accuracy": 0.9548315438726398,
+        "wilson95": [
+          0.9463326419541696,
+          0.9620385278190295
+        ]
+      }
+    },
+    "by_camera": {
+      "cam01": {
+        "top1": {
+          "correct": 671,
+          "total": 865,
+          "accuracy": 0.7757225433526012,
+          "wilson95": [
+            0.7467419730013427,
+            0.802264977757484
+          ]
+        },
+        "top2": {
+          "correct": 785,
+          "total": 865,
+          "accuracy": 0.9075144508670521,
+          "wilson95": [
+            0.886364825152625,
+            0.9250605423211127
+          ]
+        },
+        "clear_top1": {
+          "correct": 641,
+          "total": 780,
+          "accuracy": 0.8217948717948718,
+          "wilson95": [
+            0.7933812482443258,
+            0.8470543836693899
+          ]
+        },
+        "clear_top2": {
+          "correct": 734,
+          "total": 780,
+          "accuracy": 0.941025641025641,
+          "wilson95": [
+            0.922231492919321,
+            0.9554970225321459
+          ]
+        }
+      },
+      "cam02": {
+        "top1": {
+          "correct": 485,
+          "total": 613,
+          "accuracy": 0.7911908646003263,
+          "wilson95": [
+            0.7572504748275128,
+            0.8215043979116332
+          ]
+        },
+        "top2": {
+          "correct": 583,
+          "total": 613,
+          "accuracy": 0.9510603588907015,
+          "wilson95": [
+            0.9309958074295918,
+            0.965506838578105
+          ]
+        },
+        "clear_top1": {
+          "correct": 467,
+          "total": 565,
+          "accuracy": 0.8265486725663717,
+          "wilson95": [
+            0.793149992808409,
+            0.8555369027723038
+          ]
+        },
+        "clear_top2": {
+          "correct": 547,
+          "total": 565,
+          "accuracy": 0.968141592920354,
+          "wilson95": [
+            0.9502057250954499,
+            0.9797546211435666
+          ]
+        }
+      },
+      "cam03": {
+        "top1": {
+          "correct": 624,
+          "total": 788,
+          "accuracy": 0.7918781725888325,
+          "wilson95": [
+            0.7621508172880246,
+            0.818773551947564
+          ]
+        },
+        "top2": {
+          "correct": 735,
+          "total": 788,
+          "accuracy": 0.932741116751269,
+          "wilson95": [
+            0.9130703611411713,
+            0.9482131602037666
+          ]
+        },
+        "clear_top1": {
+          "correct": 564,
+          "total": 690,
+          "accuracy": 0.8173913043478261,
+          "wilson95": [
+            0.7868333293903971,
+            0.8444348002835753
+          ]
+        },
+        "clear_top2": {
+          "correct": 660,
+          "total": 690,
+          "accuracy": 0.9565217391304348,
+          "wilson95": [
+            0.9386110889846849,
+            0.9693773167107546
+          ]
+        }
+      },
+      "cam04": {
+        "top1": {
+          "correct": 594,
+          "total": 785,
+          "accuracy": 0.756687898089172,
+          "wilson95": [
+            0.7254689390211807,
+            0.7854068465929259
+          ]
+        },
+        "top2": {
+          "correct": 724,
+          "total": 785,
+          "accuracy": 0.9222929936305733,
+          "wilson95": [
+            0.9014419288442622,
+            0.9390311378112034
+          ]
+        },
+        "clear_top1": {
+          "correct": 538,
+          "total": 666,
+          "accuracy": 0.8078078078078078,
+          "wilson95": [
+            0.7761514185518082,
+            0.8359337168201283
+          ]
+        },
+        "clear_top2": {
+          "correct": 638,
+          "total": 666,
+          "accuracy": 0.9579579579579579,
+          "wilson95": [
+            0.9399086874702959,
+            0.9707545627172193
+          ]
+        }
+      }
+    },
+    "by_view": {
+      "diagonal": {
+        "top1": {
+          "correct": 995,
+          "total": 1262,
+          "accuracy": 0.7884310618066561,
+          "wilson95": [
+            0.7650395807681618,
+            0.8100719349174064
+          ]
+        },
+        "top2": {
+          "correct": 1170,
+          "total": 1262,
+          "accuracy": 0.9270998415213946,
+          "wilson95": [
+            0.9114237720154564,
+            0.9401836646727885
+          ]
+        },
+        "clear_top1": {
+          "correct": 943,
+          "total": 1138,
+          "accuracy": 0.828646748681898,
+          "wilson95": [
+            0.8056568736370824,
+            0.849425313317788
+          ]
+        },
+        "clear_top2": {
+          "correct": 1087,
+          "total": 1138,
+          "accuracy": 0.9551845342706503,
+          "wilson95": [
+            0.9415552652428865,
+            0.9657510792561055
+          ]
+        }
+      },
+      "front_rear": {
+        "top1": {
+          "correct": 572,
+          "total": 742,
+          "accuracy": 0.77088948787062,
+          "wilson95": [
+            0.7393011793462224,
+            0.7996873620465187
+          ]
+        },
+        "top2": {
+          "correct": 679,
+          "total": 742,
+          "accuracy": 0.9150943396226415,
+          "wilson95": [
+            0.8928380486909346,
+            0.9330747411049074
+          ]
+        },
+        "clear_top1": {
+          "correct": 537,
+          "total": 657,
+          "accuracy": 0.817351598173516,
+          "wilson95": [
+            0.7859905519557303,
+            0.8450231267928129
+          ]
+        },
+        "clear_top2": {
+          "correct": 629,
+          "total": 657,
+          "accuracy": 0.9573820395738204,
+          "wilson95": [
+            0.9390948413185656,
+            0.9703517316499581
+          ]
+        }
+      },
+      "side": {
+        "top1": {
+          "correct": 807,
+          "total": 1047,
+          "accuracy": 0.7707736389684814,
+          "wilson95": [
+            0.7443504019202233,
+            0.7952171943528771
+          ]
+        },
+        "top2": {
+          "correct": 978,
+          "total": 1047,
+          "accuracy": 0.9340974212034384,
+          "wilson95": [
+            0.9174256064772117,
+            0.9475954605637904
+          ]
+        },
+        "clear_top1": {
+          "correct": 730,
+          "total": 906,
+          "accuracy": 0.8057395143487859,
+          "wilson95": [
+            0.7787090549850355,
+            0.8301882365475752
+          ]
+        },
+        "clear_top2": {
+          "correct": 863,
+          "total": 906,
+          "accuracy": 0.9525386313465783,
+          "wilson95": [
+            0.9366806463686808,
+            0.9645752725063026
+          ]
+        }
+      }
+    }
+  }
+}

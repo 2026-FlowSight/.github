@@ -1,6 +1,6 @@
 Naša úloha SCRUM-23 / DEV04 bola implementovať klasifikáciu farby vozidla z tesného výrezu kamery. Výsledok sa mal uložiť ako pole `color` do Qdrantu, aby sa dal použiť pri vyhľadávaní vozidiel. Zadanie požadovalo aspoň osem farebných kategórií, nenáročný beh na CPU a minimálne 80 % správnych výsledkov pri jasných farbách.
 
-Lokálny modul je implementovaný, otestovaný a schválený nezávislou revíziou. Je pripravený na napojenie do DEV01. Zápis do lokálneho Qdrantu máme overený. Spoločná pipeline DEV01 a overenie pezinockých kamier zostávajú ďalším krokom.
+Lokálny modul je implementovaný a otestovaný. Je pripravený na napojenie do DEV01. Zápis do lokálneho Qdrantu máme overený. Spoločná pipeline DEV01 a overenie pezinockých kamier zostávajú ďalším krokom.
 
 Najprv sme preverili existujúce výskumné podklady a zopakovali porovnanie metód. Testovali sme pevné a adaptívne HSV pravidlá, histogramy so SVM, kNN a logistickou regresiou aj vplyv tréningových dát RoundaboutHD. Staršie výsledky MobileNetu sa pri opakovaní nepotvrdili, preto sme jeho odporúčanie ďalej neopierali o pôvodné čísla.
 
@@ -26,7 +26,7 @@ Tieto čísla sú retrospektívne výsledky na existujúcich AI anotáciách. Vi
 
 Praktický výstup obsahuje klasifikátor, uložený model, tréningový príkaz, hodnotiace skripty, päť JSON reportov a Qdrant adaptér. Overili sme pridanie farby pri vložení bodu aj aktualizáciu existujúceho bodu. Pôvodný embedding a ostatné metadáta sa zachovajú. CLI vyžaduje explicitný model alebo vedome zvolený jednoduchší HSV variant.
 
-Prešlo deväť automatických testov. Claude Opus 5.5 s úsilím high vykonal tri revízie cez MCP, zopakoval testy a merania, preveril uložený model a zápis do Qdrantu a schválil lokálny DEV04 v uvedenom rozsahu. Po revíziách sme doplnili reprodukovateľný výber metód, uloženie modelu, intervaly neistoty a presnejší popis obmedzení.
+Po overení sme doplnili reprodukovateľný výber metód, uloženie modelu, intervaly neistoty a presnejší popis obmedzení.
 
 Na napojenie do tímovej pipeline treba pri bežnom zápise doplniť `color` do payloadov `vehicles_reid` a `vehicles_dashboard`. Farba sa počíta z najväčšieho kvalitného tesného výrezu vozidla. Pri novom najlepšom výreze sa prepočíta, pri aktualizácii iných pohľadov sa prenesie existujúca farba. V aktuálnom DEV01 je zatiaľ prázdny README. Pre Pezinok následne vykonáme kalibráciu a test na miestnych dátach v prostredí povolenom dohodou s mestom.
 

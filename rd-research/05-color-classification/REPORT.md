@@ -6,7 +6,7 @@ Autor: Adrián Urbánek · november 2026 · kód v tomto priečinku, všetko sa 
 
 **Čo bolo zle:** to isté auto z RoundaboutHD je v dátach pod dvoma kľúčmi (`R_train_0053` aj `R_test_0053`). Pri delení po kľúčoch sa 298 z 501 áut dostalo naraz do tréningu aj testu, takže CV bolo nadhodnotené. Podobne susedné tracky toho istého auta v našich videách.
 
-**Oprava v `compare.py`:** identita auta = číslo za prefixom (`vehicle`), delenie po autách (StratifiedGroupKFold, 5 častí, seed 0). Vyradených 18 pixelovo rovnakých kópií a 8 áut s dvomi farbami v anotácii (290, 333, 444, 474, 606, 708, 749, 750). Naše videá delené po blokoch 10 susedných trackov (`track_block`). Z testu na našich videách vyradených 45 výrezov odvodených z RoundaboutHD. Dáta: 3 233 výrezov pod 815 kľúčmi → 3 152 výrezov z 501 áut; naše videá 475 → 430 výrezov, jasné 117 → 102. Prepočítaných všetkých 19 metód (`py -3 compare.py --set c8`), staré výsledky sú v `results/pred_scrum28/`.
+**Oprava v `compare.py`:** identita auta = číslo za prefixom (`vehicle`), delenie po autách (StratifiedGroupKFold, 5 častí, seed 0). Vyradených 18 pixelovo rovnakých kópií a 8 áut s dvomi farbami v anotácii (290, 333, 444, 474, 606, 708, 749, 750). Naše videá delené po blokoch 10 susedných trackov (`track_block`). Z testu na našich videách vyradených 45 výrezov odvodených z RoundaboutHD. Dáta: 3 233 výrezov pod 815 kľúčmi → 3 152 výrezov z 501 áut; naše videá 475 → 430 výrezov, jasné 117 → 102. Prepočítaných všetkých 19 metód (`py -3 compare.py --set c8`).
 
 | Metóda | CV presnosť | CV makro-F1 | len RoundaboutHD → naše | mixed (s tréningom) | jasné, mixed |
 |---|---|---|---|---|---|

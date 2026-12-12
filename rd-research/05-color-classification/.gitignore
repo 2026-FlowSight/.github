@@ -3,3 +3,6 @@ dataset/roundabout/
 dataset/videos/
 dataset/label_imgs/
 __pycache__/
+dataset/label_batches/
+dataset/label_todo.txt
+~$*

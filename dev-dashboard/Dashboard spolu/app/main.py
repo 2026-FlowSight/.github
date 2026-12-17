@@ -395,7 +395,7 @@ async def search_by_image(
         raise HTTPException(422, str(exc)) from exc
     return _run_search(vec, top_k, camera, parse_since(from_))
 
-
+"""
 @app.get("/api/search", response_model=SearchResponse, tags=["Vyhľadávanie"],
          summary="Nájdi autá podobné vozidlu, ktoré už je v databáze")
 def search_by_vehicle(
@@ -404,9 +404,7 @@ def search_by_vehicle(
     camera: Annotated[list[str] | None, Query(description="Id kamery, môže byť viackrát")] = None,
     from_: Annotated[str | None, Query(alias="from", description="ISO čas, od kedy hľadať")] = None,
 ):
-    """Napr. operátor klikne na auto v galérii a chce vidieť podobné autá (kandidátov na to isté auto,
-    ktoré ReID nespojil). Samotné zadané vozidlo sa vo výsledkoch nevracia.
-    Použije sa vektor uložený v Qdrante, takže tu netreba DEV16."""
+
     try:
         found = store.vector_of_vehicle(vehicle_id)
     except StoreUnavailable as exc:
@@ -414,7 +412,7 @@ def search_by_vehicle(
     if not found:
         raise HTTPException(404, f"Vozidlo {vehicle_id} v Qdrante nie je.")
     vec, _ = found
-    return _run_search(vec, top_k, camera, parse_since(from_), exclude=vehicle_id)
+    return _run_search(vec, top_k, camera, parse_since(from_), exclude=vehicle_id)"""
 
 
 def view_image(pl: dict) -> str | None:

@@ -1,0 +1,70 @@
+.map_container {
+    display: flex;
+    padding: var(--gutter);
+    flex: 1;
+}
+
+.tracks {
+    padding: 10px 6px 8px 8px;
+    overflow: auto;
+    align-items: center;
+    scrollbar-width: thin;
+}
+
+/* sightings sidebar */
+.track-stats { display: flex; gap: 12px; margin: 14px 0 0;}
+.track-stats div { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); width:fit-content; }
+.track-stats b { display: block; font: 600 20px/1.1 var(--display); font-stretch: 87.5%;
+                 font-variant-numeric: tabular-nums; }
+.track-stats span { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); }
+.track-meta { margin: 0; font-size: 12px; color: var(--faint); }
+
+.sight-list { list-style: none; margin: 12px 0 0; padding: 0; width: 100%; }
+.sight { display: flex; align-items: center; gap: 10px;
+         width: 100%; padding: 7px 8px; border: 1px solid transparent; border-radius: var(--radius);
+         background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+
+.sight {
+    background: var(--accent-wash); border-color: #d5e3fb;
+    border-radius: 7px;
+}
+
+.sight:hover:enabled { background: #f5f8fc; border-color: #d5e3fb; }
+.sight:focus-visible { outline: 3px solid #8db4f7; outline-offset: 1px; }
+.sight:disabled { cursor: default; opacity: .55; }
+.sight-no {
+    padding: 0;
+    box-sizing: border-box;
+}
+.sight-cam { display: block; font-size: 14px; font-weight: 600; }
+.sight-time { display: block; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.sight-score { justify-self: end; width: 56px; height: 5px; border-radius: 3px;
+               background: var(--line-soft); overflow: hidden; }
+.sight-score i { display: block; height: 100%; background: var(--accent); }
+
+.sight-leg { display: flex; align-items: center; justify-content: center; gap: 10px;
+             padding: 1px 0px; font-size: 12px; color: var(--faint); }
+
+.sight-leg span {
+    text-align: center;
+    transform: translateX(-50%,-50%);
+}
+
+.leg-bar { justify-self: center; height: 20px; border-left: 2px dashed var(--line); }
+.sight-leg.is-impossible { color: var(--danger); }
+.sight-leg.is-impossible .leg-bar { border-left-color: var(--danger); border-left-style: dotted; }
+
+.leaflet-track-arrows-pane { pointer-events: none; }
+.seg-arrow { background: none; border: 0; }
+.seg-arrow svg { width: 14px; height: 14px; display: block;
+                 filter: drop-shadow(0 1px 1px rgba(19, 35, 58, .35)); }
+
+
+.pin-body .pin-num {
+  position: absolute; left: 0; top: 0; width: 32px; height: 31px;
+  display: grid; place-items: center;            /* presne stred gule pinu */
+  font: 700 12.5px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--c); pointer-events: none;
+}
+.pin.is-selected .pin-num { color: #fff; }       /* fill pinu je vtedy --primary */

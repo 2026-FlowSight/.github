@@ -2,11 +2,11 @@
 
 **Tímový projekt 1 - záverečná správa**
 
-Zimný semester 2026/2027 · Tím č. 15
+**Zimný semester 2026/2027** · Tím č. 15
 
-Vedúci projektu: Ing. Martin Komák, PhD.
+**Vedúci projektu:** Ing. Martin Komák, PhD.
 
-Vedúci tímu: Ján Martin Pingyak · xpingyak@stuba.sk
+**Vedúci tímu:** Ján Martin Pingyak · xpingyak@stuba.sk
 
 ---
 
@@ -36,7 +36,7 @@ Predmetom projektu Tímový projekt 1 je návrh a prototypové overenie systému
 
 Cieľom TP1 bolo overiť, ktoré metódy počítačového videnia (detekcia, tracking, ReID) a ktoré spôsoby ukladania dát sú na mestských kamerových záznamoch reálne použiteľné, a postaviť prototyp, ktorý tieto časti spája do jedného celku.
 
-Požadované funkcie podľa zadania:
+**Požadované funkcie podľa zadania:**
 
 - detekcia a klasifikácia vozidiel (osobné, nákladné, autobusy, motocykle),
 - tracking vozidla v rámci záberu a medzi kamerami; jedno vozidlo sa nemá započítať viackrát,
@@ -46,8 +46,6 @@ Požadované funkcie podľa zadania:
 - príprava na integráciu s mestskými systémami (Milestone VMS, Axis LPR, ParkDots).
 
 ### 1.2 Tím a roly
-
-Vedúci tímu: Ing. Martin Komák, PhD. Tím má sedem členov:
 
 | Člen | Zameranie v tíme |
 |---|---|
@@ -61,7 +59,7 @@ Vedúci tímu: Ing. Martin Komák, PhD. Tím má sedem členov:
 
 ### 1.3 Výstup TP1
 
-Výstupom je prototyp zložený z troch vrstiev:
+**Výstupom je prototyp zložený z troch vrstiev:**
 
 1. **Spracovanie videa** - pipeline nad záznamom z datasetu RoundaboutHD (detekcia YOLO, tracking ByteTrack, ReID embeddingy, filtre, smer jazdy).
 2. **Úložisko** - PostgreSQL ako hlavná databáza (vozidlá, prejazdy, pohľady) a Qdrant ako odvodený vektorový index.
@@ -79,7 +77,7 @@ Mesto Pezinok prevádzkuje približne **68 kamier**. Väčšina z nich je určen
 
 Z 68 kamier sme po prehliadke so zástupcami mesta a mestskej polície vybrali **32 dopravne zaujímavých vonkajších kamier** (zvyšok, približne 20-25 kamier, je v interiéri alebo nepokrýva dopravne relevantné lokality). Vybrané kamery pokrývajú parkoviská, križovatky a hlavné ťahy mesta.
 
-Pre návrh systému boli dôležité tieto vlastnosti kamerového systému:
+**Pre návrh systému boli dôležité tieto vlastnosti kamerového systému:**
 
 - **Väčšina kamier je PTZ (otočné).** Kamera sa automaticky otáča medzi presetmi (približne 15 s na jeden preset, do 15 presetov), operátor jej pohyb môže prevziať a po minúte nečinnosti sa vracia do patrol režimu. Jedna kamera tak zachytí aj niekoľko rôznych pohľadov na mesto.
 - **Kamery sú umiestnené vo výške 6-12 m**, rozlíšenie je na úrovni HD (720×480 na PTZ s zoomom), statické kamery zoom nemajú.
@@ -88,7 +86,7 @@ Pre návrh systému boli dôležité tieto vlastnosti kamerového systému:
 
 ### 2.2 Právny rámec
 
-Kamerové záznamy obsahujú osobné údaje (vozidlá, ŠPZ, tváre). Projekt preto od začiatku bežal pod NDA a v úzkej súčinnosti s mestom:
+Kamerové záznamy obsahujú **osobné údaje** (vozidlá, ŠPZ, tváre). Projekt preto od začiatku bežal pod NDA a v úzkej súčinnosti s mestom:
 
 - záznamy sa uchovávajú **maximálne 15 dní** a potom sa premazávajú,
 - záznam nesmie opustiť priestory mesta a nesmie sa ďalej šíriť,
@@ -98,7 +96,7 @@ Z toho vyplynula aj základná architektonická požiadavka: systém je navrhnut
 
 ### 2.3 Čo má systém používateľom priniesť
 
-Požiadavky mesta a mestskej polície sme zozbierali na dvoch spoločných stretnutiach:
+**Požiadavky mesta a mestskej polície sme zozbierali na dvoch spoločných stretnutiach:**
 
 - **vyhľadanie konkrétneho vozidla** - napr. „v stredu poobede biela felícia“ - a zobrazenie, na ktorých kamerách bolo videné a kadiaľ pravdepodobne išlo,
 - **počty vozidiel** podľa úsekov a času, identifikácia kritických úsekov pre plánovanie ciest a chodníkov,
@@ -119,7 +117,7 @@ Projekt bol navrhnutý v štyroch fázach: (1) analýza a zber dát od mesta, (2
 
 Po stretnutí s mestskou políciou (27. 10. 2026) bola dohodnutá konkrétna podoba spolupráce: mesto nám malo poskytnúť **10-minútové záznamy z 32 vybraných kamier** (deň aj noc, všetky presety) na disku. Na tomto základe sme 29. 10. 2026 spustili prvý šprint.
 
-Situácia sa však menila:
+**Situácia sa však menila:**
 
 - **4. 11.** sme dostali informáciu, že projekt sa možno vôbec neuskutoční, a začali sme zisťovať príčiny,
 - **11. 11.** mesto prisľúbilo záznamy vydať, ale podmienilo ich podpisom preberacieho protokolu, čo malo trvať ešte dlho,
@@ -131,7 +129,7 @@ Záznamy z mestských kamier sme teda nikdy nedostali.
 
 Ako náhradný vstup sme použili verejný dataset **RoundaboutHD** - štyri kamery na kruhovom objazde v Indianapolise (86th St), 10 minútové 4K, 15 FPS záznamy s anotáciami a metadátami, vrátane typov karosérií. Dataset je zverejnený s článkom v časopise SoftwareX. Do úvahy pripadá aj tvorba vlastného datasetu (herný engine), tá však nie je potvrdená.
 
-Táto zmena sa premietla do rozsahu TP1:
+**Táto zmena sa premietla do rozsahu TP1:**
 
 | Oblasť | Pôvodný plán | Skutočnosť v TP1 |
 |---|---|---|
@@ -181,7 +179,7 @@ FlowSight stojí medzi kamerami mesta a operátormi (mesto, mestská polícia). 
 
 Návrh vychádza z pravidla: **PostgreSQL je pravda, Qdrant je kedykoľvek prebuildovateľný index.** Do Qdrantu zapisuje iba synchronizačný skript z Postgresu (outbox), API je read-only.
 
-PostgreSQL obsahuje štyri hlavné tabuľky:
+**PostgreSQL obsahuje štyri hlavné tabuľky:**
 
 | Tabuľka | Obsah |
 |---|---|
@@ -190,7 +188,7 @@ PostgreSQL obsahuje štyri hlavné tabuľky:
 | `vehicle_sighting` | prejazd vozidla kamerou v čase; append-only, s `valid_from/valid_to` a `cluster_run_id` |
 | `vehicle_view` | pohľad na auto (slot 0-3 a „exit“), kvalita, cesta k výrezu, príznak `is_best` |
 
-Kľúčové pravidlá:
+**Kľúčové pravidlá:**
 
 - **1 bod v Qdrante = 1 pohľad** (vehicle, sighting, slot), max 5 bodov na prejazd.
 - Id bodu je deterministické: `uuid5(vehicle_id | sighting_id | slot)` - opakovaný sync ani rebuild nič nezdvojí.
@@ -203,7 +201,7 @@ Kľúčové pravidlá:
 
 FastAPI server je jediné miesto, odkiaľ dashboard berie dáta. Okrem API servíruje aj statické stránky dashboardu (`/dashboard/`), zábery (`/media/`) a Swagger dokumentáciu (`/docs`), takže celý systém beží z jednej adresy.
 
-Endpointy sú rozdelené do štyroch skupín (celý zoznam je v prílohe B):
+**Endpointy sú rozdelené do štyroch skupín (celý zoznam je v prílohe B):**
 
 - **Mapa** - `/api/cameras`, `/api/parking` (GPS, polygóny, kapacita, obsadenosť),
 - **Štatistiky** - `/api/stats` (prejazdy dnes/za hodinu, graf 24 h, top kamery),
@@ -214,7 +212,7 @@ Každá odpoveď obsahuje pole `source` (`postgres`, `qdrant`, `config`, `mock`,
 
 ### 4.5 Dashboard
 
-Dashboard je čisté HTML/CSS/JS bez buildu, stránky sú medzi sebou prelinkované:
+**Dashboard je čisté HTML/CSS/JS bez buildu, stránky sú medzi sebou prelinkované:**
 
 | Stránka | Obsah |
 |---|---|
@@ -280,11 +278,11 @@ Farba vozidla je jednoduchý a rýchly atribút: z výrezu sa vezme stredná obl
 
 Auto vidno na kamere viackrát a z rôznych uhlov (spredu, zboku, zozadu) - preto sa embeddingy **nepriemerujú**, každý pohľad je samostatný bod a pri hľadaní sa berie maximum podobnosti cez všetky pohľady auta. Hranica zhody (skóre > 0,65) je overená len na dátach z datasetu.
 
-Kauzalita je druhý bezpečnostný mechanizmus: keď ReID zlyhá, auto sa dá spojiť podľa času a miesta. Medzi kamerami je graf prechodov s rozdelením rýchlosti (log-normalne per smer) a funkcia `is_reachable` - ak sa auto tím časom nedalo spojiť, tak to nie je to isté auto. Prototyp na datasete RoundaboutHD dosiahol približne **90 % úspešnosť**, slabé miesto je situácia, keď ide viac podobných áut vedľa seba alebo za sebou. Revízia (11*) odporúča sledovanie pruhov a časový graf dosiahnuteľnosti.
+**Kauzalita je druhý bezpečnostný mechanizmus:** keď ReID zlyhá, auto sa dá spojiť podľa času a miesta. Medzi kamerami je graf prechodov s rozdelením rýchlosti (log-normalne per smer) a funkcia `is_reachable` - ak sa auto tím časom nedalo spojiť, tak to nie je to isté auto. Prototyp na datasete RoundaboutHD dosiahol približne **90 % úspešnosť**, slabé miesto je situácia, keď ide viac podobných áut vedľa seba alebo za sebou. Revízia (11*) odporúča sledovanie pruhov a časový graf dosiahnuteľnosti.
 
 ### 5.5 Ukladanie a retencia (03)
 
-Odhad pre plné nasadenie: 32 kamier, ~5 000 prejazdov za deň, ~2,5 pohľadu na prejazd a 15-dňová retencia (limit mesta) vyjde na **~320 GB**. Do 1 TB SSD sa teda systém zmestí. Retenčná politika: mazanie bodov podľa času, vozidlo a spis ostávajú.
+**Odhad pre plné nasadenie:** 32 kamier, ~5 000 prejazdov za deň, ~2,5 pohľadu na prejazd a 15-dňová retencia (limit mesta) vyjde na **~320 GB**. Do 1 TB SSD sa teda systém zmestí. Retenčná politika: mazanie bodov podľa času, vozidlo a spis ostávajú.
 
 ### 5.6 Parkoviská (08), nehody (09), oheň a dym (12)
 
@@ -304,7 +302,7 @@ Implementácia prebiehala v druhom a treťom šprinte. Zdrojové kódy sú v rep
 
 ### 6.1 Core video pipeline (DEV01)
 
-Pipeline spracuje jedno video a na výstupe dá anotované video a záznamy v databáze. Obsahuje:
+**Pipeline spracuje jedno video a na výstupe dá anotované video a záznamy v databáze. Obsahuje:**
 
 - **Video parser** - zistí FPS a počet snímok, číta snímky so stridom (video_stride = 2, efektívne FPS = orig/2).
 - **Detekcia** - YOLO26n fine-tuned na vozidlá, TensorRT engine, imgsz 512, conf 0,35, iou 0,55.
@@ -411,7 +409,7 @@ Dávkové spracovanie zvýši priepustnosť na dvojnásobok. Pri 32 kamerách tr
 
 ### 7.3 Vlastný TensorRT runtime
 
-Namiesto knižnice Ultralytics sme napísali vlastný runtime (CUDA Graph, vlastný letterbox, vektorizovaný postprocessing):
+Namiesto knižnice Ultralytics sme napísali **vlastný runtime** (CUDA Graph, vlastný letterbox, vektorizovaný postprocessing):
 
 | Fáza | Preprocess (ms) | Inferencia (ms) | Postprocess (ms) | Spolu (ms/dávka) | ms/snímka | FPS |
 |---|---|---|---|---|---|---|

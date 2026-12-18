@@ -13,11 +13,14 @@ import sys
 import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
+import subprocess
+import os
 
 import numpy as np
 from PIL import Image
 import psycopg
 from psycopg.types.json import Jsonb
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import mock  # noqa: E402
@@ -25,6 +28,23 @@ from app.config import get_settings, load_cameras  # noqa: E402
 from app.embedder import embedder  # noqa: E402
 
 NS = uuid.NAMESPACE_DNS
+
+def ensure_db(dsn: str) -> None:
+    """Vytvorí chýbajúcu databázu aj schému; existujúce nechá tak."""
+    p = conninfo_to_dict(dsn)
+    db = p.get("dbname") or "postgres"
+    try:
+        psycopg.connect(dsn).close()
+    except psycopg.OperationalError as e:
+        if e.sqlstate != "3D000":          # invalid_catalog_name = databáza neexistuje
+            sys.exit(f"Postgres nedostupný ({e}).\nSkontroluj FLOWSIGHT_PG_DSN a či server beží.")
+        with psycopg.connect(make_conninfo(**{**p, "dbname": "postgres"}), autocommit=True) as c:
+            c.execute(f'create database "{db}"')
+        print(f"Vytvorená databáza {db}")
+    with psycopg.connect(dsn, autocommit=True) as c:
+        if c.execute("select to_regclass('public.vehicle')").fetchone()[0] is None:
+            c.execute((Path(__file__).parent / "schema.sql").read_text(encoding="utf-8"))
+            print("Schéma vytvorená zo scripts/schema.sql")
 
 def estimate_color(img: Image.Image) -> str:
     """Hrubý odhad dominantnej farby karosérie (stred záberu). Náhrada za DEV04."""
@@ -44,7 +64,12 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--end")
     ap.add_argument("--reset", action="store_true", help="Vyprázdni tabuľky pred naplnením")
+    ap.add_argument("--no-sync", action="store_true", help="Nespúšťať sync_qdrant.py po naplnení")
     args = ap.parse_args()
+    if not args.no_sync:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("sync_qdrant.py"))],
+                        check=True, env={**os.environ, "FLOWSIGHT_PG_DSN": args.dsn})
+
     if not args.dsn:
         sys.exit("Chýba DSN – nastav postgres.dsn v config/settings.yaml alebo FLOWSIGHT_PG_DSN.")
     rng = random.Random(args.seed)

@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Annotated
 import uuid
+import psycopg
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, APIRouter
 from fastapi.middleware.cors import CORSMiddleware

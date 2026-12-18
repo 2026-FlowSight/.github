@@ -29,4 +29,4 @@ search:
 timezone: Europe/Bratislava
 
 postgres:
-  dsn: postgresql://postgres:Golibok123@localhost:5432/Flowsight   # skopíruj z pgAdmin → Properties → Connection
+  dsn: postgresql://postgres:postgres@127.0.0.1:5432/Flowsight  #default connection string pre Docker setup

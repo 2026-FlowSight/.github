@@ -22,7 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from . import mock
 from .config import ROOT, get_settings, load_cameras, load_parking
 from .embedder import EmbedError, embedder
-from .schemas import CamerasResponse, ParkingResponse, SearchResponse, StatsResponse
+from .schemas import (Camera, CamerasResponse, HealthResponse, ParkingResponse, RecentVehiclesResponse, SearchResponse, StatsResponse, VehicleDetailResponse, VehicleFiltersResponse, VehicleListResponse)
 from .store import QdrantStore, StoreUnavailable, PgStore
 from .routes_track import build_router
 
@@ -35,6 +35,7 @@ TAGS = [
     {"name": "Mapa", "description": "Kamery a parkoviská so súradnicami pre mapu (DEV12)."},
     {"name": "Štatistiky", "description": "Čísla pre kartičky a grafy dashboardu."},
     {"name": "Vyhľadávanie", "description": "Hľadanie vozidla podľa fotky v Qdrante (DEV13)."},
+    {"name": "Trasa", "description": "Výskyty auta a odvodená trasa medzi kamerami (road graph)."},
     {"name": "Systém", "description": "Stav API a databázy."},
 ]
 
@@ -56,9 +57,12 @@ app = FastAPI(
     version="0.1.0",
     summary="Most medzi Qdrant databázou a dashboardom mesta Pezinok (DEV11).",
     description=(
-        "Kamery a parkoviská sa čítajú z konfiguračných súborov `config/*.yaml`, vozidlá a štatistiky z Qdrantu.\n\n"
-        "Čo je zatiaľ **mock** (v odpovedi je to vždy uvedené v poli `source`): stav kamier (čaká na Milestone/Axis), "
-        "obsadenosť parkovísk (čaká na DEV03). Prevod fotky na vektor je **placeholder** do DEV16 (farebný histogram)."
+        "- **Postgres** = pravda pre zoznam, recent a detail auta (`/api/vehicles*`); pri výpadku padne zoznam na Qdrant.\n"
+        "- **Qdrant** = štatistiky, filtre a podobnostné hľadanie (`/api/stats`, `/api/search`, `/api/vehicle-filters`).\n"
+        "- **config** = kamery a parkoviská z `config/*.yaml`.\n\n"
+        "Každá odpoveď má pole `source`, aby bolo vidieť, odkiaľ dáta sú (`postgres` / `qdrant` / `config` / `mock`).\n\n"
+        "Zatiaľ **mock**: stav kamier (čaká na Milestone/Axis), obsadenosť parkovísk (čaká na DEV03). "
+        "Prevod fotky na vektor je **placeholder** do DEV16 (HSV histogram 512 – nájde podobnú farbu, nie to isté auto)."
     ),
     openapi_tags=TAGS,
     lifespan=lifespan,
@@ -192,7 +196,7 @@ def root():
     return RedirectResponse("/dashboard/mapa.html")
 
 
-@app.get("/api/health", tags=["Systém"], summary="Beží API? Je dostupný Qdrant?")
+@app.get("/api/health", response_model=HealthResponse, tags=["Systém"], summary="Beží API? Je dostupný Qdrant?")
 def health():
     return {
         "status": "ok",
@@ -228,7 +232,7 @@ def list_cameras(
     }
 
 
-@app.get("/api/cameras/{camera_id}", tags=["Mapa"], summary="Detail jednej kamery")
+@app.get("/api/cameras/{camera_id}", response_model=Camera, tags=["Mapa"], summary="Detail jednej kamery",  responses={404: {"description": "Kamera nie je v config/cameras.yaml"}})
 def get_camera(camera_id: str):
     for c in list_cameras()["cameras"]:
         if c["id"] == camera_id:
@@ -340,7 +344,7 @@ def stats():
     }
 
 
-@app.get("/api/vehicles/recent", tags=["Vyhľadávanie"], summary="Posledné prejazdy áut (galéria, panel na mape)")
+@app.get("/api/vehicles/recent", response_model=RecentVehiclesResponse, tags=["Vyhľadávanie"], summary="Posledné prejazdy áut (galéria, panel na mape)")
 def recent_vehicles(
     limit: Annotated[int, Query(ge=1, le=50)] = 6,
     camera: Annotated[str | None, Query(description="Iba z jednej kamery")] = None,
@@ -395,32 +399,13 @@ async def search_by_image(
         raise HTTPException(422, str(exc)) from exc
     return _run_search(vec, top_k, camera, parse_since(from_))
 
-"""
-@app.get("/api/search", response_model=SearchResponse, tags=["Vyhľadávanie"],
-         summary="Nájdi autá podobné vozidlu, ktoré už je v databáze")
-def search_by_vehicle(
-    vehicle_id: Annotated[str, Query(description="original_id vozidla z Qdrantu")],
-    top_k: Annotated[int, Query(ge=1, le=20)] = 3,
-    camera: Annotated[list[str] | None, Query(description="Id kamery, môže byť viackrát")] = None,
-    from_: Annotated[str | None, Query(alias="from", description="ISO čas, od kedy hľadať")] = None,
-):
-
-    try:
-        found = store.vector_of_vehicle(vehicle_id)
-    except StoreUnavailable as exc:
-        raise HTTPException(503, str(exc)) from exc
-    if not found:
-        raise HTTPException(404, f"Vozidlo {vehicle_id} v Qdrante nie je.")
-    vec, _ = found
-    return _run_search(vec, top_k, camera, parse_since(from_), exclude=vehicle_id)"""
-
 
 def view_image(pl: dict) -> str | None:
     """Dlaždica/galéria = 4:3 dashboard crop, nie celý frame (DEV01: zamer s 20 % paddingom)."""
     return pl.get("dash_path") or pl.get("frame_path")
 
 
-@app.get("/api/vehicles/{original_id}", tags=["Vyhľadávanie"], summary="Detail auta: uhly a počty")
+@app.get("/api/vehicles/{original_id}", response_model=VehicleDetailResponse, tags=["Vyhľadávanie"], summary="Detail auta: uhly a počty", responses={404: {"description": "Vozidlo nie je v Postgrese"}})
 def vehicle_detail(original_id: str,
                    angles: Annotated[bool, Query(description="Jeden najlepší záber na uhol")] = True):
     views, stat = pg.vehicle_detail(str(original_id), angles)
@@ -437,7 +422,7 @@ def vehicle_detail(original_id: str,
                         "image_url": media_url(w["dash_path"] or w["frame_path"])} for w in views]}
 
 #dashboard pre vozidlá
-@app.get("/api/vehicle-filters", tags=["Vyhľadávanie"], summary="Hodnoty pre filtre: farby, typy, kamery")
+@app.get("/api/vehicle-filters", response_model=VehicleFiltersResponse, tags=["Vyhľadávanie"], summary="Hodnoty pre filtre: farby, typy, kamery")
 def vehicle_facets():
     try:
         return {"source": "qdrant", "color": store.facets("color"),
@@ -446,7 +431,7 @@ def vehicle_facets():
         raise HTTPException(503, str(exc)) from exc
 
 
-@app.get("/api/vehicles", tags=["Vyhľadávanie"], summary="Karty áut s filtrami (galéria)")
+@app.get("/api/vehicles", response_model=VehicleListResponse, tags=["Vyhľadávanie"], summary="Karty áut s filtrami (galéria)")
 def list_vehicles(
     from_: Annotated[str | None, Query(alias="from", description="ISO čas od")] = None,
     to: Annotated[str | None, Query(description="ISO čas do")] = None,
@@ -457,7 +442,7 @@ def list_vehicles(
     per_page: Annotated[int, Query(ge=1, le=48)] = 24,
     sort: Annotated[str, Query(pattern="^(time|quality)$")] = "time",
 ):
-    """Jedna karta = jedno auto (najlepší pohľad). Filter sa aplikuje v Qdrante, nie v Pythone."""
+    """Jedna karta = jedno auto (najlepší pohľad). Filtre a stránkovanie rieši SQL v Postgrese; Qdrant je len fallback."""
     since, until = parse_since(from_), parse_since(to)
     source = "postgres"
     try:

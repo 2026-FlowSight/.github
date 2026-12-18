@@ -5,8 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Source = Literal["qdrant", "config", "mock"]
-
+Source = Literal["postgres", "qdrant", "config", "mock"]
 
 class Camera(BaseModel):
     id: str = Field(examples=["msp-12"])
@@ -105,3 +104,69 @@ class SearchResponse(BaseModel):
     embedder: str
     collection: str
     filters: dict
+
+class CameraRef(BaseModel):
+    id: str
+    name: str | None = None
+
+class VehicleCard(BaseModel):
+    """Karta auta (galéria / panel na mape): 1 karta = 1 auto, najlepší pohľad."""
+    model_config = {"extra": "allow"}  # _card a _card_from_point nemajú rovnaké kľúče
+    original_id: str
+    camera: str | None = None
+    camera_name: str | None = None
+    timestamp: str
+    best_view_at: str | None = None
+    ts: float
+    last_seen: str | None = None
+    color: str | None = None
+    body_type: str | None = None
+    quality_score: float | None = None
+    image_url: str | None = None
+
+class VehicleListResponse(BaseModel):
+    source: Literal["postgres", "qdrant"]
+    total: int
+    page: int
+    per_page: int
+    count: int
+    sort: Literal["time", "quality"]
+    vehicles: list[VehicleCard]
+
+class RecentVehiclesResponse(BaseModel):
+    count: int
+    source: Literal["postgres", "qdrant"]
+    vehicles: list[VehicleCard]
+
+class VehicleView(BaseModel):
+    id: str
+    slot: str | None = None
+    camera: str | None = None
+    camera_name: str | None = None
+    timestamp: str
+    quality_score: float | None = None
+    is_best: bool
+    image_url: str | None = None
+
+class VehicleDetailResponse(BaseModel):
+    original_id: str
+    source: Literal["postgres"]
+    views_total: int
+    sightings_total: int
+    best_view_id: str | None = None
+    cameras: list[CameraRef]
+    views: list[VehicleView]
+
+class VehicleFiltersResponse(BaseModel):
+    """Hodnota → počet výskytov (facet z Qdrantu)."""
+    source: Literal["qdrant"]
+    color: dict[str, int]
+    body_type: dict[str, int]
+    camera: dict[str, int]
+
+class HealthResponse(BaseModel):
+    status: str
+    time: str
+    qdrant: dict = Field(description="store.status(): ok, target, collections, error")
+    config: dict[str, int] = Field(description="Počty z config/*.yaml: cameras, parking")
+    embedder: str

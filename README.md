@@ -8,6 +8,47 @@ FlowSight je výskumno-vývojový projekt zameraný na analýzu mestských kamer
 *   `/dev-backend/` – Vývojové úlohy (Python skripty, spracovanie videa, Qdrant).
 *   `/dev-dashboard/` – Vývojové úlohy (Webové rozhranie, API, vizualizácie).
 *   `/data/` – Testovacie videá a výrezy (tento priečinok nie je súčasťou gitu, dáta sa zdieľajú cez SharePoint/OneDrive).
+*   `/docs/` – obsahuje dokumentáciu k projektu vrátane High-Level diagramu, ale aj Výstup pre TP1.
+*   [Výstup TP1](./docs/vystup_tp1)
+
+
+---
+## Spustenie projektu
+
+### Predpoklady
+- Python 3.11+ (`python --version`)
+- PostgreSQL bežiaci lokálne (port 5432), v prípade Docker setupu nesmie bežať 
+
+### 1. Závislosti
+    cd "dev-dashboard/Dashboard spolu"
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    pip install "psycopg[binary]"
+
+### 2. Databáza (Docker setup) (A)
+1. spustite Docker image príkazom: `docker compose up -d`
+2. `python scripts/seed_pg.py --reset`
+3. `python scripts/sync_qdrant.py`
+
+### 2. Databáza (lokálny server) (B)
+1. vytvorte novú databázu napr. Flowsight
+2. v súbore **dev-dashboard/Dashboard spolu/config/settings.yaml** upravte riadok dsn tak, že:
+   - `dsn: postgresql://postgres:postgres@127.0.0.1:5432/Flowsight` bude v tvare:
+   - `postgresql://<user>:<heslo>@127.0.0.1:5432/<názov novej DB>`
+3. `python scripts/seed_pg.py --reset`
+4. `python scripts/sync_qdrant.py`
+
+### 3. Spustenie
+    uvicorn app.main:app --reload --port 8000
+
+Otvorte http://127.0.0.1:8000
+
+### Časté chyby
+- `uvicorn: command not found` → nie je aktivovaný `.venv`; alternatíva `python -m uvicorn app.main:app --reload --port 8000`
+- `connection refused ... 5432` → nebeží PostgreSQL (Services → `postgresql-x64-XX` → Start)
+- `ModuleNotFoundError: No module named 'app'` → nie si v priečinku `Dashboard spolu/`
+- `[Errno 10048] address already in use` → port 8000 je obsadený (často iný `python -m http.server`), použi `--port 8001`
 
 ---
 

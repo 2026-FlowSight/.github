@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowSight – trasa vozidla</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --bg:#0f1417; --panel:#151c21; --line:#26313a; --txt:#e6edf2; --dim:#8ea1b0;
+          --ok:#3fbf8f; --warn:#e2b33c; --bad:#e05555; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,sans-serif; background:var(--bg); color:var(--txt);
+         display:grid; grid-template-columns:380px 1fr; height:100vh; }
+  aside { overflow:auto; border-right:1px solid var(--line); background:var(--panel); padding:14px; }
+  #map { height:100vh; }
+  h1 { font-size:16px; margin:0 0 4px; }
+  .dim { color:var(--dim); font-size:12px; }
+  .sight { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); align-items:center; }
+  .sight img { width:56px; height:42px; object-fit:cover; border-radius:4px; background:#000; }
+  .num { flex:0 0 22px; height:22px; border-radius:50%; background:var(--ok); color:#04120c;
+         font-weight:700; display:grid; place-items:center; font-size:12px; }
+  .seg { padding:6px 8px; margin:4px 0; border-left:3px solid var(--ok); background:#11181d; font-size:13px; }
+  .seg.bad { border-color:var(--bad); }
+  .seg.warn { border-color:var(--warn); }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Trasa vozidla</h1>
+  <p class="dim" id="sub">načítavam…</p>
+  <div id="list"></div>
+</aside>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const qs  = new URLSearchParams(location.search);
+const API = qs.get('api') || (location.protocol.startsWith('http') ? location.origin
+                                                               : 'http://127.0.0.1:8000');
+const VID = qs.get('vid');
+const esc = s => String(s ?? '').replace(/[&<>"]/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = ts => new Date(ts * 1000).toLocaleString('sk-SK');
+
+const map = L.map('map').setView([48.286, 17.266], 14);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+
+function marker(p, label, color) {
+  return L.marker(p, { icon: L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12, 12],
+    html: `<div style="width:24px;height:24px;border-radius:50%;background:${color};color:#04120c;
+           font:700 12px/24px system-ui;text-align:center;border:2px solid #0f1417">${label}</div>` }) });
+}
+
+async function main() {
+  const sub = document.getElementById('sub');
+  if (!VID) { sub.textContent = 'Chýba parameter ?vid=<original_id>'; return; }
+
+  const [cams, track] = await Promise.all([
+    fetch(`${API}/api/cameras`).then(r => r.json()),
+    fetch(`${API}/api/vehicles/${encodeURIComponent(VID)}/track`).then(r => {
+      if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+      return r.json();
+    }),
+  ]);
+
+  const cam = Object.fromEntries(cams.cameras.map(c => [c.id, c]));
+  const pos = id => (cam[id] ? [cam[id].lat, cam[id].lng] : null);
+
+  cams.cameras.forEach(c =>
+    L.circleMarker([c.lat, c.lng], { radius: 3, color: '#3a4a56', fillOpacity: 1 })
+      .addTo(map).bindTooltip(c.name || c.id));
+
+  const pts = [];
+  track.sightings.forEach((s, i) => {
+    const p = pos(s.camera);
+    if (!p) return;
+    pts.push(p);
+    marker(p, i + 1, '#3fbf8f').addTo(map)
+      .bindPopup(`<b>${esc(cam[s.camera]?.name || s.camera)}</b><br>${esc(fmt(s.ts))}`);
+  });
+
+  track.segments.forEach(seg => {
+    if (seg.impossible) {
+      const p = pos(seg.to.camera);
+      if (p) L.circleMarker(p, { radius: 12, color: '#e05555', weight: 2, fillOpacity: .12 })
+        .addTo(map).bindPopup(`Nemožný prejazd: ${seg.dt_s} s &lt; minimum ${seg.min_s} s`);
+      return;
+    }
+    if (seg.geometry) {
+      L.polyline(seg.geometry, { color: seg.speed_kmh > 80 ? '#e2b33c' : '#3fbf8f',
+                                 weight: 3, dashArray: '6 8', opacity: .85 }).addTo(map);
+    }
+  });
+
+  if (pts.length > 1) map.fitBounds(L.latLngBounds(pts).pad(0.25));
+
+  const g = track.graph || {};
+  sub.textContent = `${track.summary.sightings} výskytov · ${track.summary.cameras} kamier · `
+                  + `${g.legs_total ?? '?'} hrán grafu`
+                  + (track.summary.impossible ? ` · ${track.summary.impossible} nemožných prechodov` : '');
+
+  document.getElementById('list').innerHTML = track.sightings.map((s, i) => {
+    const seg = track.segments[i];
+    const row = [`<div class="sight">
+      <div class="num">${i + 1}</div>
+      ${s.image_url ? `<img src="${API}${esc(s.image_url)}" alt="">` : ''}
+      <div><b>${esc(cam[s.camera]?.name || s.camera || '?')}</b><br>
+        <span class="dim">${esc(fmt(s.ts))}${s.view ? ' · ' + esc(s.view) : ''}</span></div></div>`];
+    if (seg) {
+      const cls = seg.impossible ? 'bad' : (seg.speed_kmh > 80 ? 'warn' : '');
+      const txt = seg.impossible
+        ? `nemožné: ${seg.dt_s} s &lt; min ${seg.min_s} s`
+        : `${seg.dt_s} s · ${(seg.distance_m / 1000).toFixed(2)} km · `
+          + `${seg.speed_kmh ?? '—'} km/h · voľne ${seg.expected_s} s`;
+      row.push(`<div class="seg ${cls}">↓ ${txt}</div>`);
+    }
+    return row.join('');
+  }).join('');
+}
+
+main().catch(e => { document.getElementById('sub').textContent = 'Chyba: ' + e.message; });
+</script>
+</body>
+</html>

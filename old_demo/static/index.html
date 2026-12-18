@@ -1,0 +1,749 @@
+
+    <!DOCTYPE html>
+    <html lang="sk">
+    <head>
+        <meta charset="UTF-8">
+        <title>Demo - Nájdené vozidlá (ReID)</title>
+        <style>
+            body { font-family: Arial, sans-serif; background-color: #f5f7fa; margin: 20px; }
+            h1 { color: #333; }
+            .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+            .card { 
+                background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+                padding: 15px; display: flex; flex-direction: column; 
+            }
+            /* Kontajner, ktorý presne kopíruje rozmery obrázka */
+             .image-container {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 4 / 3; /* Musí sedieť s target_ratio v Pythone */
+                background-color: #eee;
+                border-radius: 4px;
+                overflow: hidden;
+            }
+            
+            .image-container img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* KĽÚČOVÉ: Vyplní celú kartu a oreže okraje */
+                object-position: center; /* Zameria sa na stred (kde je auto) */
+                display: block;
+            }
+            /* BBOX - absolútne pozicovaný */
+            .bbox {
+                position: absolute;
+                border: 2px solid #ff0000; /* Červený rámik */
+                box-sizing: border-box;
+                background-color: rgba(255, 0, 0, 0.1); /* Jemnučká červená výplň */
+                box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+                pointer-events: none;
+            }
+            .info { margin-top: 10px; font-size: 14px; color: #555; }
+            .info b { color: #333; }
+            .id-badge { background: #007bff; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+            .empty { text-align: center; color: #888; margin-top: 50px; grid-column: 1/-1; }
+
+            /* LIGHTBOX */
+            .modal {
+                display: none; 
+                position: fixed; 
+                z-index: 1000; 
+                left: 0; 
+                top: 0;
+                width: 100%; 
+                height: 100%; 
+                background-color: rgba(0,0,0,0.95);
+                justify-content: center; 
+                align-items: center; 
+                flex-direction: column;
+            }
+            
+            /* Kontajner pre obrázok v modale */
+            .modal-content {
+                position: relative;
+                width: 95vw;          /* Takmer celá šírka obrazovky */
+                height: 85vh;         /* Takmer celá výška obrazovky */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                max-width: fit-content;
+            }
+            
+            /* Samotný obrázok v modale */
+            .modal-content img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;  /* Zobrazí celý obrázok, ale čo najväčší */
+                display: block;
+            }
+            
+            /* BBOX v modale */
+            .modal-bbox {
+                position: absolute;
+                border: 3px solid #ff0000;
+                box-sizing: border-box;
+                background-color: rgba(255, 0, 0, 0.15);
+                pointer-events: none;
+            }
+            .close-btn { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 40px; cursor: pointer; }
+            .modal-info { color: white; margin-top: 15px; font-size: 16px; }
+        </style>
+    </head>
+    <body>
+        <h1>Nájdené vozidlá (Vehicle ReID Demo)</h1>
+        <p>Počet záznamov: <b>52</b></p>
+        <div class="grid">
+    
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/ddf3746e-a324-431b-ab24-23c97139f2b3.jpg', 'ddf3746e...', 'demo_cam', '21:06:42')">
+                    <img src="../frames/ddf3746e-a324-431b-ab24-23c97139f2b3.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: ddf3746e...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:06:42</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/ff0e32a8-1570-4735-81cc-d0cf8a729c9f.jpg', 'ff0e32a8...', 'demo_cam', '21:46:50')">
+                    <img src="../frames/ff0e32a8-1570-4735-81cc-d0cf8a729c9f.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: ff0e32a8...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:50</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/578d481d-a443-4ed5-9109-6e613f7edd2f.jpg', '578d481d...', 'demo_cam', '21:46:37')">
+                    <img src="../frames/578d481d-a443-4ed5-9109-6e613f7edd2f.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 578d481d...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:37</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/39e13ce1-4bf6-47a1-baf5-0e23109dfa18.jpg', '39e13ce1...', 'demo_cam', '21:52:42')">
+                    <img src="../frames/39e13ce1-4bf6-47a1-baf5-0e23109dfa18.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 39e13ce1...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:52:42</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/3e179b1d-0e9e-49e7-a7c2-044fd9d9ecd0.jpg', '3e179b1d...', 'demo_cam', '21:46:41')">
+                    <img src="../frames/3e179b1d-0e9e-49e7-a7c2-044fd9d9ecd0.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 3e179b1d...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:41</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/8a5eefd6-8056-4452-b8cd-a22f2d4cebe5.jpg', '8a5eefd6...', 'demo_cam', '21:46:39')">
+                    <img src="../frames/8a5eefd6-8056-4452-b8cd-a22f2d4cebe5.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 8a5eefd6...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:39</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/492a49fe-4796-4a3b-a9d1-ace220eeb5c4.jpg', '492a49fe...', 'demo_cam', '20:52:48')">
+                    <img src="../frames/492a49fe-4796-4a3b-a9d1-ace220eeb5c4.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 492a49fe...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 20:52:48</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/f0a913c7-a49a-4854-8d34-b9b0c4cdd9cc.jpg', 'f0a913c7...', 'demo_cam', '21:46:27')">
+                    <img src="../frames/f0a913c7-a49a-4854-8d34-b9b0c4cdd9cc.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: f0a913c7...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:27</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/47dc8037-59c6-4f07-93b6-a17012861edc.jpg', '47dc8037...', 'demo_cam', '21:45:06')">
+                    <img src="../frames/47dc8037-59c6-4f07-93b6-a17012861edc.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 47dc8037...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:45:06</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/8f1bd4cd-8dfe-490f-bf2a-3ab13882c1ff.jpg', '8f1bd4cd...', 'demo_cam', '21:46:24')">
+                    <img src="../frames/8f1bd4cd-8dfe-490f-bf2a-3ab13882c1ff.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 8f1bd4cd...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:24</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/b54e9c6a-3e51-4d87-a114-f764b5bf6a91.jpg', 'b54e9c6a...', 'demo_cam', '21:52:16')">
+                    <img src="../frames/b54e9c6a-3e51-4d87-a114-f764b5bf6a91.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: b54e9c6a...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:52:16</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/cb7a9553-e87a-4382-8701-3c62fd1396a1.jpg', 'cb7a9553...', 'demo_cam', '21:06:43')">
+                    <img src="../frames/cb7a9553-e87a-4382-8701-3c62fd1396a1.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: cb7a9553...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:06:43</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/19cc0888-6c76-4dec-ac4c-0eb2d9572eb9.jpg', '19cc0888...', 'demo_cam', '21:45:05')">
+                    <img src="../frames/19cc0888-6c76-4dec-ac4c-0eb2d9572eb9.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 19cc0888...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:45:05</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/1c02f124-3820-4de0-9c85-8708a332201a.jpg', '1c02f124...', 'demo_cam', '21:45:12')">
+                    <img src="../frames/1c02f124-3820-4de0-9c85-8708a332201a.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 1c02f124...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:45:12</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/6ac176f1-db07-4a91-822e-4a7a3f87f195.jpg', '6ac176f1...', 'demo_cam', '21:52:50')">
+                    <img src="../frames/6ac176f1-db07-4a91-822e-4a7a3f87f195.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 6ac176f1...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:52:50</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/60a9ee93-3f4e-4be6-905a-d9f49ccdf157.jpg', '60a9ee93...', 'demo_cam', '20:52:22')">
+                    <img src="../frames/60a9ee93-3f4e-4be6-905a-d9f49ccdf157.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 60a9ee93...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 20:52:22</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/7b673047-cdc5-442a-b0e3-49c89d72f896.jpg', '7b673047...', 'demo_cam', '21:46:45')">
+                    <img src="../frames/7b673047-cdc5-442a-b0e3-49c89d72f896.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 7b673047...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:45</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/a15a5779-33f7-41a9-b73f-78e0ef956c6d.jpg', 'a15a5779...', 'demo_cam', '21:45:04')">
+                    <img src="../frames/a15a5779-33f7-41a9-b73f-78e0ef956c6d.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: a15a5779...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:45:04</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/d5a1a4da-331d-4ec2-ab81-a01211b76f64.jpg', 'd5a1a4da...', 'demo_cam', '21:44:56')">
+                    <img src="../frames/d5a1a4da-331d-4ec2-ab81-a01211b76f64.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: d5a1a4da...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:44:56</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/69a569b9-0802-4719-924d-7a551f831f46.jpg', '69a569b9...', 'demo_cam', '21:46:28')">
+                    <img src="../frames/69a569b9-0802-4719-924d-7a551f831f46.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 69a569b9...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:28</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/ff55d290-ef62-410a-9ea0-47dfaa309bf8.jpg', 'ff55d290...', 'demo_cam', '20:52:49')">
+                    <img src="../frames/ff55d290-ef62-410a-9ea0-47dfaa309bf8.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: ff55d290...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 20:52:49</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/9a201434-4e54-4557-ba69-f067adc36a3a.jpg', '9a201434...', 'demo_cam', '21:07:01')">
+                    <img src="../frames/9a201434-4e54-4557-ba69-f067adc36a3a.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 9a201434...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:07:01</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/0732f454-a8f0-4f46-b067-82e98c24647b.jpg', '0732f454...', 'demo_cam', '21:46:34')">
+                    <img src="../frames/0732f454-a8f0-4f46-b067-82e98c24647b.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 0732f454...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:34</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/05b9801e-8706-4d61-8004-3b07d3001c14.jpg', '05b9801e...', 'demo_cam', '21:46:47')">
+                    <img src="../frames/05b9801e-8706-4d61-8004-3b07d3001c14.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 05b9801e...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:47</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/7c9d9de0-7599-4cc3-9b10-43845f9a6a92.jpg', '7c9d9de0...', 'demo_cam', '21:52:06')">
+                    <img src="../frames/7c9d9de0-7599-4cc3-9b10-43845f9a6a92.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 7c9d9de0...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:52:06</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/79171be5-955f-4909-b50c-c015c137e32c.jpg', '79171be5...', 'demo_cam', '20:52:01')">
+                    <img src="../frames/79171be5-955f-4909-b50c-c015c137e32c.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 79171be5...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 20:52:01</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/e827f4a8-ced2-4753-8dab-5a8dc3ce7cbf.jpg', 'e827f4a8...', 'demo_cam', '21:53:01')">
+                    <img src="../frames/e827f4a8-ced2-4753-8dab-5a8dc3ce7cbf.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: e827f4a8...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:53:01</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/afb354e2-c193-4071-9f8b-e46da48926be.jpg', 'afb354e2...', 'demo_cam', '21:44:45')">
+                    <img src="../frames/afb354e2-c193-4071-9f8b-e46da48926be.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: afb354e2...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:44:45</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/7d5e7bd8-1aec-4ee3-a9e3-68b8d63f9bd0.jpg', '7d5e7bd8...', 'demo_cam', '21:44:22')">
+                    <img src="../frames/7d5e7bd8-1aec-4ee3-a9e3-68b8d63f9bd0.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 7d5e7bd8...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:44:22</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/57cf05dc-30c2-4a4a-8ac7-e1e0c2aba6b9.jpg', '57cf05dc...', 'demo_cam', '21:45:05')">
+                    <img src="../frames/57cf05dc-30c2-4a4a-8ac7-e1e0c2aba6b9.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 57cf05dc...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:45:05</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/b7c4090d-efc0-4fb3-ac1f-f68ddbceae24.jpg', 'b7c4090d...', 'demo_cam', '21:06:55')">
+                    <img src="../frames/b7c4090d-efc0-4fb3-ac1f-f68ddbceae24.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: b7c4090d...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:06:55</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/0f9f2349-a41e-472b-a829-cfcac0e6ee4b.jpg', '0f9f2349...', 'demo_cam', '21:07:02')">
+                    <img src="../frames/0f9f2349-a41e-472b-a829-cfcac0e6ee4b.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 0f9f2349...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:07:02</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/75dbbe6a-5def-46ec-9665-e20d25b7658e.jpg', '75dbbe6a...', 'demo_cam', '21:07:00')">
+                    <img src="../frames/75dbbe6a-5def-46ec-9665-e20d25b7658e.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 75dbbe6a...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:07:00</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/02f1e361-fea6-4e6c-8eed-f81fd15b8ac0.jpg', '02f1e361...', 'demo_cam', '21:45:58')">
+                    <img src="../frames/02f1e361-fea6-4e6c-8eed-f81fd15b8ac0.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 02f1e361...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:45:58</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/1f852b69-9efc-4614-9049-1d0780f09fc7.jpg', '1f852b69...', 'demo_cam', '22:16:24')">
+                    <img src="../frames/1f852b69-9efc-4614-9049-1d0780f09fc7.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 1f852b69...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 22:16:24</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/90788dbf-9b39-4eb0-a493-dc1bffe9fc7f.jpg', '90788dbf...', 'demo_cam', '21:46:19')">
+                    <img src="../frames/90788dbf-9b39-4eb0-a493-dc1bffe9fc7f.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 90788dbf...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:19</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/2e952e05-d1ae-45da-a7a4-df149cb423f7.jpg', '2e952e05...', 'demo_cam', '21:46:31')">
+                    <img src="../frames/2e952e05-d1ae-45da-a7a4-df149cb423f7.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 2e952e05...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:31</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/40b5c605-6e4c-4ce9-aa7d-de1fa775a037.jpg', '40b5c605...', 'demo_cam', '21:45:08')">
+                    <img src="../frames/40b5c605-6e4c-4ce9-aa7d-de1fa775a037.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 40b5c605...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:45:08</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/a97a6026-8ba3-47f4-819f-a1cdffdea503.jpg', 'a97a6026...', 'demo_cam', '21:44:38')">
+                    <img src="../frames/a97a6026-8ba3-47f4-819f-a1cdffdea503.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: a97a6026...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:44:38</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/eef593c7-e2df-44be-9c38-5bd7bf23adba.jpg', 'eef593c7...', 'demo_cam', '21:06:48')">
+                    <img src="../frames/eef593c7-e2df-44be-9c38-5bd7bf23adba.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: eef593c7...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:06:48</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/893470ab-57c6-47ee-a07e-d013183aeb89.jpg', '893470ab...', 'demo_cam', '21:46:31')">
+                    <img src="../frames/893470ab-57c6-47ee-a07e-d013183aeb89.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 893470ab...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:31</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/c5e2d328-e00f-4ec7-8df2-7788d9a3843d.jpg', 'c5e2d328...', 'demo_cam', '21:46:34')">
+                    <img src="../frames/c5e2d328-e00f-4ec7-8df2-7788d9a3843d.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: c5e2d328...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:34</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/97c9f3e5-5c64-42e4-8dd6-e3d2ba3bffa8.jpg', '97c9f3e5...', 'demo_cam', '21:44:53')">
+                    <img src="../frames/97c9f3e5-5c64-42e4-8dd6-e3d2ba3bffa8.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 97c9f3e5...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:44:53</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/ae99937d-6a05-4128-833e-56369472bb4b.jpg', 'ae99937d...', 'demo_cam', '21:07:01')">
+                    <img src="../frames/ae99937d-6a05-4128-833e-56369472bb4b.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: ae99937d...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:07:01</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/c5f8b2df-1aac-4b63-84a9-bda1c108a601.jpg', 'c5f8b2df...', 'demo_cam', '21:46:49')">
+                    <img src="../frames/c5f8b2df-1aac-4b63-84a9-bda1c108a601.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: c5f8b2df...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:49</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/7ce34282-6494-4a82-ab64-4abeb1aa6447.jpg', '7ce34282...', 'demo_cam', '21:46:28')">
+                    <img src="../frames/7ce34282-6494-4a82-ab64-4abeb1aa6447.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 7ce34282...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:28</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/2337bb30-d327-4bd1-9754-69fea810bb91.jpg', '2337bb30...', 'demo_cam', '21:55:47')">
+                    <img src="../frames/2337bb30-d327-4bd1-9754-69fea810bb91.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 2337bb30...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:55:47</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/b0838146-0726-4608-b4dd-02efcf293ac8.jpg', 'b0838146...', 'demo_cam', '21:46:25')">
+                    <img src="../frames/b0838146-0726-4608-b4dd-02efcf293ac8.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: b0838146...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:25</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/dcf68e33-612e-4807-b519-cb0a1020ea86.jpg', 'dcf68e33...', 'demo_cam', '21:55:32')">
+                    <img src="../frames/dcf68e33-612e-4807-b519-cb0a1020ea86.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: dcf68e33...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:55:32</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/8cba83d0-636f-4f19-a58f-438d794fba64.jpg', '8cba83d0...', 'demo_cam', '22:16:09')">
+                    <img src="../frames/8cba83d0-636f-4f19-a58f-438d794fba64.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 8cba83d0...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 22:16:09</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/25cd81bb-9c4a-46f8-aab4-7d82fea95763.jpg', '25cd81bb...', 'demo_cam', '21:46:02')">
+                    <img src="../frames/25cd81bb-9c4a-46f8-aab4-7d82fea95763.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: 25cd81bb...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:02</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="image-container" onclick="openModal('frames/eeda468f-3961-4874-b7db-47cde1ace3b6.jpg', 'eeda468f...', 'demo_cam', '21:46:29')">
+                    <img src="../frames/eeda468f-3961-4874-b7db-47cde1ace3b6.jpg" alt="Snímok" onerror="this.src='https://via.placeholder.com/350x200?text=Snímok+chybí'">
+                    <div class="bbox" style="display: none;"></div>
+                </div>
+                <div class="info">
+                    <div style="margin-bottom: 5px;"><span class="id-badge">ID: eeda468f...</span></div>
+                    <div><b>Kamera:</b> demo_cam</div>
+                    <div><b>Čas:</b> 21:46:29</div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- LIGHTBOX (MODAL) -->
+        <div id="imageModal" class="modal" onclick="closeModal(event)">
+            <span class="close-btn" onclick="closeModal(event)">&times;</span>
+            <div class="modal-content" id="modalContent">
+                <img id="modalImg" src="" alt="Zväčšený snímok">
+            </div>
+            <div class="modal-info" id="modalInfo"></div>
+        </div>
+
+        <script>
+            function openModal(imgSrc, id, camera, time) {
+                document.getElementById('modalImg').src = '../' + imgSrc;
+                document.getElementById('modalInfo').innerHTML = `<span class="id-badge">ID: ${id}</span> | Kamera: ${camera} | Čas: ${time}`;
+                document.getElementById('imageModal').style.display = 'flex';
+            }
+
+            function closeModal(event) {
+                // Zavrie iba ak klikneme priamo na čierne pozadie (imageModal)
+                // alebo na krížik (close-btn). Ak klikneme na obrázok, nič sa nedeje.
+                if (event.target.id === 'imageModal' || event.target.classList.contains('close-btn')) {
+                    document.getElementById('imageModal').style.display = 'none';
+                }
+            }
+        </script>
+    </body>
+    </html>
+    

@@ -15,7 +15,6 @@ __pycache__/
 crops/
 frames/
 qdrant_demo/
-static/
 output_*.mp4
 *.avi
 *.mp4

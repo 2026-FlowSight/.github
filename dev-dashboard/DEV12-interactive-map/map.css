@@ -209,6 +209,19 @@ kbd { font: 600 11px/1 var(--font); color: var(--faint); border: 1px solid var(-
 /* ---------- Mapa ---------- */
 .mapbox { position: relative; min-height: 0; border-radius: var(--r-card); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--sh-card); background: #eef2f6; }
 #map { position: absolute; inset: 0; background: #eef2f6; }
+
+/* Podklad stlmený na paletu vizualizácie – terén zostane čitateľný, ale nekričí */
+[data-basemap="bm-terrain"] .bm-bg { filter: saturate(.62) contrast(.94) brightness(1.06); }
+[data-basemap="bm-terrain"] .bm-lbl { filter: saturate(0) opacity(.72); }
+[data-basemap="bm-smooth"] .bm-bg { filter: saturate(.82) brightness(1.03); }
+[data-basemap="bm-osm"]  .bm-bg { filter: saturate(.45) contrast(.92) brightness(1.08); }
+
+.site-switch { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--bg); flex-shrink: 0; }
+.site-switch a { display: grid; place-items: center; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.site-switch a:hover { color: var(--text); }
+.site-switch a[aria-current="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 3px rgba(15, 27, 45, .12); }
+.co-actions .btn:only-child { grid-column: 1 / -1; }
+
 .leaflet-container { font-family: var(--font); }
 .leaflet-control-attribution { font-size: 11px; background: rgba(255, 255, 255, .85) !important; border-radius: 8px 0 0 0; padding: 2px 8px !important; }
 .leaflet-control-attribution a { color: var(--muted); }

@@ -23,6 +23,7 @@ from .config import ROOT, get_settings, load_cameras, load_parking
 from .embedder import EmbedError, embedder
 from .schemas import CamerasResponse, ParkingResponse, SearchResponse, StatsResponse
 from .store import QdrantStore, StoreUnavailable
+from .routes_track import build_router
 
 log = logging.getLogger("flowsight")
 settings = get_settings()
@@ -67,7 +68,7 @@ if settings.media_dir and settings.media_dir.exists():
 # Celý dev-dashboard (mapa DEV12, vyhľadávanie DEV13) z tej istej adresy → netreba riešiť CORS ani druhý server
 DASHBOARD_DIR = ROOT.parent
 app.mount("/dashboard", StaticFiles(directory=DASHBOARD_DIR, html=True), name="dashboard")
-
+app.include_router(build_router(store))
 
 # ---------- pomocné ----------
 def now() -> datetime:

@@ -114,6 +114,13 @@ const fmtDate = new Intl.DateTimeFormat('sk-SK', { day: 'numeric', month: 'numer
 const fmtSeconds = (ms) => (ms / 1000).toLocaleString('sk-SK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtScore = (s) => s.toLocaleString('sk-SK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+function trackHref(r) {
+  if (!r.vehicle) return null;                    // demo dáta original_id nemajú
+  const q = new URLSearchParams({ vid: r.vehicle });
+  if (location.protocol === 'file:') q.set('api', apiBase());   // stránka nie je z API
+  return `trasa.html?${q}`;
+}
+
 function relativeDay(date) {
   const start = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const diff = Math.round((start(new Date()) - start(date)) / (24 * HOUR));
@@ -152,11 +159,6 @@ function updateMode() {
     : s === 'down' ? `${apiBase()} pri poslednom hľadaní neodpovedalo.`
     : `${apiBase()} – spojenie sa overí pri prvom vyhľadávaní.`;
   $('simulate-error').disabled = !demo;
-}
-function setApiStatus(value) {
-  if (isDemo() || state.apiStatus === value) return;
-  state.apiStatus = value;
-  updateMode();
 }
 
 /* ---------- Filtre ---------- */
@@ -598,6 +600,9 @@ function resultCard(r, index) {
       el('span', { text: 'Skóre podobnosti' }), bar, el('b', { text: fmtScore(r.score) })));
   }
   if (hasImage) body.append(el('button', { type: 'button', class: 'compare-button', onclick: () => openCompare(r, index) }, icon('compare'), el('span', { text: 'Porovnať so záberom' })));
+
+  const track = trackHref(r);
+  if (track) body.append(el('a', { class: 'compare-button', href: track, text: 'Trasa po meste →' }));
   return el('li', { class: 'result' }, media, body);
 }
 

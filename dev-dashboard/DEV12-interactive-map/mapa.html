@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="map.css?v=7">
+<link rel="stylesheet" href="map.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-<script defer src="data/pezinok-layers.js?v=7"></script>
-<script defer src="api.js?v=7"></script>
-<script defer src="map.js?v=7"></script>
+<script defer src="data/pezinok-layers.js"></script>
+<script defer src="data/roundabouthd.js"></script>
+<script defer src="api.js"></script>
+<script defer src="map.js"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true"><defs>
@@ -42,9 +43,15 @@
  </a>
  <nav class="nav" aria-label="Moduly">
   <a href="mapa.html" aria-current="page">Mapa</a>
-  <a href="../DEV13-db-search-frontend/udalosti.html">Udalosti</a>
   <a id="nav-search" href="../DEV13-db-search-frontend/index.html">Vyhľadávanie</a>
+  <a href="../DEV13-db-search-frontend/udalosti.html">Události</a>
+  <a id="nav-search" href="../DEV13-db-search-frontend/index.html">Vozidlá</a>
+  <a id="nav-search" href="../DEV13-db-search-frontend/index.html">Štatistiky</a>
  </nav>
+ <div class="site-switch" role="group" aria-label="Lokalita">
+   <a href="?site=pezinok" data-site="pezinok">Pezinok</a>
+   <a href="?site=roundabout" data-site="roundabout">RoundaboutHD</a>
+ </div>
  <div id="fresh" class="fresh" data-state="loading" role="status" aria-live="polite"><i></i><span>Načítavam…</span></div>
 </header>
 
